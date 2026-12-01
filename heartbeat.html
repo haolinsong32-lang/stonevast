@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>节点心跳承接台 · 石广 StoneVast</title>
+<meta name="description" content="StoneVast 节点心跳承接台：填入节点 UID 与 nodeToken，在浏览器内定时发送心跳，保持节点在线状态。凭证仅保存在本地浏览器。">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .hb-wrap{max-width:920px;margin:0 auto;padding:0 16px 80px;}
+  .hb-head{padding:28px 0 18px;border-bottom:1px solid var(--line);}
+  .hb-head h1{font-size:28px;font-weight:800;margin:0;}
+  .hb-head .sub{color:var(--sub);font-size:13px;margin-top:8px;line-height:1.7;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px;}
+  .panel h2{font-size:14px;color:var(--acc);margin:0 0 14px;font-weight:700;letter-spacing:.4px;}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .field label{font-size:12px;color:var(--sub);}
+  .field input,.field select{background:var(--surface);border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:9px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s;}
+  .field input:focus,.field select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,178,107,.14);}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface-raised);color:var(--txt);font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;font-family:inherit;}
+  .btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px);}
+  .btn.primary{background:linear-gradient(135deg,var(--acc),#d88b42);color:#15110d;border-color:transparent;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+  .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:6px;}
+  .stat div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .stat span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:.04em;}
+  .stat b{font-size:15px;font-family:var(--font-mono);color:var(--txt);}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--sub);background:var(--surface);}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);}
+  .badge.on{color:var(--ok);border-color:#2ecc8f55;}
+  .badge.on .dot{background:var(--ok);box-shadow:0 0 8px var(--ok);}
+  .log{margin-top:14px;max-height:240px;overflow:auto;background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--font-mono);font-size:12px;line-height:1.8;color:var(--sub);}
+  .log b{color:var(--acc);}
+  .warn{margin-top:14px;padding:12px 14px;border-left:3px solid #e0a44a;background:rgba(224,164,74,.08);border-radius:0 8px 8px 0;font-size:12.5px;color:#d9c6a8;line-height:1.75;}
+  a.back{color:var(--sub);text-decoration:none;font-size:13px;}
+  a.back:hover{color:var(--acc);}
+</style>
+</head>
+<body class="site-page">
+<div class="hb-wrap">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="logo" href="./index.html">StoneVast <b>石广</b></a>
+    <div class="navlinks">
+      <a href="./index.html">首页</a>
+      <a href="./claim.html">STV 领取</a>
+      <a href="./liquidity.html">流动性</a>
+      <a href="./shop.html">周边预售</a>
+      <a class="active" href="./heartbeat.html" aria-current="page">节点心跳</a>
+      <a href="./dashboard.html#payout-title">到账记录</a>
+      <a class="tg" href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+  </nav>
+  <div class="hb-head">
+    <h1>节点心跳承接台</h1>
+    <p class="sub">填入你自己的节点 UID 与 nodeToken，本页会在浏览器内定时向 stonevast.com 发送心跳，让节点显示为在线。</p>
+  </div>
+
+  <div class="panel">
+    <h2>凭证</h2>
+    <div class="field">
+      <label for="uid">节点 UID</label>
+      <input id="uid" placeholder="sv_000004" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="token">nodeToken（svn_ 开头，只在注册成功时显示一次）</label>
+      <input id="token" type="password" placeholder="svn_..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="interval">心跳间隔</label>
+      <select id="interval">
+        <option value="30">30 秒</option>
+        <option value="60" selected>60 秒</option>
+        <option value="120">120 秒</option>
+        <option value="300">300 秒</option>
+      </select>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="start">开始心跳</button>
+      <button class="btn" id="stop" disabled>停止</button>
+      <button class="btn" id="once">立即发送一次</button>
+      <label class="row" style="gap:6px;font-size:12.5px;color:var(--sub)"><input type="checkbox" id="remember" style="width:auto"> 在本机记住凭证</label>
+    </div>
+    <div class="warn">
+      凭证只保存在当前浏览器的 localStorage，不会上传到任何第三方服务，也不会出现在网址里。<br>
+      心跳只更新「节点在线状态」，不代表产生收入，也不涉及任何转账。
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>状态</h2>
+    <div class="row" style="margin-bottom:12px">
+      <span class="badge" id="state"><span class="dot"></span><span id="stateText">未启动</span></span>
+    </div>
+    <div class="stat">
+      <div><span>上次心跳</span><b id="lastAt">—</b></div>
+      <div><span>成功次数</span><b id="okCount">0</b></div>
+      <div><span>失败次数</span><b id="failCount">0</b></div>
+      <div><span>在线判定窗口</span><b id="windowSec">—</b></div>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var API = '/api/v1/node/heartbeat';
+  var $ = function(id){ return document.getElementById(id); };
+  var timer = null, okN = 0, failN = 0;
+
+  function log(msg, ok){
+    var el = $('log');
+    var t = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+    el.innerHTML += '<div>' + t + ' · ' + (ok ? '<b>' + msg + '</b>' : msg) + '</div>';
+    el.scrollTop = el.scrollHeight;
+  }
+  function setState(on, text){
+    var s = $('state');
+    if (on) { s.classList.add('on'); } else { s.classList.remove('on'); }
+    $('stateText').textContent = text;
+  }
+
+  function send(){
+    var uid = $('uid').value.trim();
+    var token = $('token').value.trim();
+    if (!uid || !token) { log('缺少 UID 或 nodeToken', false); setState(false, '凭证不完整'); return; }
+    fetch(API, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ uid: uid, token: token })
+    }).then(function(r){
+      return r.json().then(function(d){ return {s: r.status, d: d}; });
+    }).then(function(res){
+      if (res.s === 200 && res.d.ok) {
+        okN++;
+        $('okCount').textContent = okN;
+        $('lastAt').textContent = new Date(res.d.lastHeartbeatAt * 1000).toLocaleTimeString('zh-CN', {hour12:false});
+        if (res.d.activeWithinSeconds) $('windowSec').textContent = res.d.activeWithinSeconds + ' 秒';
+        setState(true, '在线');
+        log('心跳成功 · ' + uid, true);
+      } else {
+        failN++;
+        $('failCount').textContent = failN;
+        setState(false, '鉴权失败');
+        log('心跳失败 · ' + (res.d && res.d.err ? res.d.err : ('HTTP ' + res.s)), false);
+      }
+    }).catch(function(e){
+      failN++;
+      $('failCount').textContent = failN;
+      setState(false, '网络异常');
+      log('请求异常 · ' + e.message, false);
+    });
+  }
+
+  $('start').onclick = function(){
+    if (timer) return;
+    var sec = Number($('interval').value) || 60;
+    if ($('remember').checked) {
+      localStorage.setItem('sv_uid', $('uid').value.trim());
+      localStorage.setItem('sv_node_token', $('token').value.trim());
+    } else {
+      localStorage.removeItem('sv_node_token');
+    }
+    send();
+    timer = setInterval(send, sec * 1000);
+    $('start').disabled = true;
+    $('stop').disabled = false;
+    setState(true, '运行中 · 每 ' + sec + ' 秒');
+    log('已启动，间隔 ' + sec + ' 秒', true);
+  };
+
+  $('stop').onclick = function(){
+    if (timer) { clearInterval(timer); timer = null; }
+    $('start').disabled = false;
+    $('stop').disabled = true;
+    setState(false, '已停止');
+    log('已停止心跳', false);
+  };
+
+  $('once').onclick = send;
+
+  var u = localStorage.getItem('sv_uid'); if (u) $('uid').value = u;
+  var t = localStorage.getItem('sv_node_token'); if (t) { $('token').value = t; $('remember').checked = true; }
+})();
+</script>
+</body>
+</html>
