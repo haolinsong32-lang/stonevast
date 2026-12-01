@@ -2,17 +2,10 @@ name = "stonevast-monsters-vote"
 main = "worker.js"
 compatibility_date = "2025-01-01"
 
-# 部署步骤见 README.md
-# 1) wrangler login
-# 2) wrangler kv:namespace create VOTES
-#    把返回的 id 填到下面
-# 3) wrangler secret put TG_BOT_TOKEN
-# 4) wrangler deploy
-
 [[kv_namespaces]]
 binding = "VOTES"
-id = "REPLACE_WITH_YOUR_KV_ID"
-preview_id = "REPLACE_WITH_YOUR_PREVIEW_KV_ID"
+id = "3f7b0dd8fb13457cb4e0b77d9b0a9118"
+preview_id = "aa89a992f57b44e78f6741d3132e4d8c"
 
 [vars]
 TG_CHAT_ID = "-1004425841910"
