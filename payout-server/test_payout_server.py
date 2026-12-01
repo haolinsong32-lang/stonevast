@@ -3,14 +3,21 @@
 
 import datetime
 import http.client
+import inspect
 import json
 import os
+import sqlite3
 import tempfile
 import threading
 import unittest
 
 from commission import CommissionStore
-from payout_adapters import PayoutAdapter
+import payout_server
+from payout_adapters import (
+    AdapterUnavailable,
+    PayoutAdapter,
+    build_default_adapters,
+)
 from payout_server import (
     PayoutService,
     create_http_server,
@@ -128,6 +135,64 @@ class PayoutTestCase(unittest.TestCase):
 class StoreTests(PayoutTestCase):
     def test_default_database_is_non_public_path(self):
         self.assertEqual(DEFAULT_DB_PATH, "/var/lib/stonevast/payouts/payouts.db")
+
+    def test_event_attribution_is_returned_and_conflicts_are_rejected(self):
+        event_id = self.store.record_observation(self.observation(
+            producerUid="sv_miner",
+            address="kaspa:producer-address",
+        ))
+        for event in (self.store.get_event(event_id), self.store.list_events()[0]):
+            self.assertEqual("sv_miner", event["producerUid"])
+            self.assertEqual("kaspa:producer-address", event["address"])
+        for changes in (
+            {"producerUid": "sv_other"},
+            {"address": "kaspa:other-address"},
+        ):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ValueError):
+                    self.store.record_observation(self.observation(**changes))
+
+    def test_legacy_events_table_is_migrated_for_attribution(self):
+        path = os.path.join(self.temp_dir.name, "legacy-payouts.db")
+        connection = sqlite3.connect(path)
+        try:
+            connection.executescript(
+                """
+                CREATE TABLE events (
+                    event_id TEXT PRIMARY KEY,
+                    chain TEXT NOT NULL,
+                    asset TEXT NOT NULL,
+                    txid TEXT NOT NULL,
+                    output_index TEXT,
+                    log_index TEXT,
+                    amount_atomic TEXT NOT NULL,
+                    precision INTEGER NOT NULL,
+                    block_height INTEGER,
+                    block_time INTEGER,
+                    first_observed_at INTEGER NOT NULL,
+                    last_observed_at INTEGER NOT NULL,
+                    state_changed_at INTEGER NOT NULL,
+                    confirmations INTEGER NOT NULL,
+                    finality TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    source TEXT NOT NULL,
+                    category TEXT NOT NULL,
+                    verification TEXT NOT NULL,
+                    quote_id TEXT,
+                    internal INTEGER NOT NULL DEFAULT 0,
+                    change INTEGER NOT NULL DEFAULT 0
+                );
+                """
+            )
+            connection.commit()
+        finally:
+            connection.close()
+        store = PayoutStore(path)
+        event_id = store.record_observation(self.observation(
+            producerUid="sv_miner", address="kaspa:producer-address",
+        ))
+        self.assertEqual("sv_miner", store.get_event(event_id)["producerUid"])
+        self.assertEqual("kaspa:producer-address", store.get_event(event_id)["address"])
 
     def test_multiple_sources_add_evidence_without_duplicating_event(self):
         first = self.observation()
@@ -321,6 +386,7 @@ class AggregationTests(PayoutTestCase):
         self.assertNotIn("raw-address-must-not-be-used", json.dumps(snapshot))
         self.assertNotIn(config["address"], json.dumps(snapshot))
         self.assertIn("...", event["address"])
+        self.assertEqual("raw-address-must-not-be-used", self.store.list_events()[0]["address"])
 
         full_snapshot = self.service([self.config(disclosure="full")]).get_snapshot()
         self.assertEqual(full_snapshot["events"][0]["address"], config["address"])
@@ -372,6 +438,40 @@ class CommissionIntegrationTests(PayoutTestCase):
         self.assertEqual(0, sum(item["amountAtomic"] for item in entries))
         self.assertEqual(3, sum(item["entryKind"] == "reversal" for item in entries))
 
+    def test_refresh_adds_config_attribution_to_event_and_commission_entries(self):
+        config = self.config(producerUid="sv_miner")
+        adapter = FakeFullAdapter({
+            "observations": [self.observation(amountAtomic=100, outputIndex="3")],
+            "quotes": [],
+        })
+        relationship = {
+            "producerUid": "sv_miner",
+            "ancestors": [{
+                "uid": "sv_l1",
+                "role": "user",
+                "wallet": "kas-l1",
+                "addressVersion": 2,
+            }],
+        }
+        service = self.service(
+            [config],
+            {"kas-fixture": adapter},
+            commission_store=self.commission,
+            commission_resolver=lambda event: relationship,
+        )
+        service.refresh()
+        event = self.store.list_events()[0]
+        self.assertEqual("sv_miner", event["producerUid"])
+        self.assertEqual(config["address"], event["address"])
+        entry = self.commission.list_entries(event["eventId"])[0]
+        self.assertEqual("sv_miner", entry["producerUid"])
+        self.assertEqual(event["txid"], entry["txid"])
+        self.assertEqual("3", entry["outputIndex"])
+        self.assertEqual(2, entry["addressVersion"])
+        public_event = service.get_snapshot()["events"][0]
+        self.assertNotEqual(config["address"], public_event["address"])
+        self.assertIn("...", public_event["address"])
+
     def test_refresh_skips_ineligible_and_unmapped_events(self):
         adapter = FakeFullAdapter({
             "observations": [
@@ -421,6 +521,40 @@ class ServiceTests(PayoutTestCase):
         with self.assertRaises(ValueError):
             load_chain_configs({"STONEVAST_PAYOUT_CHAINS": json.dumps([self.config(disclosure="publish-everything")])})
 
+    def test_chain_config_accepts_optional_producer_uid(self):
+        config = self.config(producerUid="sv_miner")
+        loaded = load_chain_configs({"STONEVAST_PAYOUT_CHAINS": json.dumps([config])})
+        self.assertEqual("sv_miner", loaded[0]["producerUid"])
+        without = dict(config)
+        del without["producerUid"]
+        loaded = load_chain_configs({"STONEVAST_PAYOUT_CHAINS": json.dumps([without])})
+        self.assertNotIn("producerUid", loaded[0])
+        with self.assertRaises(ValueError):
+            load_chain_configs({"STONEVAST_PAYOUT_CHAINS": json.dumps([
+                dict(config, producerUid="  "),
+            ])})
+
+    def test_kryptex_prl_adapter_is_explicitly_unavailable_and_unverified(self):
+        config = self.config("PRL", adapter="kryptex-prl")
+        adapters = build_default_adapters([config], {})
+        adapter = adapters["kryptex-prl"]
+        self.assertEqual("unverified", adapter.verification_level)
+        self.assertEqual("unavailable", adapter.availability)
+        with self.assertRaises(AdapterUnavailable):
+            adapter.collect(config)
+
+    def test_main_statically_wires_commission_store_and_production_resolver(self):
+        source = inspect.getsource(payout_server.main)
+        for fragment in (
+            "CommissionStore",
+            "CommissionResolver",
+            "STONEVAST_COMMISSION_DB",
+            "commission_store=commission_store",
+            "commission_resolver=commission_resolver",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, source)
+
     def test_unverified_adapter_cannot_ingest_full_total(self):
         adapter = UnverifiedAdapter({"observations": [self.observation()], "quotes": []})
         service = self.service(adapters={"kas-fixture": adapter})
@@ -463,6 +597,52 @@ class ServiceTests(PayoutTestCase):
         self.assertEqual(quan.calls, 2)
         self.assertGreaterEqual(self.asset(snapshot, "KAS")["dataAgeSeconds"], 50)
         self.assertNotIn("secret-upstream-detail", json.dumps(snapshot))
+
+    def test_pool_stats_are_separate_from_verified_receipts(self):
+        observation = self.observation(
+            chain="PRL", asset="PRL", amountAtomic=100066414, precision=8,
+        )
+        adapter = FakeFullAdapter({
+            "observations": [observation],
+            "quotes": [],
+            "poolStats": {
+                "chain": "PRL",
+                "source": "herominers",
+                "observedAt": 1000,
+                "unpaidAtomic": "13903009",
+                "unconfirmedAtomic": "6620100",
+                "reportedPaidAtomic": "100066414",
+                "reportedPaidTodayAtomic": "100066414",
+                "minimumPayoutAtomic": "100000000",
+                "hashrate": "60047995031607",
+                "hashrate24h": "44871391024166.734",
+                "lastShareAt": 1795119419,
+                "networkHeight": 145666,
+                "workerCount": 1,
+            },
+        })
+        service = self.service(
+            [self.config("PRL", adapter="prl-fixture")],
+            {"prl-fixture": adapter},
+        )
+        service.refresh()
+        asset = self.asset(service.get_snapshot(), "PRL")
+        self.assertEqual(asset["confirmedAtomic"], "100066414")
+        self.assertEqual(asset["pendingAtomic"], "0")
+        self.assertEqual(asset["pool"]["unpaidAtomic"], "13903009")
+        self.assertEqual(asset["pool"]["unpaid"], "0.13903009")
+        self.assertEqual(asset["pool"]["unconfirmed"], "0.066201")
+        self.assertEqual(asset["pool"]["reportedPaid"], "1.00066414")
+        self.assertEqual(asset["pool"]["minimumPayout"], "1")
+        self.assertEqual(asset["pool"]["verification"], "pool_reported")
+
+        self.now = 1050
+        adapter.error = RuntimeError("offline")
+        service.refresh()
+        stale = self.asset(service.get_snapshot(), "PRL")
+        self.assertEqual(stale["status"], "stale")
+        self.assertEqual(stale["pool"]["observedAt"], 1000)
+        self.assertEqual(stale["confirmedAtomic"], "100066414")
 
     def test_initial_upstream_failure_returns_error_without_last_known_good(self):
         adapter = FakeFullAdapter()
