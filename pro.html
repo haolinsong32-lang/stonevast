@@ -122,9 +122,20 @@ document.addEventListener('DOMContentLoaded',()=>{
 </head>
 <body class="site-page" data-density="tool">
 <div class="wrap">
-  <nav>
-    <a class="logo" href="./index.html"><b>⛏</b> StoneVast 石广</a>
-    <a class="back" href="./paths.html">← Back to paths · 返回路径页</a>
+  <nav aria-label="主导航">
+    <a class="logo" href="./index.html">StoneVast <b>石广</b></a>
+    <button type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false">MENU</button>
+    <div class="navlinks" id="primary-nav">
+      <a href="./calculator.html">免费测算</a>
+      <a href="./dashboard.html#payout-title">实际到账</a>
+      <a href="./index.html#stv">STV</a>
+      <a href="./claim.html">STV 领取</a>
+      <a href="./liquidity.html">流动性</a>
+      <a href="./guide.html">使用指南</a>
+      <a href="./paths.html">参与路径</a>
+      <a href="./node-docs.html">节点文档</a>
+      <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
   </nav>
 
   <div class="hero">
@@ -193,11 +204,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     <p>暂停期间不处理新订单、续费或 TXID 自助激活。历史订单问题仅作人工核验，不承诺退款或补偿；请勿为核验、恢复权限或任何其他目的再次付款。<br>No new orders, renewals, or TXID self-activation are available. Do not send another payment for verification or access recovery.</p>
   </div>
 
-  <div class="foot">
-    Questions? <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener" style="color:var(--acc)">Telegram 群</a> · <a href="https://x.com/sngholn286379" target="_blank" rel="noopener">X @sngholn286379</a><br>
-    <a href="./index.html">Home 主页</a> · <a href="./paths.html">Paths 路径</a> · <a href="./guide.html">Guide 教程</a><br>
+  <footer class="foot">
+    <a href="./calculator.html">免费测算</a> · <a href="./dashboard.html#payout-title">实际到账</a> · <a href="./guide.html">使用指南</a> · <a href="./paths.html">参与路径</a> · <a href="./node-docs.html">节点文档</a><br>
+    <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://x.com/sngholn286379" target="_blank" rel="noopener noreferrer">X</a><br>
     StoneVast 石广 · Real numbers, no promises · 真实数字，不作承诺
-  </div>
+  </footer>
 </div>
 <script src="./site.js"></script>
 </body>
