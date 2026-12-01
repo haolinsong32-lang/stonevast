@@ -1,0 +1,16 @@
+[Unit]
+Description=StoneVast Monsters Vote API (stdlib python)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/www/wwwroot/stonevast/vote-server
+ExecStart=/usr/bin/python3 /www/wwwroot/stonevast/vote-server/vote_server.py
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/stonevast-vote.log
+StandardError=append:/var/log/stonevast-vote.log
+
+[Install]
+WantedBy=multi-user.target
