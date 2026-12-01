@@ -1,0 +1,30 @@
+[Unit]
+Description=StoneVast Public Payouts Read-only API (stdlib python)
+After=network.target
+
+[Service]
+Type=simple
+User=stonevast
+Group=stonevast
+WorkingDirectory=/opt/stonevast/payout-server
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/stonevast/payouts.env
+ExecStart=/usr/bin/python3 /opt/stonevast/payout-server/payout_server.py
+Restart=always
+RestartSec=3
+UMask=0077
+StateDirectory=stonevast/payouts
+StateDirectoryMode=0700
+ReadWritePaths=/var/lib/stonevast/payouts
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
