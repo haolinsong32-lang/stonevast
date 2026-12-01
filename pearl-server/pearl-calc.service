@@ -1,0 +1,14 @@
+[Unit]
+Description=StoneVast Pearl (PRL) Mining Calculator API (stdlib python)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /www/wwwroot/stonevast/pearl-server/pearl_calc_server.py
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/stonevast-pearl.log
+StandardError=append:/var/log/stonevast-pearl.log
+
+[Install]
+WantedBy=multi-user.target
