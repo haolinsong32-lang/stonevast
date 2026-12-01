@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自建链路线与门槛 · StoneVast 石广</title>
+<meta name="description" content="StoneVast 自建链的公开路线图：为什么现在不发自己的链、三个阶段、四道可量化门槛、换链的真实代价。数据公开，承诺可检验，不承诺收益。">
+<meta property="og:title" content="自建链路线与门槛 · StoneVast 石广">
+<meta property="og:description" content="先拉人，再谈链。四道门槛同时满足才动手，未达标就保持 BSC。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.stonevast.com/chain-roadmap.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d1016'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .road-wrap{max-width:1080px;margin:0 auto;padding:0 16px 72px;}
+  .lead-box{margin:24px 0 8px;padding:20px 22px;border:1px solid var(--line-strong);border-left:3px solid var(--acc);background:rgba(20,24,28,.72);border-radius:2px;}
+  .lead-box p{margin:0;color:var(--txt);font-size:14px;line-height:1.9;}
+  .lead-box p+p{margin-top:10px;color:var(--sub);font-size:13px;}
+  .sec{margin-top:52px;}
+  .sec-tag{display:block;margin-bottom:10px;color:var(--acc);font:700 10px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;}
+  .sec h2{margin:0 0 10px;font:800 clamp(20px,3vw,26px)/1.25 var(--font-display);letter-spacing:-.015em;}
+  .sec>p{margin:0 0 18px;max-width:760px;color:var(--sub);font-size:13px;line-height:1.85;}
+
+  /* 阶段时间轴 */
+  .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line-strong);border-left:1px solid var(--line);}
+  .phase{position:relative;padding:24px 20px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(14,18,21,.4);}
+  .phase.now{background:linear-gradient(180deg,rgba(240,173,100,.09),rgba(14,18,21,.4) 62%);}
+  .phase-no{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:var(--muted);font:700 10.5px var(--font-mono);letter-spacing:.14em;}
+  .phase.now .phase-no{color:var(--acc);}
+  .phase-no em{font-style:normal;padding:2px 7px;border:1px solid currentColor;border-radius:2px;font-size:9.5px;letter-spacing:.1em;}
+  .phase h3{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;}
+  .phase dl{margin:14px 0 0;padding:0;}
+  .phase dt{margin-top:10px;color:var(--muted);font:10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;}
+  .phase dd{margin:3px 0 0;color:var(--sub);font-size:12.5px;line-height:1.72;}
+  .phase .state{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font:11px var(--font-mono);color:var(--acc);letter-spacing:.04em;}
+
+  /* 门槛 */
+  .gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .gate{padding:18px 18px 16px;border:1px solid var(--line);border-radius:2px;background:rgba(17,20,23,.55);}
+  .gate-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .gate-name{color:var(--txt);font-size:13.5px;font-weight:700;}
+  .gate-now{color:var(--muted);font:11px var(--font-mono);white-space:nowrap;}
+  .gate-goal{margin-top:6px;color:var(--acc-strong);font:800 22px/1.1 var(--font-display);letter-spacing:-.02em;}
+  .gate-goal small{font:600 11px var(--font-mono);color:var(--muted);letter-spacing:0;}
+  .gate-note{margin-top:10px;color:var(--sub);font-size:12px;line-height:1.7;}
+  .track{height:5px;margin-top:14px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;}
+  .track>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc-strong));}
+
+  /* 代价表 */
+  .cost-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .cost-table th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-strong);color:var(--muted);font:700 10.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;}
+  .cost-table td{padding:13px 12px;border-bottom:1px solid var(--line);color:var(--sub);line-height:1.75;vertical-align:top;}
+  .cost-table td:first-child{color:var(--txt);font-weight:600;white-space:nowrap;}
+  .cost-table tr:last-child td{border-bottom:none;}
+
+  /* 承诺 */
+  .promise{margin-top:14px;padding:0;list-style:none;}
+  .promise li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--line);color:var(--sub);font-size:13px;line-height:1.8;}
+  .promise li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-family:var(--font-mono);font-weight:700;}
+  .promise li.no::before{content:"✕";color:var(--bad);}
+  .promise b{color:var(--txt);}
+
+  .foot-note{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.9 var(--font-mono);}
+
+  @media(max-width:880px){
+    .phases{grid-template-columns:1fr;}
+    .phase{border-right:1px solid var(--line);}
+    .gates{grid-template-columns:1fr;}
+    .cost-table td:first-child{white-space:normal;}
+  }
+</style>
+</head>
+<body class="site-page">
+<div class="road-wrap">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="logo" href="./index.html">StoneVast <b>石广</b></a>
+    <div class="navlinks">
+      <a href="./index.html">首页</a>
+      <a href="./claim.html">STV 领取</a>
+      <a href="./liquidity.html">流动性</a>
+      <a href="./shop.html">周边预售</a>
+      <a href="./heartbeat.html">节点心跳</a>
+      <a class="active" href="./chain-roadmap.html" aria-current="page">路线与门槛</a>
+      <a class="tg" href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <span class="eyebrow">Roadmap / Threshold</span>
+    <h1>先拉人，再谈链</h1>
+    <p>这是 StoneVast 关于「要不要发自己的链」的公开回答。结论、门槛、代价、时间都写在下面，任何一条变化都会同步更新，不藏着。</p>
+  </header>
+
+  <div class="lead-box">
+    <p><b>结论：现在不发自己的链。</b>STV 先跑在 BSC 上，用 BEP-20 标准，成本接近零，任何钱包开箱即用。</p>
+    <p>自建链不是技术问题，是经济和信任问题。链做出来没有人和流动性，只会变成一条没人用的空链，还多背一份安全和运维责任。所以这件事绑定四个可量化门槛，四条同时满足才启动。</p>
+  </div>
+
+  <section class="sec">
+    <span class="sec-tag">Phase 0 / 1 / 2</span>
+    <h2>三个阶段，顺序不跳</h2>
+    <p>每一阶段都有明确的「进入条件」和「退出条件」。没达标的，就停在原地，不硬推。</p>
+    <div class="phases">
+      <div class="phase now">
+        <div class="phase-no"><span>阶段 0</span><em>当前</em></div>
+        <h3>BSC · BEP-20 单链</h3>
+        <dl>
+          <dt>做什么</dt>
+          <dd>STV 合约部署在 BSC 主网，社区份额按 PoW 领取，节点跑心跳证明在线。</dd>
+          <dt>成本</dt>
+          <dd>部署约 0.01 BNB，日常几乎为零。用户不用加网络、不用装插件。</dd>
+          <dt>风险</dt>
+          <dd>受 BSC 网络与 Gas 波动影响，但基础设施风险由 BSC 承担。</dd>
+        </dl>
+        <div class="state">进入条件：无，已在进行</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-no"><span>阶段 1</span><em>待达标</em></div>
+        <h3>多链部署 · 官方桥接</h3>
+        <dl>
+          <dt>做什么</dt>
+          <dd>同一份合约在 Base 或 Polygon 再发一次，用官方跨链桥把两边代币 1:1 打通。不是造链，是多开一扇门。</dd>
+          <dt>为什么先做这个</dt>
+          <dd>用户能用更便宜的链，你只多付一次部署费，不用养验证节点，不用自己维护桥。</dd>
+          <dt>成本</dt>
+          <dd>部署费 + 桥接配置，数百美元级。</dd>
+        </dl>
+        <div class="state">进入条件：门槛 1、2、3 达标</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-no"><span>阶段 2</span><em>远期</em></div>
+        <h3>自建 EVM 应用链</h3>
+        <dl>
+          <dt>做什么</dt>
+          <dd>用 OP Stack 或 Cosmos EVM 起一条自己的链，配官方桥、区块浏览器、验证节点集。</dd>
+          <dt>为什么值得做</dt>
+          <dd>Gas 用 STV 支付、规则自己定、生态项目能直接挂上来。这是长期护城河。</dd>
+          <dt>成本</dt>
+          <dd>验证节点 3–5 台（约 1500–4000 元/月）、浏览器服务器、桥的安全审计。</dd>
+        </dl>
+        <div class="state">进入条件：四道门槛全部达标</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="sec-tag">Threshold</span>
+    <h2>四道门槛，缺一不动手</h2>
+    <p>下面四个数字是硬指标，不是感觉。当前值为 2026-11-20 快照，每周更新一次。</p>
+    <div class="gates">
+      <div class="gate">
+        <div class="gate-top"><span class="gate-name">注册节点数</span><span class="gate-now">当前 4</span></div>
+        <div class="gate-goal">1,000 <small>个</small></div>
+        <div class="track"><i style="width:0.4%"></i></div>
+        <div class="gate-note">衡量有没有真实的人在用，而不是空号。按完成心跳的节点计，不按注册数灌水。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-top"><span class="gate-name">独立持币地址</span><span class="gate-now">当前 0</span></div>
+        <div class="gate-goal">300 <small>个</small></div>
+        <div class="track"><i style="width:0%"></i></div>
+        <div class="gate-note">衡量代币是否真的分散。合约部署后开始统计，一个地址持有多份也只算一个。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-top"><span class="gate-name">日活心跳节点</span><span class="gate-now">当前 0</span></div>
+        <div class="gate-goal">100 <small>个/天</small></div>
+        <div class="track"><i style="width:0%"></i></div>
+        <div class="gate-note">衡量网络是否真的在跑。按 24 小时内至少上报一次心跳的节点去重统计。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-top"><span class="gate-name">交易池深度</span><span class="gate-now">当前 0</span></div>
+        <div class="gate-goal">50,000 <small>USDT</small></div>
+        <div class="track"><i style="width:0%"></i></div>
+        <div class="gate-note">衡量有没有人愿意真金白银提供流动性。没有深度的链，只会有更差的滑点。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="sec-tag">Real Cost</span>
+    <h2>换链不是换个地址那么简单</h2>
+    <p>这些代价必须提前讲清楚，否则迁移当天就会变成信任危机。</p>
+    <table class="cost-table">
+      <thead><tr><th>代价</th><th>具体是什么</th><th>怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td>合约地址会变</td><td>新链是全新部署，地址不可能和 BSC 上一样，旧链接、旧二维码全部失效。</td><td>官网保留双地址对照表，旧地址长期标注「历史合约」，不删不藏。</td></tr>
+        <tr><td>用户要手动加网络</td><td>钱包不会自动认识新链，得手动填 RPC、Chain ID、代币合约。</td><td>做一键加网络按钮，附图文步骤；老用户可继续留在 BSC，不强制迁移。</td></tr>
+        <tr><td>余额需要快照迁移</td><td>旧链上的 STV 不会自己过去，必须按区块高度快照后 1:1 空投。</td><td>提前 30 天公告快照时间点，迁移窗口不少于 90 天，未领取的份额永久可领。</td></tr>
+        <tr><td>桥是最大攻击面</td><td>跨链桥被盗基本等于项目死亡，历史上大量案例。</td><td>只接经过审计的成熟桥方案，桥的流动性上限分阶段放开，不一次性放开全部。</td></tr>
+        <tr><td>交易所不认新链</td><td>自建链短期内上不了主流交易所，法币出口仍然依赖 BSC 生态。</td><td>阶段 2 保留 BSC 作为主要出口，自建链先做生态和应用，不指望立刻上所。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <span class="sec-tag">Commitment</span>
+    <h2>无论走到哪一步，这些不变</h2>
+    <ul class="promise">
+      <li><b>不预挖、不增发。</b>总量 10 亿枚写入合约，团队份额按 12 个月 + 36 个月线性释放，链上可查。</li>
+      <li><b>不做锁仓。</b>领取即到账，不设 30 天或任何形式的强制锁定期。</li>
+      <li><b>不靠造链融资。</b>不发新币、不做 IEO、不接受预售款换未来承诺。</li>
+      <li><b>数据分区。</b>预估收益、矿池未结算、实际到账三件事分开列，永远不合并成一个好看的数字。</li>
+      <li class="no"><b>不承诺收益。</b>任何页面都不会出现「保本」「稳赚」「回本周期保证」这类表述。</li>
+    </ul>
+  </section>
+
+  <div class="foot-note">
+    最后更新：2026-11-20 · 门槛数据每周复核，达标或不达标都照实公布。<br>
+    本页是路线说明，不构成投资建议，也不构成任何代币的发行承诺。
+  </div>
+</div>
+</body>
+</html>
