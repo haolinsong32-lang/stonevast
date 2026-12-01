@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STV 流动性中心 · 场外撮合与做市 · 石广 StoneVast</title>
+<meta name="description" content="StoneVast STV 流动性中心：场外撮合挂牌、PancakeSwap 流动性池创建指引、LP 挖矿激励方案。所有挂牌与报价公开可核验。">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .lq-wrap{max-width:1180px;margin:0 auto;padding:0 16px 80px;}
+  .lq-head{padding:28px 0 18px;border-bottom:1px solid var(--line);}
+  .lq-head h1{font-size:30px;font-weight:800;margin:0;}
+  .lq-head .sub{color:var(--sub);font-size:13px;margin-top:8px;line-height:1.7;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;}
+  .card h2{font-size:14px;color:var(--acc);margin:0 0 14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding-left:0;}
+  .card h2::before{display:none;}
+  .step{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.7;color:var(--sub);}
+  .step:last-child{border-bottom:none;}
+  .step .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--grad-acc);color:#1a1209;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .step b{color:var(--txt);}
+  label{display:block;font-size:12px;color:var(--sub);margin:12px 0 6px;font-weight:600;}
+  input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:8px;font-size:13px;font-family:var(--font-mono);outline:none;}
+  textarea{font-family:var(--font-sans);resize:vertical;min-height:120px;line-height:1.7;}
+  input:focus,select:focus,textarea:focus{border-color:var(--acc);}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-raised);color:var(--txt);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .18s;font-family:inherit;}
+  .btn:hover{border-color:var(--acc);color:var(--acc);}
+  .btn.primary{background:var(--grad-acc);color:#1a1209;border-color:transparent;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .preview{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:12.5px;line-height:1.85;white-space:pre-wrap;color:var(--sub);min-height:120px;margin-top:12px;}
+  .preview b{color:var(--acc);}
+  .alert{padding:12px 14px;border-radius:8px;font-size:12.5px;line-height:1.75;margin:14px 0;border:1px solid;}
+  .alert.warn{background:#e5bb7215;border-color:#e5bb7255;color:var(--warn);}
+  .alert.info{background:#8fd0d815;border-color:#8fd0d855;color:var(--info);}
+  .alert.ok{background:#72cf9f15;border-color:#72cf9f55;color:var(--ok);}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;}
+  .tier{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;}
+  .tier .k{font-size:11px;color:var(--acc);letter-spacing:.6px;text-transform:uppercase;font-weight:700;}
+  .tier .v{font-size:20px;font-weight:800;margin:6px 0 4px;font-family:var(--font-mono);}
+  .tier p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.6;}
+  .muted{color:var(--muted);}
+</style>
+</head>
+<body class="site-page">
+<div class="lq-wrap">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="logo" href="./index.html">StoneVast <b>石广</b></a>
+    <div class="navlinks">
+      <a href="./index.html">首页</a>
+      <a href="./claim.html">STV 领取</a>
+      <a class="active" href="./liquidity.html" aria-current="page">流动性</a>
+      <a href="./shop.html">周边预售</a>
+      <a href="./heartbeat.html">节点心跳</a>
+      <a href="./dashboard.html#payout-title">到账记录</a>
+      <a class="tg" href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+  </nav>
+
+  <div class="lq-head">
+    <h1>STV 流动性中心</h1>
+    <div class="sub">场外撮合 · 做市池 · LP 激励 —— 三条让 STV「拿得到、卖得掉」的通路。<br>所有价格由市场决定，项目方不承诺收益、不承诺回购价。</div>
+  </div>
+
+  <div class="alert ok">
+    ✅ <b>STV 已部署 BSC 主网</b>（<code>0x61A3eaf9540FF614909183E11162CE3D4af8583E</code>）。场外挂牌即刻可用；DEX 池按「先矿工、后建池」节奏启动。
+  </div>
+
+  <!-- 三条通路总览 -->
+  <div class="grid">
+    <div class="card">
+      <h2>通路 A · 场外撮合</h2>
+      <div class="step"><span class="n">1</span><div><b>填挂牌</b>：写下你要卖/买的 STV 数量、价格、联系方式。</div></div>
+      <div class="step"><span class="n">2</span><div><b>生成文案</b>：一键生成标准格式挂牌，复制到 Telegram 群。</div></div>
+      <div class="step"><span class="n">3</span><div><b>当面成交</b>：对方直接转账，链上可查，无需中介。</div></div>
+      <div class="step"><span class="n">4</span><div><b>留痕</b>：把 txid 贴回群里，形成公开成交记录。</div></div>
+      <div class="alert info" style="margin-bottom:0;">零手续费、零中介、零上架费。适合首批小额成交，先跑出第一笔真实价格。</div>
+    </div>
+
+    <div class="card">
+      <h2>通路 B · PancakeSwap 池</h2>
+      <div class="step"><span class="n">1</span><div>在 BSC 上准备 <b>STV</b> 与 <b>BNB</b>（各一份）。</div></div>
+      <div class="step"><span class="n">2</span><div>打开 PancakeSwap → <b>Liquidity</b> → <b>Add Liquidity V2</b>。</div></div>
+      <div class="step"><span class="n">3</span><div>选择 STV 与 BNB，按当前价格比例注入。</div></div>
+      <div class="step"><span class="n">4</span><div>确认后获得 LP Token，从此任何人可买卖 STV。</div></div>
+      <div class="alert warn" style="margin-bottom:0;">没有真实需求时不要独自填池——空池会被低价砸穿。建议先有 10+ 名真实矿工领取后再启动。</div>
+    </div>
+
+    <div class="card">
+      <h2>通路 C · LP 挖矿激励</h2>
+      <div class="step"><span class="n">1</span><div>项目方从<b>生态 10%（1 亿 STV）</b>中划出激励池。</div></div>
+      <div class="step"><span class="n">2</span><div>任何人向 STV/BNB 池注入流动性，即获得 LP Token。</div></div>
+      <div class="step"><span class="n">3</span><div>质押 LP Token，按份额与时长分得 STV 奖励。</div></div>
+      <div class="step"><span class="n">4</span><div>奖励按区块线性释放，随时可领，不锁本金。</div></div>
+      <div class="alert ok" style="margin-bottom:0;">这是唯一「项目方不出钱、别人出流动性」的方案。用币换深度，杠杆最高。</div>
+    </div>
+  </div>
+
+  <!-- 场外挂牌生成器 -->
+  <div class="card" style="margin-top:18px;">
+    <h2>场外挂牌生成器</h2>
+    <div class="grid" style="margin-top:0;gap:14px;">
+      <div>
+        <label>方向</label>
+        <select id="side">
+          <option value="卖出">卖出 STV</option>
+          <option value="买入">买入 STV</option>
+        </select>
+        <label>数量（STV）</label>
+        <input type="number" id="amount" placeholder="例如 10000" min="0" step="1">
+        <label>目标价格（每 1000 STV 折合 USDT）</label>
+        <input type="number" id="price" placeholder="例如 5" min="0" step="0.01">
+      </div>
+      <div>
+        <label>结算方式</label>
+        <select id="settle">
+          <option value="USDT (BEP20)">USDT (BEP20)</option>
+          <option value="BNB">BNB</option>
+          <option value="USDT (TRC20)">USDT (TRC20)</option>
+        </select>
+        <label>联系方式（Telegram 用户名 / 邮箱）</label>
+        <input type="text" id="contact" placeholder="@yourname" spellcheck="false">
+        <label>你的 BSC 收款地址（可选）</label>
+        <input type="text" id="addr" placeholder="0x…" spellcheck="false">
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn primary" id="genBtn">生成挂牌文案</button>
+      <button class="btn" id="copyBtn">复制</button>
+      <a class="btn" href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener">打开 Telegram 群 →</a>
+    </div>
+    <div class="preview" id="preview">填好左边参数，点「生成挂牌文案」，这里会出现可直接粘贴到群里的标准文本。</div>
+    <div class="alert info" style="margin-bottom:0;">安全提示：只接受<b>链上转账</b>，先小额试单。任何人要求你先转币、先交押金、先发私钥，一律是骗子。</div>
+  </div>
+
+  <!-- 激励参数 -->
+  <div class="card" style="margin-top:18px;">
+    <h2>LP 激励参数（建议方案，部署后可调）</h2>
+    <div class="tiers">
+      <div class="tier"><div class="k">激励总池</div><div class="v">1 亿 STV</div><p>取自生态份额 10%，不占用社区与团队额度</p></div>
+      <div class="tier"><div class="k">释放周期</div><div class="v">36 个月</div><p>按区块线性释放，避免一次性砸盘</p></div>
+      <div class="tier"><div class="k">分配权重</div><div class="v">按 LP 份额</div><p>注入越多、质押越久，分得越多</p></div>
+      <div class="tier"><div class="k">退出规则</div><div class="v">随时赎回</div><p>本金不锁，仅停止累计奖励</p></div>
+    </div>
+    <div class="alert info" style="margin-bottom:0;">合约已部署（BSC 主网 <code>0x61A3eaf9540FF614909183E11162CE3D4af8583E</code>），可随时在 BSCScan 核验。以上流动性参数为方案说明，正式建池时以链上数据为准。</div>
+  </div>
+
+  <div class="alert info">
+    📌 流动性不是越多越好。<b>顺序是：先有真实领主 → 再有场外成交价 → 最后才建池</b>。顺序错了，池子只会变成别人的提款机。
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const tgGroup = 'https://t.me/+ES7qp-bOLURjM2I1';
+
+function generate() {
+  const side = $('side').value;
+  const amount = parseFloat($('amount').value || '0');
+  const price = parseFloat($('price').value || '0');
+  const settle = $('settle').value;
+  const contact = $('contact').value.trim() || '(未填)';
+  const addr = $('addr').value.trim();
+
+  if (!amount || !price) {
+    $('preview').innerHTML = '<b>请先填写数量与价格</b>';
+    return;
+  }
+  const total = amount / 1000 * price;
+  const lines = [
+    '【STV 场外挂牌】',
+    '方向：' + side,
+    '数量：' + amount.toLocaleString('en-US') + ' STV',
+    '单价：' + price + ' USDT / 1000 STV',
+    '总价：' + total.toFixed(2) + ' ' + settle,
+    '结算：' + settle,
+    addr ? '收款地址：' + addr : '',
+    '联系：' + contact,
+    '',
+    '说明：链上转账，先小额试单，txid 回帖留痕。',
+    '本挂牌由发布者自行负责，项目方不背书、不担保成交。'
+  ].filter(Boolean).join('\n');
+  $('preview').textContent = lines;
+  window.__lastPost = lines;
+}
+
+$('genBtn').addEventListener('click', generate);
+$('copyBtn').addEventListener('click', async () => {
+  const txt = window.__lastPost || $('preview').textContent;
+  try { await navigator.clipboard.writeText(txt); $('copyBtn').textContent = '✅ 已复制'; setTimeout(() => $('copyBtn').textContent = '复制', 1600); }
+  catch { alert('复制失败，请手动选中文本复制'); }
+});
+</script>
+<div style="text-align:center;opacity:.55;font-size:12px;margin:24px 0 8px;">本站总访问量 <span id="vPv">…</span> 次 · 今日访客 <span id="vUv">…</span> 人</div>
+</body>
+</html>
