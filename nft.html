@@ -41,12 +41,19 @@
 </head>
 <body class="site-page">
 <div class="wrap">
-  <nav>
-    <div class="logo">⛏ 石广 StoneVast</div>
-    <div class="navlinks">
-      <a href="./index.html">首页</a>
-      <a href="./withdrawals.html">提现实录</a>
-      <a href="./guide.html">节点说明</a>
+  <nav aria-label="主导航">
+    <a class="logo" href="./index.html">StoneVast <b>石广</b></a>
+    <button type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false">MENU</button>
+    <div class="navlinks" id="primary-nav">
+      <a href="./calculator.html">免费测算</a>
+      <a href="./dashboard.html#payout-title">实际到账</a>
+      <a href="./index.html#stv">STV</a>
+      <a href="./claim.html">STV 领取</a>
+      <a href="./liquidity.html">流动性</a>
+      <a href="./guide.html">使用指南</a>
+      <a href="./paths.html">参与路径</a>
+      <a href="./node-docs.html">节点文档</a>
+      <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener noreferrer">Telegram</a>
     </div>
   </nav>
 
@@ -111,11 +118,11 @@
     <div class="grid" id="wall"></div>
   </div>
 
-  <div class="foot">
-    <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">Telegram · 官方公告</a><br>
-    生成脚本开源可复现 · 历史链下登记快照 · 2026-10-19<br>
-    本页为历史归档展示，不构成投资建议，不承诺任何收益。
-  </div>
+  <footer class="foot">
+    <a href="./calculator.html">免费测算</a> · <a href="./dashboard.html#payout-title">实际到账</a> · <a href="./guide.html">使用指南</a> · <a href="./paths.html">参与路径</a> · <a href="./node-docs.html">节点文档</a><br>
+    <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://x.com/sngholn286379" target="_blank" rel="noopener noreferrer">X</a><br>
+    生成脚本开源可复现 · 历史链下登记快照。本页为历史归档展示，不构成投资建议，不承诺任何收益。
+  </footer>
 </div>
 
 <script>
