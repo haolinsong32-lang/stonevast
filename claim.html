@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STV 领取与挖矿 · 石广 StoneVast</title>
+<meta name="description" content="StoneVast Token (STV) 链上领取与挖矿页面：连接钱包、查询社区份额、提交 PoW 挖矿领取、查看出口路径。所有操作在 BSC 链上可验证。">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .claim-wrap{max-width:1180px;margin:0 auto;padding:0 16px 80px;}
+  .claim-head{padding:28px 0 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;}
+  .claim-head h1{font-size:30px;font-weight:800;margin:0;letter-spacing:.5px;}
+  .claim-head .sub{color:var(--sub);font-size:13px;margin-top:6px;}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;color:var(--sub);background:var(--surface);}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);}
+  .pill.live .dot{background:var(--ok);box-shadow:0 0 8px var(--ok);}
+  .pill.live{color:var(--ok);border-color:#2ecc8f55;}
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:18px;}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;}
+  .card.glass{background:linear-gradient(145deg,rgba(21,26,30,.85),rgba(16,20,23,.9));backdrop-filter:blur(8px);}
+  .card h2{font-size:15px;color:var(--acc);margin:0 0 14px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+  .card h3{font-size:13px;color:var(--txt);margin:18px 0 8px;font-weight:600;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-raised);color:var(--txt);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .18s;font-family:inherit;}
+  .btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px);}
+  .btn.primary{background:linear-gradient(135deg,var(--acc),#d88b42);color:#15110d;border-color:transparent;}
+  .btn.primary:hover{filter:brightness(1.08);color:#15110d;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+  select,input[type=text],input[type=number]{background:var(--surface);border:1px solid var(--line);color:var(--txt);padding:9px 12px;border-radius:8px;font-size:13px;font-family:var(--font-mono);outline:none;transition:border-color .15s;}
+  select:focus,input:focus{border-color:var(--acc);}
+  select{cursor:pointer;}
+  .addr{font-family:var(--font-mono);font-size:12px;color:var(--acc2);word-break:break-all;background:var(--surface);padding:8px 10px;border-radius:6px;border:1px dashed var(--line);}
+  .stat{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);}
+  .stat:last-child{border-bottom:none;}
+  .stat .k{color:var(--sub);font-size:12.5px;}
+  .stat .v{font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--txt);}
+  .stat .v.ok{color:var(--ok);}
+  .stat .v.warn{color:var(--warn);}
+  .log{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:var(--font-mono);font-size:11.5px;line-height:1.8;height:180px;overflow-y:auto;}
+  .log .ok{color:var(--ok);} .log .warn{color:var(--warn);} .log .bad{color:var(--bad);} .log .info{color:var(--info);}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;}
+  th{color:var(--sub);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;}
+  tr:last-child td{border-bottom:none;}
+  .mono{font-family:var(--font-mono);}
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;}
+  .badge.ok{background:#2ecc8f22;color:var(--ok);}
+  .badge.soon{background:#dbb26b22;color:var(--warn);}
+  .exit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px;}
+  .exit{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;transition:all .2s;}
+  .exit:hover{border-color:var(--acc);transform:translateY(-2px);}
+  .exit h4{margin:0 0 6px;font-size:13.5px;color:var(--txt);}
+  .exit p{margin:0;font-size:12px;color:var(--sub);line-height:1.65;}
+  .exit .tag{font-size:10.5px;color:var(--acc);font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+  .progress{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-top:6px;}
+  .progress > div{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc-strong));transition:width .3s;}
+  .tip{font-size:12px;color:var(--sub);line-height:1.75;margin-top:8px;}
+  .tip b{color:var(--txt);}
+  .alert{padding:12px 14px;border-radius:8px;font-size:12.5px;line-height:1.7;margin-bottom:14px;border:1px solid;}
+  .alert.warn{background:#dbb26b15;border-color:#dbb26b55;color:var(--warn);}
+  .alert.info{background:#a9c4cd15;border-color:#a9c4cd55;color:var(--info);}
+  .muted{color:var(--muted);}
+  .reveal{opacity:0;transform:translateY(8px);transition:all .4s;}
+  .reveal.show{opacity:1;transform:none;}
+</style>
+</head>
+<body class="site-page">
+<div class="claim-wrap">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="logo" href="./index.html">StoneVast <b>石广</b></a>
+    <div class="navlinks">
+      <a href="./index.html">首页</a>
+      <a class="active" href="./claim.html" aria-current="page">STV 领取</a>
+      <a href="./liquidity.html">流动性</a>
+      <a href="./shop.html">周边预售</a>
+      <a href="./heartbeat.html">节点心跳</a>
+      <a href="./dashboard.html#payout-title">到账记录</a>
+      <a class="tg" href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener">Telegram ↗</a>
+      <a href="https://x.com/sngholn286379" target="_blank" rel="noopener">X ↗</a>
+    </div>
+  </nav>
+
+  <div class="claim-head">
+    <div>
+      <h1>StoneVast Token · STV 领取中心</h1>
+      <div class="sub">连接 BSC 钱包 · 查看链上社区份额 · 提交 PoW 挖矿领取 · 全部操作可在 BscScan 核验</div>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="shareBtn">🔗 复制链接 / 分享</button>
+      <span class="pill" id="netPill"><span class="dot"></span><span id="netLabel">未连接</span></span>
+    </div>
+  </div>
+
+  <!-- 部署状态提示 -->
+  <div class="alert info" id="deployAlert" style="margin-top:16px;">
+    ✅ STV 主网合约已部署（BSC Chain ID 56）。<b>合约地址已自动填入</b>，连接钱包即可查看链上状态并领取。测试网仅用于流程体验，无真实代币。
+  </div>
+
+  <div class="grid2">
+    <!-- 左：钱包 + 状态 -->
+    <div class="reveal">
+      <div class="card glass">
+        <h2>① 连接钱包</h2>
+        <div class="row">
+          <select id="netSelect" style="min-width:180px;">
+            <option value="56">BSC 主网 (Chain ID 56)</option>
+            <option value="97">BSC 测试网 (Chain ID 97)</option>
+            <option value="31337">本地 Hardhat (31337)</option>
+          </select>
+          <button class="btn primary" id="connectBtn">连接 MetaMask</button>
+        </div>
+        <div class="tip">支持 MetaMask / OKX Wallet / 任何 EIP-1193 钱包。<b>私钥只在你本机</b>，本页不上传任何私钥。</div>
+        <div id="walletInfo" style="display:none;margin-top:14px;">
+          <div class="stat"><span class="k">当前账户</span><span class="v mono" id="account" style="font-size:13px;">—</span></div>
+          <div class="stat"><span class="k">BNB 余额 (Gas)</span><span class="v" id="bnbBal">—</span></div>
+          <div class="stat"><span class="k">你的 STV 余额</span><span class="v ok" id="stvBal">—</span></div>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h2>② 合约状态（链上实时）</h2>
+        <div class="row" style="margin-bottom:12px;">
+          <input type="text" id="contractAddr" placeholder="0x61A3eaf9540FF614909183E11162CE3D4af8583E（主网合约，可留空自动载入）" style="flex:1;min-width:260px;" spellcheck="false">
+          <button class="btn" id="loadBtn">载入</button>
+        </div>
+        <div class="stat"><span class="k">社区份额剩余（可领取池）</span><span class="v" id="sCommunity">—</span></div>
+        <div class="stat"><span class="k">当前 PoW 难度</span><span class="v mono" id="sTarget" style="font-size:11px;">—</span></div>
+        <div class="stat"><span class="k">单次有效哈希奖励</span><span class="v" id="sReward">—</span></div>
+        <div class="stat"><span class="k">每矿工每日上限 / 全网每日硬顶</span><span class="v" id="sDaily">—</span></div>
+        <div class="stat"><span class="k">全网今日剩余可释放</span><span class="v ok" id="sGlobalLeft">—</span></div>
+        <div class="stat"><span class="k">你今日剩余可领</span><span class="v ok" id="sMine">—</span></div>
+        <div class="stat"><span class="k">领取资格（Pro 白名单）</span><span class="v" id="sWhite">—</span></div>
+        <div class="stat"><span class="k">PoW 总提交数</span><span class="v" id="sNonce">—</span></div>
+      </div>
+    </div>
+
+    <!-- 右：挖矿 + 出口 -->
+    <div class="reveal">
+      <div class="card glass">
+        <h2>③ PoW 挖矿领取</h2>
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn primary" id="mineBtn" disabled>⛏ 开始挖矿</button>
+          <button class="btn" id="stopBtn" disabled>停止</button>
+          <span class="pill" id="mineStatus" style="margin-left:auto;"><span class="dot"></span>待机</span>
+        </div>
+        <div class="stat"><span class="k">已尝试哈希</span><span class="v mono" id="tryCount">0</span></div>
+        <div class="stat"><span class="k">本轮目标奖励</span><span class="v" id="rewardEst">—</span></div>
+        <div class="progress"><div id="progBar" style="width:0%"></div></div>
+        <div class="log" id="mineLog" aria-live="polite"><span class="info">[待机] 点「开始挖矿」在本机计算有效 PoW 哈希，满足难度即自动提交领取。</span></div>
+        <div class="tip">挖矿在<b>你的浏览器</b>本地计算（keccak256），不依赖服务器。算力越强，找到有效哈希越快。每 24 小时额度自动重置。</div>
+      </div>
+
+      <div class="card glass">
+        <h2>④ 出口 · 拿到 STV 后能干什么</h2>
+        <div class="row" style="margin-bottom:10px;">
+          <a class="btn" href="./liquidity.html">打开流动性中心 →</a>
+        </div>
+        <div class="exit-grid">
+          <div class="exit">
+            <div class="tag">路径 A · 兑换</div>
+            <h4>PancakeSwap 交易</h4>
+            <p>部署后我们会创建 STV/BNB 流动性池。你可以在 PancakeSwap 把 STV 换成 BNB / USDT，随时退出。<br><span class="muted">流动性将在有真实矿工领取后启动，避免空池被砸。</span></p>
+          </div>
+          <div class="exit">
+            <div class="tag">路径 B · 场外</div>
+            <h4>登记兑换通道</h4>
+            <p>不想走 DEX？在 Telegram 登记你的 STV 数量和目标价，项目方或其他持有者直接撮合。<br><span class="muted">即将开放 · <span class="badge soon">SOON</span></span></p>
+          </div>
+          <div class="exit">
+            <div class="tag">路径 C · 持有</div>
+            <h4>绑定算力空投</h4>
+            <p>持有 STV 并登记 PRL 挖矿地址，按真实算力比例每月领取额外空投。持有越久、算力越强，份额越大。<br><span class="muted">链上可验证 · <span class="badge ok">ACTIVE</span></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 领取记录 -->
+  <div class="card glass reveal" style="margin-top:18px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;">⑤ 链上领取记录</h2>
+      <button class="btn" id="refreshLog">刷新</button>
+    </div>
+    <div class="tip" id="logEmpty" style="margin-top:10px;">暂无记录。开始挖矿或等传统批量释放后，这里会显示链上事件。</div>
+    <div class="table-scroll" style="overflow-x:auto;margin-top:8px;">
+      <table id="claimTable" style="display:none;">
+        <thead><tr><th>类型</th><th>矿工/接收方</th><th>数量 (STV)</th><th>证据哈希</th><th>区块</th></tr></thead>
+        <tbody id="claimTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="alert info" style="margin-top:8px;">
+    🔒 安全声明：本页不存储、不上传你的私钥或助记词。所有交易需你在钱包内手动确认。<b>切勿把私钥发给任何人</b>，包括项目方与"客服"。
+    STV 不承诺收益、回本或升值；加密资产波动剧烈，请自行评估风险。
+  </div>
+</div>
+
+<!-- ethers v6 CDN -->
+<script src="https://cdn.ethers.org/lib/v6.13.4/ethers.umd.min.js"></script>
+<script src="./site.js"></script>
+<script>
+/* ============== StoneVast STV 领取页 ============== */
+const NETWORKS = {
+  56: { name: 'BSC 主网', rpc: 'https://bsc-dataseed1.binance.org/', symbol: 'BNB', explorer: 'https://bscscan.com' },
+  97: { name: 'BSC 测试网', rpc: 'https://data-seed-prebsc-1-s1.bnbchain.org:8545/', symbol: 'tBNB', explorer: 'https://testnet.bscscan.com' },
+  31337: { name: '本地 Hardhat', rpc: 'http://127.0.0.1:8545', symbol: 'ETH', explorer: '' }
+};
+const CONTRACT_ADDRS = { 56: '0x61A3eaf9540FF614909183E11162CE3D4af8583E', 97: '', 31337: '' }; // BSC 主网已部署
+
+const STV_ABI = [
+  'function symbol() view returns (string)',
+  'function name() view returns (string)',
+  'function totalSupply() view returns (uint256)',
+  'function decimals() view returns (uint8)',
+  'function balanceOf(address) view returns (uint256)',
+  'function communityBalance() view returns (uint256)',
+  'function powTarget() view returns (bytes32)',
+  'function powRewardPerBlock() view returns (uint256)',
+  'function powDailyLimit() view returns (uint256)',
+  'function globalDailyLimit() view returns (uint256)',
+  'function globalDailyReleased() view returns (uint256)',
+  'function globalDailyRemaining() view returns (uint256)',
+  'function powWhitelistRequired() view returns (bool)',
+  'function powWhitelist(address) view returns (bool)',
+  'function powNonce() view returns (uint256)',
+  'function minerDailyRemaining(address) view returns (uint256)',
+  'function submitPoW(bytes, bytes32)',
+  'event MiningPoWClaimed(address indexed miner, bytes32 powHash, uint256 reward, bytes32 newPowTarget)',
+  'event MiningAwardsReleased(uint256 totalAmount, uint256 minerCount, uint256 totalShares, bytes32 miningProofHash)'
+];
+
+let provider, signer, account, contract, mining = false;
+let mineNonce = 0, tryCount = 0, mineTimer = null;
+
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 4) => Number(ethers.formatUnits(n || 0n, 18)).toLocaleString('en-US', { maximumFractionDigits: d });
+const shortAddr = a => a ? a.slice(0, 6) + '…' + a.slice(-4) : '—';
+const log = (msg, cls = '') => {
+  const el = $('mineLog');
+  const t = new Date().toLocaleTimeString();
+  el.innerHTML += `\n<span class="${cls}">[${t}] ${msg}</span>`;
+  el.scrollTop = el.scrollHeight;
+};
+
+// 入场动画
+document.querySelectorAll('.reveal').forEach((el, i) => setTimeout(() => el.classList.add('show'), 80 * i));
+
+async function connectWallet() {
+  if (!window.ethereum) { alert('未检测到钱包。请先安装 MetaMask 或 OKX Wallet。'); return; }
+  try {
+    const chainId = Number($('netSelect').value);
+    await switchNetwork(chainId);
+    const accs = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    account = accs[0];
+    provider = new ethers.BrowserProvider(window.ethereum);
+    signer = await provider.getSigner();
+    $('account').textContent = account;
+    $('walletInfo').style.display = 'block';
+    $('netPill').classList.add('live');
+    $('netLabel').textContent = NETWORKS[chainId].name + ' · ' + shortAddr(account);
+    $('mineBtn').disabled = false;
+    await refreshBalances();
+    await loadContract();
+  } catch (e) { log('连接失败: ' + e.message, 'bad'); }
+}
+
+async function switchNetwork(chainId) {
+  const hex = '0x' + chainId.toString(16);
+  try { await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hex }] }); }
+  catch (e) {
+    if (e.code === 4902) {
+      const n = NETWORKS[chainId];
+      await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [{
+        chainId: hex, chainName: n.name, nativeCurrency: { name: n.symbol, symbol: n.symbol, decimals: 18 },
+        rpcUrls: [n.rpc], blockExplorerUrls: n.explorer ? [n.explorer] : []
+      }] });
+    } else throw e;
+  }
+}
+
+async function refreshBalances() {
+  if (!account) return;
+  const bnb = await provider.getBalance(account);
+  $('bnbBal').textContent = ethers.formatEther(bnb).slice(0, 8) + ' ' + NETWORKS[Number($('netSelect').value)].symbol;
+  if (contract) {
+    const stv = await contract.balanceOf(account);
+    $('stvBal').textContent = fmt(stv);
+  }
+}
+
+async function loadContract() {
+  const addr = $('contractAddr').value.trim() || CONTRACT_ADDRS[Number($('netSelect').value)];
+  if (!addr || !ethers.isAddress(addr)) {
+    log('合约地址未填入或格式错误（部署后会自动填入）', 'warn');
+    $('mineBtn').disabled = true;
+    return;
+  }
+  try {
+    // 未连接钱包时用只读 RPC，也能查看链上状态
+    const chainId = Number($('netSelect').value);
+    const runner = signer || new ethers.JsonRpcProvider(NETWORKS[chainId].rpc);
+    contract = new ethers.Contract(addr, STV_ABI, runner);
+    const [comm, target, reward, daily, globalLimit, globalLeft, nonce, whiteRequired] = await Promise.all([
+      contract.communityBalance(), contract.powTarget(), contract.powRewardPerBlock(),
+      contract.powDailyLimit(),
+      contract.globalDailyLimit().catch(() => null),
+      contract.globalDailyRemaining().catch(() => null),
+      contract.powNonce(), contract.powWhitelistRequired()
+    ]);
+    $('sCommunity').textContent = fmt(comm) + ' STV';
+    $('sTarget').textContent = target.slice(0, 18) + '…';
+    $('sReward').textContent = fmt(reward) + ' STV';
+    $('sDaily').textContent = fmt(daily) + (globalLimit ? (' / ' + fmt(globalLimit)) : '') + ' STV';
+    $('sGlobalLeft').textContent = globalLeft ? (fmt(globalLeft) + ' STV') : '—';
+    $('sNonce').textContent = nonce.toString();
+
+    let eligible = true;
+    if (whiteRequired) {
+      if (!account) {
+        $('sWhite').textContent = '已开启 · 连接钱包后校验';
+        eligible = false;
+      } else {
+        eligible = await contract.powWhitelist(account);
+        $('sWhite').textContent = eligible ? '已通过 ✅' : '未登记（需 Pro 订阅）';
+        if (!eligible) log('当前钱包未在 Pro 白名单内，请先订阅后联系我们登记地址。', 'warn');
+      }
+    } else {
+      $('sWhite').textContent = '已向所有人开放';
+    }
+
+    if (account) {
+      const mine = await contract.minerDailyRemaining(account);
+      $('sMine').textContent = fmt(mine) + ' STV';
+    } else {
+      $('sMine').textContent = '连接钱包后显示';
+    }
+    $('mineBtn').disabled = !signer || !eligible;
+    log('合约载入成功：社区池 ' + fmt(comm) + ' STV', 'ok');
+    await refreshBalances();
+  } catch (e) {
+    log('载入合约失败: ' + e.message, 'bad');
+    $('mineBtn').disabled = true;
+  }
+}
+
+/* ====== 浏览器端 PoW 挖矿 ====== */
+async function startMining() {
+  if (!contract || !signer) { log('请先连接钱包并载入合约', 'warn'); return; }
+  mining = true; tryCount = 0; mineNonce = Date.now();
+  $('mineBtn').disabled = true; $('stopBtn').disabled = false;
+  $('mineStatus').querySelector('.dot').style.background = 'var(--ok)';
+  $('mineStatus').classList.add('live'); $('mineStatus').lastChild.textContent = '挖矿中';
+  log('开始本地 PoW 计算…', 'info');
+  mineLoop();
+}
+function stopMining() {
+  mining = false; clearTimeout(mineTimer);
+  $('mineBtn').disabled = false; $('stopBtn').disabled = true;
+  $('mineStatus').classList.remove('live'); $('mineStatus').lastChild.textContent = '已停止';
+  log('挖矿已停止', 'warn');
+}
+async function mineLoop() {
+  if (!mining) return;
+  const target = await contract.powTarget();
+  // 批量计算 5000 次再让出主线程
+  for (let i = 0; i < 5000 && mining; i++) {
+    const nonce = mineNonce++;
+    const raw = ethers.solidityPacked(['address', 'uint256'], [account, nonce]);
+    const hash = ethers.keccak256(raw);
+    tryCount++;
+    if (hash <= target) {
+      await submitPoW(raw, hash);
+      break;
+    }
+  }
+  $('tryCount').textContent = tryCount.toLocaleString();
+  $('progBar').style.width = Math.min(100, tryCount / 50000 * 100) + '%';
+  if (mining) mineTimer = setTimeout(mineLoop, 30);
+}
+async function submitPoW(raw, hash) {
+  try {
+    log('找到有效哈希 ' + hash.slice(0, 14) + '… 正在提交', 'info');
+    const tx = await contract.submitPoW(raw, hash);
+    log('交易已广播: ' + shortTx(tx.hash), 'info');
+    await tx.wait();
+    log('✅ 领取成功！请在钱包确认到账', 'ok');
+    await loadContract();
+    await fetchClaimLog();
+  } catch (e) {
+    log('提交失败: ' + (e.reason || e.message), 'bad');
+  }
+}
+function shortTx(h) { return h.slice(0, 10) + '…' + h.slice(-6); }
+
+/* ====== 领取记录 ====== */
+async function fetchClaimLog() {
+  if (!contract) return;
+  const filter = contract.filters.MiningPoWClaimed();
+  const latest = await contract.runner.provider.getBlockNumber();
+  const events = await contract.queryFilter(filter, Math.max(0, latest - 2000), latest).catch(() => []);
+  const tbody = $('claimTbody'); tbody.innerHTML = '';
+  if (events.length === 0) { $('logEmpty').style.display = 'block'; $('claimTable').style.display = 'none'; return; }
+  $('logEmpty').style.display = 'none'; $('claimTable').style.display = 'table';
+  events.slice(-30).reverse().forEach(ev => {
+    const [miner, hash, reward] = ev.args;
+    tbody.innerHTML += `<tr><td><span class="badge ok">PoW 领取</span></td><td class="mono">${shortAddr(miner)}</td><td class="mono">${fmt(reward)}</td><td class="mono" style="font-size:11px;">${hash.slice(0,14)}…</td><td class="mono">${ev.blockNumber}</td></tr>`;
+  });
+}
+
+/* ====== 事件绑定 ====== */
+$('connectBtn').addEventListener('click', connectWallet);
+$('mineBtn').addEventListener('click', startMining);
+$('stopBtn').addEventListener('click', stopMining);
+$('loadBtn').addEventListener('click', loadContract);
+$('refreshLog').addEventListener('click', fetchClaimLog);
+$('netSelect').addEventListener('change', () => { if (window.ethereum) connectWallet(); });
+
+if (window.ethereum) {
+  window.ethereum.on('accountsChanged', () => location.reload());
+  window.ethereum.on('chainChanged', () => location.reload());
+}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var done = function () { btn.textContent = '✓ 已复制链接'; };
+    var fail = function () { btn.textContent = '✗ 复制失败，请手动复制地址栏'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(done).catch(function () {
+        var ta = document.createElement('textarea');
+        ta.value = location.href;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+        document.body.removeChild(ta);
+      });
+    } else {
+      fail();
+    }
+    setTimeout(function () { btn.textContent = '🔗 复制链接 / 分享'; }, 2000);
+  });
+})();
+</script>
+<div style="text-align:center;opacity:.55;font-size:12px;margin:24px 0 8px;">本站总访问量 <span id="vPv">…</span> 次 · 今日访客 <span id="vUv">…</span> 人</div>
+</body>
+</html>
