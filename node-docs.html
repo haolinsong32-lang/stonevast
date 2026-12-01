@@ -36,31 +36,36 @@
 <body class="site-page" data-density="document">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="wrap">
-  <nav aria-label="主导航">
+  <nav class="site-nav" aria-label="主导航">
     <a class="logo" href="./index.html">StoneVast <b>石广</b></a>
     <button type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false">MENU</button>
     <div class="navlinks" id="primary-nav">
+      <a href="./index.html">首页</a>
       <a href="./calculator.html">免费测算</a>
-      <a href="./dashboard.html#payout-title">实际到账</a>
       <a href="./guide.html">使用指南</a>
       <a href="./paths.html">参与路径</a>
-      <a class="back active" href="./node-docs.html">节点文档</a>
-      <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a class="active" href="./node-docs.html" aria-current="page">节点文档</a>
+      <a href="./claim.html">STV 领取</a>
+      <a href="./liquidity.html">流动性</a>
+      <a href="./shop.html">周边预售</a>
+      <a href="./heartbeat.html">节点心跳</a>
+      <a href="./dashboard.html#payout-title">实际到账</a>
+      <a class="tg" href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
     </div>
   </nav>
 
   <main id="main">
-    <header class="hero site-reveal">
-      <div class="kicker">NODE ENGINEERING / 接口与状态</div>
+    <header class="page-hero site-reveal">
+      <div class="eyebrow">NODE ENGINEERING / 接口与状态</div>
       <h1>关系无限延伸，<span>结算只认证据</span></h1>
       <p class="lede">本文说明登记、无限级减半费率、节点令牌、心跳、公开钱包与关系查询契约。节点功能不是免费测算、官方下载或挖矿启动的必经步骤。</p>
       <div class="hero-actions"><a href="./index.html#registry">前往节点登记</a><a href="./dashboard.html#payout-title">独立查看实际到账</a></div>
-      <div class="doc-meta">DOCUMENT STATUS / 2026-11-18 · RULE / infinite-halving-v1 · 实际响应以服务端当前版本为准</div>
+      <div class="doc-meta">DOCUMENT STATUS / 2026-11-22 · RULE / infinite-halving-v2-alpha · 实际响应以服务端当前版本为准</div>
     </header>
 
     <section class="card site-reveal" aria-labelledby="boundary-title">
       <h2 id="boundary-title">先读边界</h2>
-      <div class="box warn"><b>登记不产生收入，分账权益不等于实际付款。</b>无限级整数分账与冲正核心已实现，但生产结算仍未开启：必须先建立可信的「链上事件 → 产币节点 UID」映射。没有真实净产出、最终确认事件、有效关系或公开地址，就不会形成可付款权益。</div>
+      <div class="box warn"><b>登记不产生收入，分账权益不等于实际付款。</b>无限级整数分账、冲正、节点本地 dry-run 与付款接口核心已实现，但生产结算仍未开启：可信的「链上事件 → 产币节点 UID」映射、PRL 官方地址/签名/交易规范及独立 RPC 尚未完成真实环境核验。没有真实净产出、最终确认事件、有效关系或经核验的地址，就不会形成可付款权益。</div>
       <div class="boundary">
         <div class="box ok"><b>可以记录</b><br>节点 UID、无限邀请关系、减半费率资格、公开 IRON 地址、心跳状态与整数分账流水。</div>
         <div class="box bad"><b>不要提交</b><br>助记词、私钥、钱包密码、交易所 API Key、身份证件或任何付款授权信息。</div>
@@ -81,6 +86,19 @@
         </tbody>
       </table></div>
       <p class="footnote">卡密字符集避免使用易混淆的 <code>0 / O / 1 / I</code>。已经使用的卡密不能再次登记或激活。</p>
+    </section>
+
+    <section class="card site-reveal" aria-labelledby="key-tiers-title">
+      <h2 id="key-tiers-title">卡密等级</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>类型</th><th>角色</th><th>发放方式</th><th>费率资格（仅真实净产出）</th></tr></thead>
+        <tbody>
+          <tr><td><code>A</code></td><td>超级创世 <code>alpha</code></td><td>官方限量，总量 3 个</td><td>L1 35%、L2 3%、L3 1.5%、L4 起逐级减半</td></tr>
+          <tr><td><code>B</code></td><td>创世 <code>genesis</code></td><td>官方定向发放</td><td>L1 30%、L2 2%、L3 1%、L4 起逐级减半</td></tr>
+          <tr><td><code>C</code></td><td>普通节点 <code>user</code></td><td>常规邀请登记</td><td>L1 5%、L2 2%、L3 1%、L4 起逐级减半</td></tr>
+        </tbody>
+      </table></div>
+      <p class="hint">A 型只增加官方限量等级，不会自动改写已登记 B/C 节点的比例；所有费率都只是分账资格，不等于实际到账、收益承诺或回本保证。</p>
     </section>
 
     <section class="card site-reveal" aria-labelledby="register-title">
@@ -111,7 +129,7 @@ Content-Type: application/json
   "key": "SV-XXXXXXXX",
   "uid": "服务端返回的节点标识"
 }</pre>
-      <p class="hint">激活表示把有效卡密用于已有节点记录，并推进卡密状态。创世角色只影响 L1 直推费率，不保证收益或付款，也不代表恢复 Pro 收款。若当前服务端未开放该操作，应以实际错误响应为准，不由前端伪造成功状态。</p>
+      <p class="hint">激活表示把有效卡密用于已有节点记录，并推进卡密状态。A/B/C 角色只影响对应层级的费率资格，不保证收益或付款，也不代表恢复 Pro 收款。若当前服务端未开放该操作，应以实际错误响应为准，不由前端伪造成功状态。</p>
     </section>
 
     <section class="card site-reveal" aria-labelledby="wallet-title">
@@ -129,6 +147,41 @@ Content-Type: application/json
         <li><b>只记录，不等于付款：</b>保存成功只表示地址记录更新，不产生收益、欠款、付款或提现；后续分账权益也必须单独核验，不能写成已到账。</li>
       </ol>
       <div class="box warn">修改公开地址前应人工核对。不要把截图、钱包导出或聊天记录中的私密信息粘贴到该输入框。</div>
+    </section>
+
+    <section class="card site-reveal" aria-labelledby="prl-payout-title">
+      <h2 id="prl-payout-title">PRL 本地签名与自动分账（未开启生产结算）</h2>
+      <div class="box warn"><b>当前仅用于本地 dry-run 与 Fake 测试。</b>真实 PRL 地址/签名验证、官方交易与 RPC 适配、Kryptex worker 到 <code>txid:vout</code> 的归属尚未核验；生产地址绑定会明确返回不可用。接口存在不代表已经能够真实付款。</div>
+      <ol class="sequence">
+        <li><b>只认真实净产出：</b>仅最终确认、可独立核验且能唯一归属产出节点 UID 的矿池净产出进入完整上级链分账；无法归属的事件标为 <code>unmapped</code>，不生成应计。</li>
+        <li><b>密钥只留在节点本机：</b>矿池款进入产出节点专用 PRL 地址，节点本地计算、签名和广播。服务器不保存私钥、助记词、钱包密码或原始交易，也不代替节点签名。</li>
+        <li><b>先授权再预留：</b>PRL 地址须通过挑战与签名绑定；节点复核 manifest 的完整祖先、角色、费率、金额和地址版本后，先取得服务器 intent 预留，再签名并绑定唯一 txid。换址不回写既有应计快照。</li>
+        <li><b>费用与异常不转嫁：</b>实际手续费从对应受益人的毛分账中扣除；低于 dust/安全门槛或专用账户余额不足时继续累计，不负债付款。确认数倒退、重组或证据不一致时进入人工复核，不自动补付。</li>
+        <li><b>独立确认才算付款：</b>节点观察只作为证据提示；只有服务端通过独立 PRL RPC 核对 txid、收款地址、净额和最终确认数后，才能标记 <code>paid</code>。</li>
+      </ol>
+      <pre class="contract">POST /api/v1/node/prl-address/challenge
+POST /api/v1/node/prl-address/bind
+POST /api/v1/node/payout/manifest
+POST /api/v1/node/payout/intent
+POST /api/v1/node/payout/signed
+POST /api/v1/node/payout/observation</pre>
+      <p class="hint">以上接口使用 UID + nodeToken 认证；令牌放请求体或 <code>Authorization: Bearer</code> 头，不放 URL 查询字符串。签名上报只包含 intent、txid、费用和预期收款信息，不上传原始交易或签名材料。</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>状态</th><th>含义</th><th>不代表什么</th></tr></thead>
+        <tbody>
+          <tr><td><code>unmapped</code></td><td>事件无法唯一归属产出节点 UID。</td><td>不产生上级应计或付款。</td></tr>
+          <tr><td><code>address_required</code></td><td>应计缺少经核验的 PRL 地址。</td><td>不能进入付款清单。</td></tr>
+          <tr><td><code>accrued_not_paid</code></td><td>已按真实净产出记账，尚未预留或支付。</td><td>不是欠款承诺或实际到账。</td></tr>
+          <tr><td><code>ready</code></td><td>本地累计达到付款条件，可申请 intent。</td><td>尚未签名或广播。</td></tr>
+          <tr><td><code>intent_reserved</code></td><td>服务器已原子冻结条目、金额与地址版本。</td><td>不是链上交易或付款成功。</td></tr>
+          <tr><td><code>signed</code></td><td>本地已签名并绑定唯一 txid。</td><td>不证明已经广播。</td></tr>
+          <tr><td><code>broadcast</code></td><td>节点报告已尝试广播。</td><td>节点报告本身不证明到账。</td></tr>
+          <tr><td><code>confirming</code></td><td>交易已观察到，等待既定最终确认。</td><td>未达到 <code>paid</code> 条件。</td></tr>
+          <tr><td><code>paid</code></td><td>服务端独立 RPC 已核验全部付款条件。</td><td>不能由节点观察直接设置。</td></tr>
+          <tr><td><code>manual_review</code></td><td>证据冲突、重组或确认数倒退，等待人工对账。</td><td>不得自动重签、双付或标记成功。</td></tr>
+        </tbody>
+      </table></div>
+      <p class="footnote">节点本地的 <code>confirmed</code> 只表示本地观察达到阈值，不等于服务端 <code>paid</code>。默认 <code>dryRun: true</code>；真实广播必须由节点所有者在本机同时设置 <code>PRL_AUTO_PAYOUT=1</code> 与 <code>PRL_BROADCAST_ENABLED=1</code> 并关闭 dry-run。首次主网小额付款仍是独立上线操作，须再次人工确认金额、收款地址和费用；当前实施未设置这些开关，也未执行真实付款。</p>
     </section>
 
     <section class="card site-reveal" aria-labelledby="query-title">
@@ -187,7 +240,7 @@ GET /api/v1/node/stats</pre>
       <h2 id="status-title">当前服务状态</h2>
       <ul class="steps">
         <li><b>节点登记：</b>可选的记录功能，不是下载或运行挖矿软件的前提。</li>
-        <li><b>生产结算：</b>整数分账与冲正核心已实现，但可信的「链上事件 → 产币节点 UID」生产映射尚未配置，因此未开启生产分账；仅凭 UID、关系或公开地址不得自动打款。</li>
+        <li><b>生产结算：</b>整数分账、冲正、本地 dry-run 与付款接口核心已实现，但真实事件归属、PRL 官方签名/交易适配及独立 RPC 尚未完成核验，因此未开启生产分账或真实广播；仅凭 UID、关系、公开地址或节点观察不得自动打款或显示 <code>paid</code>。</li>
         <li><b>Pro：</b>收款与自助激活暂停，不提供价格、付款或续费入口。</li>
         <li><b>安全：</b>任何自称官方的人都不会因登记、激活或支持而索取助记词、私钥或钱包密码。</li>
       </ul>
