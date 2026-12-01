@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周边预售登记 · 石广 StoneVast</title>
+<meta name="description" content="StoneVast 周边预售意向登记：T恤、棒球帽、贴纸、钥匙扣。当前仅登记意向，不收款；STV 支付通道待主网部署后开放。">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .shop-wrap{max-width:1080px;margin:0 auto;padding:0 16px 80px;}
+  .shop-head{padding:28px 0 18px;border-bottom:1px solid var(--line);}
+  .shop-head h1{font-size:30px;font-weight:800;margin:0;}
+  .shop-head .sub{color:var(--sub);font-size:13px;margin-top:8px;line-height:1.75;}
+  a.back{color:var(--sub);text-decoration:none;font-size:13px;}
+  a.back:hover{color:var(--acc);}
+  .notice{margin-top:18px;padding:14px 16px;border-left:3px solid #e0a44a;background:rgba(224,164,74,.08);border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.8;color:#d9c6a8;}
+  .goods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px;}
+  .good{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s;}
+  .good:hover{transform:translateY(-3px);border-color:rgba(255,178,107,.4);}
+  .good img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#0e1216;}
+  .good .body{padding:14px 15px 16px;}
+  .good h3{margin:0 0 6px;font-size:15px;color:#fff;}
+  .good p{margin:0 0 10px;font-size:12.5px;line-height:1.7;color:#a9b6c1;}
+  .price{display:flex;align-items:baseline;gap:8px;font-family:var(--font-mono);}
+  .price b{font-size:17px;color:#ffcf9a;}
+  .price small{font-size:11px;color:#75818c;}
+  .tagline{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#8fd0d8;border:1px solid rgba(143,208,216,.35);border-radius:999px;padding:3px 8px;margin-bottom:8px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:24px;}
+  .panel h2{font-size:15px;color:var(--acc);margin:0 0 6px;font-weight:700;letter-spacing:.4px;}
+  .panel .hint{margin:0 0 16px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:720px){.form-grid{grid-template-columns:1fr;}}
+  .fld{display:flex;flex-direction:column;gap:6px;}
+  .fld label{font-size:12px;color:var(--sub);}
+  .fld input,.fld select,.fld textarea{background:var(--surface);border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:9px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s;}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,178,107,.14);}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface-raised);color:var(--txt);font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;font-family:inherit;}
+  .btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px);}
+  .btn.primary{background:linear-gradient(135deg,var(--acc),#d88b42);color:#15110d;border-color:transparent;}
+  .out{margin-top:16px;background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:14px;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;color:#b9c6d2;white-space:pre-wrap;min-height:44px;}
+  .foot{margin-top:26px;font-size:12px;line-height:1.9;color:#75818c;}
+</style>
+</head>
+<body class="site-page">
+<div class="shop-wrap">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="logo" href="./index.html">StoneVast <b>石广</b></a>
+    <div class="navlinks">
+      <a href="./index.html">首页</a>
+      <a href="./claim.html">STV 领取</a>
+      <a href="./liquidity.html">流动性</a>
+      <a class="active" href="./shop.html" aria-current="page">周边预售</a>
+      <a href="./heartbeat.html">节点心跳</a>
+      <a href="./dashboard.html#payout-title">到账记录</a>
+      <a class="tg" href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+  </nav>
+  <div class="shop-head">
+    <h1>周边预售登记</h1>
+    <p class="sub">StoneVast 周边：T恤、棒球帽、贴纸、钥匙扣。<br>当前阶段只做意向登记，不收任何款项。</p>
+    <p class="sub" style="margin-top:6px;"><a href="./index.html#genesis" style="color:var(--acc);text-decoration:none;">查看创世节点铭牌 →</a></p>
+  </div>
+
+  <div class="notice">
+    <b>先读这段：</b>本页不是在线商店，没有支付接口，也不会向你收钱。<br>
+    提交后只会生成一段预订单文本，供你在 Telegram 群里发给我们人工确认。<br>
+    价格是参考价，未开售；交付时间、运费、关税、退换规则都要另行确认。STV 支付通道要等主网部署完成才会开放。
+  </div>
+
+  <div class="goods">
+    <div class="good">
+      <img src="./img/shop/tshirt.jpg" alt="黑色重磅棉质T恤，胸前印琥珀色几何石材标志" width="1024" height="1024" loading="lazy" decoding="async">
+      <div class="body">
+        <span class="tagline">APPAREL</span>
+        <h3>重磅棉质 T 恤</h3>
+        <p>260g 精梳棉，胸前单色石纹标。黑/深灰两色，S–XXL。</p>
+        <div class="price"><b>$29</b><small>参考价 · 未开售</small></div>
+      </div>
+    </div>
+
+    <div class="good">
+      <img src="./img/shop/cap.jpg" alt="黑色灯芯绒棒球帽，正面刺绣琥珀色石材标志" width="1024" height="1024" loading="lazy" decoding="async">
+      <div class="body">
+        <span class="tagline">HEADWEAR</span>
+        <h3>灯芯绒棒球帽</h3>
+        <p>可调节后扣，正面刺绣石纹标。深黑一色。</p>
+        <div class="price"><b>$19</b><small>参考价 · 未开售</small></div>
+      </div>
+    </div>
+
+    <div class="good">
+      <img src="./img/shop/sticker.jpg" alt="两枚模切防水贴纸，琥珀色石材标志" width="1024" height="1024" loading="lazy" decoding="async">
+      <div class="body">
+        <span class="tagline">STICKERS</span>
+        <h3>防水贴纸包</h3>
+        <p>PVC 防水，耐晒。两枚一组，可贴机箱、矿机、行李箱。</p>
+        <div class="price"><b>$6</b><small>参考价 · 未开售</small></div>
+      </div>
+    </div>
+
+    <div class="good">
+      <img src="./img/shop/keychain.jpg" alt="金属钥匙扣，带琥珀色石材徽章" width="1024" height="1024" loading="lazy" decoding="async">
+      <div class="body">
+        <span class="tagline">ACCESSORY</span>
+        <h3>金属钥匙扣</h3>
+        <p>锌合金压铸，磨砂钢圈。随身携带，不掉色。</p>
+        <div class="price"><b>$12</b><small>参考价 · 未开售</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>预订单生成器</h2>
+    <p class="hint">填完点生成，得到一段标准文本，复制发到 Telegram 群即可。不经过任何服务器。</p>
+    <div class="form-grid">
+      <div class="fld">
+        <label for="item">商品</label>
+        <select id="item">
+          <option value="重磅棉质 T 恤|$29">重磅棉质 T 恤 · $29</option>
+          <option value="灯芯绒棒球帽|$19">灯芯绒棒球帽 · $19</option>
+          <option value="防水贴纸包|$6">防水贴纸包 · $6</option>
+          <option value="金属钥匙扣|$12">金属钥匙扣 · $12</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="qty">数量</label>
+        <input id="qty" type="number" min="1" max="50" value="1">
+      </div>
+      <div class="fld">
+        <label for="size">尺码（衣服类填，其他留空）</label>
+        <input id="size" placeholder="M / L / XL" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="contact">联系方式（Telegram / 邮箱）</label>
+        <input id="contact" placeholder="@yourname 或 you@mail.com" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="region">收货地区（只填国家/地区，不填详细地址）</label>
+        <input id="region" placeholder="中国 / 马来西亚 / 新加坡 …" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="pay">意向结算方式</label>
+        <select id="pay">
+          <option>USDT（BEP20）</option>
+          <option>USDT（TRC20）</option>
+          <option>STV（待主网开放）</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:16px" class="btns">
+      <button class="btn primary" id="make">生成预订单</button>
+      <button class="btn" id="copy">复制文本</button>
+    </div>
+    <div class="out" id="out">预订单会显示在这里。</div>
+  </div>
+
+  <div class="foot">
+    <b>几点说明</b><br>
+    · 参考价不含运费与关税；实际价格以人工确认为准。<br>
+    · 我们不会索要你的私钥、助记词或交易所密码。<br>
+    · 登记不等于成交，也不构成任何收益承诺。<br>
+    · 涉及跨境物流时，请自行确认当地进口规则。
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function build(){
+    var it = $('item').value.split('|');
+    var name = it[0], price = it[1];
+    var qty = Math.max(1, Math.min(50, Number($('qty').value) || 1));
+    var total = (parseFloat(price.replace('$','')) * qty).toFixed(2);
+    var size = $('size').value.trim();
+    var contact = $('contact').value.trim();
+    var region = $('region').value.trim();
+    var pay = $('pay').value;
+    var lines = [
+      '【StoneVast 周边预订单】',
+      '商品：' + name,
+      '数量：' + qty,
+      '参考单价：' + price,
+      '参考合计：$' + total,
+      size ? '尺码：' + size : null,
+      '收货地区：' + (region || '未填'),
+      '结算方式：' + pay,
+      '联系：' + (contact || '未填'),
+      '',
+      '说明：仅为意向登记，不含运费与关税；实际价格与交付以人工确认为准。'
+    ].filter(Boolean);
+    $('out').textContent = lines.join('\n');
+  }
+  $('make').onclick = build;
+  $('copy').onclick = function(){
+    var t = $('out').textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(t).then(function(){
+        $('copy').textContent = '已复制';
+        setTimeout(function(){ $('copy').textContent = '复制文本'; }, 1500);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+  };
+})();
+</script>
+</body>
+</html>
