@@ -100,7 +100,9 @@ class PayoutStore(object):
                         verification TEXT NOT NULL,
                         quote_id TEXT,
                         internal INTEGER NOT NULL DEFAULT 0,
-                        change INTEGER NOT NULL DEFAULT 0
+                        change INTEGER NOT NULL DEFAULT 0,
+                        producer_uid TEXT,
+                        address TEXT
                     );
                     CREATE INDEX IF NOT EXISTS events_chain_idx
                         ON events(chain, block_time);
@@ -150,8 +152,24 @@ class PayoutStore(object):
                         last_success_at INTEGER,
                         last_error TEXT
                     );
+
+                    CREATE TABLE IF NOT EXISTS pool_stats (
+                        chain TEXT PRIMARY KEY,
+                        payload TEXT NOT NULL
+                    );
                     """
                 )
+                columns = {
+                    row[1] for row in connection.execute("PRAGMA table_info(events)")
+                }
+                for name, definition in (
+                    ("producer_uid", "TEXT"),
+                    ("address", "TEXT"),
+                ):
+                    if name not in columns:
+                        connection.execute(
+                            "ALTER TABLE events ADD COLUMN %s %s" % (name, definition)
+                        )
                 connection.commit()
             finally:
                 connection.close()
@@ -182,6 +200,12 @@ class PayoutStore(object):
         evidence = observation.get("evidence") or {}
         if not isinstance(evidence, dict):
             raise ValueError("evidence must be an object")
+        producer_uid = observation.get("producerUid")
+        address = observation.get("address")
+        if producer_uid is not None:
+            producer_uid = _required_text(producer_uid, "producerUid") or None
+        if address is not None:
+            address = _required_text(address, "address") or None
         normalized = {
             "eventId": event_id,
             "chain": chain,
@@ -203,6 +227,8 @@ class PayoutStore(object):
             "quoteId": observation.get("quoteId"),
             "internal": bool(observation.get("internal", False)),
             "change": bool(observation.get("change", False)),
+            "producerUid": producer_uid,
+            "address": address,
             "evidence": evidence,
             "evidenceKey": _required_text(
                 evidence.get("key", observation.get("source")), "evidence.key"
@@ -229,6 +255,16 @@ class PayoutStore(object):
                         raise ValueError("conflicting atomic amount for event")
                     if row["asset"] != item["asset"] or row["precision"] != item["precision"]:
                         raise ValueError("conflicting asset or precision for event")
+                    for column, key in (
+                        ("producer_uid", "producerUid"),
+                        ("address", "address"),
+                    ):
+                        if (
+                            row[column] is not None
+                            and item[key] is not None
+                            and row[column] != item[key]
+                        ):
+                            raise ValueError("conflicting attribution for event")
 
                 if row is None:
                     connection.execute(
@@ -237,8 +273,11 @@ class PayoutStore(object):
                             amount_atomic, precision, block_height, block_time,
                             first_observed_at, last_observed_at, state_changed_at,
                             confirmations, finality, status, source, category,
-                            verification, quote_id, internal, change
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                            verification, quote_id, internal, change, producer_uid, address
+                        ) VALUES (
+                            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                        )""",
                         (
                             item["eventId"], item["chain"], item["asset"], item["txid"],
                             item["outputIndex"], item["logIndex"], str(item["amountAtomic"]),
@@ -247,6 +286,7 @@ class PayoutStore(object):
                             item["confirmations"], item["finality"], item["status"],
                             item["source"], item["category"], item["verification"],
                             item["quoteId"], int(item["internal"]), int(item["change"]),
+                            item["producerUid"], item["address"],
                         ),
                     )
                 else:
@@ -275,6 +315,13 @@ class PayoutStore(object):
                             "UPDATE events SET first_observed_at = ? WHERE event_id = ?",
                             (first_observed, item["eventId"]),
                         )
+                    connection.execute(
+                        """UPDATE events SET
+                           producer_uid = COALESCE(producer_uid, ?),
+                           address = COALESCE(address, ?)
+                           WHERE event_id = ?""",
+                        (item["producerUid"], item["address"], item["eventId"]),
+                    )
 
                 connection.execute(
                     "INSERT INTO observations (event_id, observed_at, payload) VALUES (?, ?, ?)",
@@ -334,6 +381,8 @@ class PayoutStore(object):
             "quoteId": row["quote_id"],
             "internal": bool(row["internal"]),
             "change": bool(row["change"]),
+            "producerUid": row["producer_uid"],
+            "address": row["address"],
         }
 
     def list_events(self):
@@ -476,6 +525,66 @@ class PayoutStore(object):
                     "quoteTime": row["quote_time"],
                     "observedAt": row["observed_at"],
                 } for row in rows]
+            finally:
+                connection.close()
+
+    @staticmethod
+    def validate_pool_stats(stats):
+        if not isinstance(stats, dict):
+            raise ValueError("poolStats must be an object")
+        normalized = {
+            "chain": _required_text(stats.get("chain"), "poolStats.chain").upper(),
+            "source": _required_text(stats.get("source"), "poolStats.source"),
+            "observedAt": _integer(stats.get("observedAt"), "poolStats.observedAt"),
+            "lastShareAt": _integer(stats.get("lastShareAt"), "poolStats.lastShareAt"),
+            "networkHeight": _integer(
+                stats.get("networkHeight"), "poolStats.networkHeight"
+            ),
+            "workerCount": _integer(stats.get("workerCount"), "poolStats.workerCount"),
+        }
+        for key in (
+            "unpaidAtomic", "unconfirmedAtomic", "reportedPaidAtomic",
+            "reportedPaidTodayAtomic", "minimumPayoutAtomic",
+        ):
+            normalized[key] = str(_integer(stats.get(key), "poolStats." + key))
+        for key in ("hashrate", "hashrate24h"):
+            value = stats.get(key)
+            if isinstance(value, bool):
+                raise ValueError("poolStats.%s must be numeric" % key)
+            try:
+                number = decimal.Decimal(str(value))
+            except decimal.InvalidOperation:
+                raise ValueError("poolStats.%s must be numeric" % key)
+            if not number.is_finite() or number < 0:
+                raise ValueError("poolStats.%s is out of range" % key)
+            normalized[key] = _decimal_text(number)
+        return normalized
+
+    def record_pool_stats(self, stats):
+        item = self.validate_pool_stats(stats)
+        with self._lock:
+            connection = self._connect()
+            try:
+                connection.execute("DELETE FROM pool_stats WHERE chain = ?", (item["chain"],))
+                connection.execute(
+                    "INSERT INTO pool_stats (chain, payload) VALUES (?, ?)",
+                    (item["chain"], _json_value(item)),
+                )
+                connection.commit()
+            except Exception:
+                connection.rollback()
+                raise
+            finally:
+                connection.close()
+
+    def get_pool_stats(self, chain):
+        with self._lock:
+            connection = self._connect()
+            try:
+                row = connection.execute(
+                    "SELECT payload FROM pool_stats WHERE chain = ?", (chain.upper(),)
+                ).fetchone()
+                return json.loads(row["payload"]) if row is not None else None
             finally:
                 connection.close()
 
