@@ -1,0 +1,31 @@
+{
+  "updated": "2026-11-23 19:05:00 (UTC+8)",
+  "rule": {
+    "version": "infinite-halving-v2-alpha",
+    "tiers": "infinite-halving",
+    "tier1": { "user": 0.05, "genesis": 0.30, "alpha": 0.35 },
+    "tier2": { "user": 0.02, "alpha": 0.03 },
+    "tier3Plus": "1/(100*2^(tier-3))",
+    "basis": "每次矿池到账净产出按规则切分：各级上级按比例分成，剩余归产出节点",
+    "chain": "invited_by",
+    "notes": [
+      "无限多级返佣，逐级减半，沿 invited_by 链向上分成",
+      "创世用户一级比例 30%，Alpha 用户一级 35%",
+      "返佣到账以结算引擎记录与钱包实收为准",
+      "仅面向境外业务"
+    ]
+  },
+  "stats": {
+    "invited": 0,
+    "active": 0,
+    "totalProducedUsdt": 0,
+    "rebateAccruedUsdt": 0,
+    "rebatePaidUsdt": 0
+  },
+  "entries": [],
+  "howToBind": [
+    "下级打开推广链接记录推荐码，或在矿机 worker 名后加推荐码后缀（如 myrig.svref-SV-XXXXXXXX）",
+    "通过 Telegram 官方群登记「挖矿地址 + 推荐码」，结算引擎写入 users.json 的 invited_by 关系后开始计返",
+    "下级每次矿池到账事件结算时自动生成多级返佣记录，返佣随结算周期发往各级上级登记的钱包地址"
+  ]
+}
