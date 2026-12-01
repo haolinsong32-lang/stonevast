@@ -1,0 +1,14 @@
+[Unit]
+Description=StoneVast Quantus (QUAN/QTC) Mining Calculator API (stdlib python)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /www/wwwroot/stonevast/quantus-server/quantus_calc_server.py
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/stonevast-quantus.log
+StandardError=append:/var/log/stonevast-quantus.log
+
+[Install]
+WantedBy=multi-user.target
