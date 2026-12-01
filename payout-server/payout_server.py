@@ -13,6 +13,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from socketserver import ThreadingMixIn
 from urllib.parse import urlparse
 
+from commission import CommissionStore
+from commission_resolver import CommissionResolver
 from payout_adapters import build_default_adapters
 from payout_store import DEFAULT_DB_PATH, PayoutStore, format_atomic
 
@@ -100,6 +102,11 @@ def load_chain_configs(environ):
             raise ValueError("an adapter name is required")
         if disclosure not in ("masked", "full"):
             raise ValueError("disclosure must be masked or full")
+        producer_uid = value.get("producerUid")
+        if producer_uid is not None and (
+            not isinstance(producer_uid, str) or not producer_uid.strip()
+        ):
+            raise ValueError("producerUid must be a non-empty string")
         config = {
             "chain": chain,
             "asset": asset,
@@ -108,6 +115,8 @@ def load_chain_configs(environ):
             "disclosure": disclosure,
             "adapter": adapter.strip(),
         }
+        if producer_uid is not None:
+            config["producerUid"] = producer_uid.strip()
         if "precision" in value:
             precision = value["precision"]
             if isinstance(precision, bool) or not isinstance(precision, int) or precision < 0:
@@ -151,11 +160,22 @@ class PayoutService(object):
                         raise ValueError("adapter result must be an object")
                     observations = result.get("observations", [])
                     quotes = result.get("quotes", [])
+                    pool_stats = result.get("poolStats")
                     if not isinstance(observations, list) or not isinstance(quotes, list):
                         raise ValueError("adapter collections must be arrays")
+                    if pool_stats is not None:
+                        pool_stats = self.store.validate_pool_stats(pool_stats)
+                        if pool_stats["chain"] != chain:
+                            raise ValueError("cross-chain pool stats rejected")
+                    prepared_observations = []
                     for observation in observations:
                         if not isinstance(observation, dict):
                             raise ValueError("observation must be an object")
+                        observation = dict(observation)
+                        if not observation.get("producerUid") and config.get("producerUid"):
+                            observation["producerUid"] = config["producerUid"]
+                        if not observation.get("address"):
+                            observation["address"] = config["address"]
                         if str(observation.get("chain", "")).upper() != chain:
                             raise ValueError("cross-chain observation rejected")
                         if str(observation.get("asset", "")).upper() != config["asset"]:
@@ -167,13 +187,16 @@ class PayoutService(object):
                             raise ValueError("adapter cannot fully verify observation")
                         if verification == "limited" and chain != "IRON":
                             raise ValueError("limited verification is IRON-only")
+                        prepared_observations.append(observation)
                     event_ids = []
-                    for observation in observations:
+                    for observation in prepared_observations:
                         event_id = self.store.record_observation(observation)
                         event_ids.append(event_id)
                         self._sync_commission(event_id)
                     for quote in quotes:
                         self.store.record_quote(quote)
+                    if pool_stats is not None:
+                        self.store.record_pool_stats(pool_stats)
                     self.store.record_chain_success(chain, event_ids, int(self.now()))
                 except Exception as error:
                     self.store.record_chain_error(chain, "upstream_failed")
@@ -256,6 +279,22 @@ class PayoutService(object):
             "change": event["change"],
             "evidence": public_evidence,
         }
+
+    @staticmethod
+    def _public_pool(stats, precision):
+        if stats is None:
+            return None
+        public = dict(stats)
+        for atomic_key, amount_key in (
+            ("unpaidAtomic", "unpaid"),
+            ("unconfirmedAtomic", "unconfirmed"),
+            ("reportedPaidAtomic", "reportedPaid"),
+            ("reportedPaidTodayAtomic", "reportedPaidToday"),
+            ("minimumPayoutAtomic", "minimumPayout"),
+        ):
+            public[amount_key] = format_atomic(stats[atomic_key], precision)
+        public["verification"] = "pool_reported"
+        return public
 
     @staticmethod
     def _eligible(event):
@@ -372,6 +411,7 @@ class PayoutService(object):
                     "dataAgeSeconds": None,
                     "lastSuccessAt": None,
                     "lastObservedAt": None,
+                    "pool": None,
                 })
                 messages.append({
                     "code": "chain_unconfigured",
@@ -381,6 +421,7 @@ class PayoutService(object):
                 continue
 
             chain_events = [event for event in events if event["chain"] == chain]
+            pool_stats = self.store.get_pool_stats(chain)
             precision = config.get("precision")
             if precision is None:
                 precision = chain_events[0]["precision"] if chain_events else DEFAULT_PRECISION[chain]
@@ -412,9 +453,10 @@ class PayoutService(object):
                 and start_timestamp <= event["blockTime"] < end_timestamp
             )
             reference = self._reference(config["asset"], confirmed_atomic, precision, quotes, now)
-            last_observed = max(
-                [event["lastObservedAt"] for event in chain_events] or [None]
-            )
+            observed_times = [event["lastObservedAt"] for event in chain_events]
+            if pool_stats is not None:
+                observed_times.append(pool_stats["observedAt"])
+            last_observed = max(observed_times or [None])
             last_success = state["lastSuccessAt"] if state else None
             age_base = last_success if last_success is not None else last_observed
             data_age = max(0, now - age_base) if age_base is not None else None
@@ -476,6 +518,7 @@ class PayoutService(object):
                 "dataAgeSeconds": data_age,
                 "lastSuccessAt": last_success,
                 "lastObservedAt": last_observed,
+                "pool": self._public_pool(pool_stats, precision),
             })
             for event in chain_events:
                 evidence = self.store.list_evidence(event["eventId"])
@@ -579,10 +622,17 @@ def _refresh_loop(service, stop):
 def main():
     configs = load_chain_configs(os.environ)
     store = PayoutStore(os.environ.get("STONEVAST_PAYOUT_DB", DEFAULT_DB_PATH))
+    data_dir = os.environ.get("SV_DATA_DIR", "/www/wwwroot/stonevast_data")
+    commission_store = CommissionStore(os.environ.get(
+        "STONEVAST_COMMISSION_DB", os.path.join(data_dir, "commission.db")
+    ))
+    commission_resolver = CommissionResolver(data_dir)
     service = PayoutService(
         store=store,
         configs=configs,
         adapters=build_default_adapters(configs, os.environ),
+        commission_store=commission_store,
+        commission_resolver=commission_resolver,
     )
     stop = threading.Event()
     refresh_thread = threading.Thread(target=_refresh_loop, args=(service, stop))
