@@ -77,8 +77,8 @@ Official-source, unmodified miners plus a step-by-step Chinese guide. We do not 
 
 | What | Link |
 |---|---|
-| **Download guide** — SRBMiner 3.9.0 / XMRig 6.22.2, 3 mirrors | [mining-guide.html](https://stonevast.com/mining-guide.html) |
-| **Hardware matching** — pick GPU + RAM + cores → hashrate & daily net estimate | [mining-fit.html](https://stonevast.com/mining-fit.html) |
+| **Download guide** — SRBMiner 3.9.0 / XMRig 6.22.2, 3 mirrors | [mining-guide.html](https://haolinsong32-lang.github.io/stonevast/mining-guide.html) |
+| **Hardware matching** — pick GPU + RAM + cores → hashrate & daily net estimate | [mining-fit.html](https://haolinsong32-lang.github.io/stonevast/mining-fit.html) |
 | **Break-even Calculator** | [calculator.html](https://stonevast.com/calculator.html) |
 
 Covered in the guide:
