@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoneVast 挖矿程序下载与教程</title>
+<style>
+  :root{--bg:#0b0f14;--card:#121821;--line:#1f2a37;--fg:#e6edf3;--mut:#8b98a5;--acc:#2ecc8f;--acc2:#3b82f6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:30px;margin:0 0 8px}
+  h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+  h3{font-size:15px;margin:20px 0 8px;color:#b9c6d3}
+  p,li{color:#c7d2de}
+  .sub{color:var(--mut);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin:6px 10px 6px 0;transition:.2s}
+  .p1{background:var(--acc);color:#04110c}
+  .p1:hover{filter:brightness(1.1)}
+  .p2{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  .p2:hover{border-color:var(--acc);color:var(--acc)}
+  code{background:#0d1319;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-family:Consolas,monospace;font-size:13px;color:#7fd6ff}
+  pre{background:#0d1319;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.6}
+  pre code{background:none;border:0;padding:0;color:#c8d6e5}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+  th{background:#0f1620;color:#9fb0c0;font-weight:600}
+  .warn{background:#2a1d10;border:1px solid #5c3a14;border-radius:10px;padding:14px 16px;color:#f0c48a;font-size:14px}
+  .ok{background:#0f2118;border:1px solid #1d4d38;border-radius:10px;padding:14px 16px;color:#8fe0b8;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>挖矿程序下载与使用教程</h1>
+  <p class="sub">SRBMiner-MULTI 3.9.0 · XMRig 6.22.2 · Windows 64 位 · 免费分发</p>
+  <p style="margin:0 0 20px"><a class="btn p1" href="./mining-fit.html">先测我的电脑配置，看能挖多少 →</a></p>
+
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:10px">SRBMiner-MULTI 3.9.0（显卡挖矿，32 MB）</div>
+    <a class="btn p1" href="https://ghproxy.net/https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.0/SRBMiner-Multi-3-9-0-win64.zip">线路一 · 加速下载</a>
+    <a class="btn p2" href="https://gh-proxy.com/https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.0/SRBMiner-Multi-3-9-0-win64.zip">线路二 · 备用加速</a>
+    <a class="btn p2" href="https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.0/SRBMiner-Multi-3-9-0-win64.zip">线路三 · 官方源</a>
+    <div style="height:14px"></div>
+    <div style="font-weight:600;margin-bottom:10px">XMRig 6.22.2（CPU 挖门罗，2.5 MB）</div>
+    <a class="btn p1" href="https://ghproxy.net/https://github.com/xmrig/xmrig/releases/download/v6.22.2/xmrig-6.22.2-msvc-win64.zip">线路一 · 加速下载</a>
+    <a class="btn p2" href="https://gh-proxy.com/https://github.com/xmrig/xmrig/releases/download/v6.22.2/xmrig-6.22.2-msvc-win64.zip">线路二 · 备用加速</a>
+    <a class="btn p2" href="https://github.com/xmrig/xmrig/releases/download/v6.22.2/xmrig-6.22.2-msvc-win64.zip">线路三 · 官方源</a>
+    <p style="color:var(--mut);font-size:13px;margin:12px 0 0">三条线路文件完全相同，均为官方开源原版。线路一、二经公共反代加速，国内通常更快；全失效时用线路三。</p>
+  </div>
+
+  <h2>一、SRBMiner 挖 PEARL / RVN（显卡）</h2>
+  <p><b>第 1 步：解压</b> 把 zip 解压到不含中文和空格的路径，例如 <code>D:\miner\SRBMiner</code>。</p>
+  <p><b>第 2 步：新建启动脚本</b> 在该目录右键 → 新建文本文件，改名为 <code>start.bat</code>，用记事本写入：</p>
+  <pre><code>SRBMiner-MULTI.exe --algorithm pearlhash ^
+  --pool prl.kryptex.network:7048,us.pearl.herominers.com:1200 ^
+  --wallet 你的PRL钱包地址.电脑名 ^
+  --disable-cpu --gpu-off-temperature 75
+pause</code></pre>
+  <p><b>第 3 步：把钱包地址换成你自己的</b>。<code>电脑名</code> 可以随便起，方便在矿池区分设备。</p>
+  <p><b>第 4 步：双击 start.bat</b>，出现 <code>Total: xx TH/s</code> 即开始工作。矿池网页用钱包地址查询份额与收益。</p>
+
+  <h3>换其他币只改两个参数</h3>
+  <table>
+    <tr><th>币种</th><th>--algorithm</th><th>--pool</th></tr>
+    <tr><td>PEARL</td><td>pearlhash</td><td>prl.kryptex.network:7048</td></tr>
+    <tr><td>RVN（渡鸦）</td><td>kawpow</td><td>rvn.2miners.com:6060</td></tr>
+    <tr><td>ETC</td><td>etchash</td><td>etc.2miners.com:1010</td></tr>
+    <tr><td>ERGO</td><td>autolykos2</td><td>ergo.2miners.com:6060</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>显卡温度</b>：笔记本务必加 <code>--gpu-off-temperature 75</code>，温度到 75°C 自动暂停，降回 70°C 恢复。台式机可设 80。<br>
+    <b>建议先跑测试</b>：把 <code>--algorithm</code> 后的参数改成 <code>--list-devices</code> 试运行，确认显卡被识别。
+  </div>
+
+  <h2>二、XMRig 挖门罗（CPU）</h2>
+  <p>解压后新建 <code>cpu.bat</code>：</p>
+  <pre><code>xmrig.exe -o de.monero.herominers.com:1111 ^
+  -u 你的XMR钱包地址 -p x --threads 8</code></pre>
+  <p><code>--threads</code> 填物理核心数，笔记本建议核心数减 2，避免烫手。</p>
+
+  <h2>三、常见问题</h2>
+  <h3>1. 窗口一闪就关</h3>
+  <p>用 <code>cmd</code> 进入该目录手动执行 <code>SRBMiner-MULTI.exe --help</code>，看报错。常见是杀毒软件拦截，把目录加入白名单。</p>
+  <h3>2. 显示算力但矿池看不到设备</h3>
+  <p>检查钱包地址是否填错、矿池地址端口是否对应币种、是否被本地网络限制。等 5–10 分钟份额提交后才会显示。</p>
+  <h3>3. 提示 Not enough free pages / 大页分配失败</h3>
+  <p>CPU 挖矿的大页内存被系统占用，重启电脑后立即启动，或关闭占用内存的程序。</p>
+  <h3>4. 笔记本风扇狂转、温度高</h3>
+  <p>降低 <code>--gpu-cclock</code>（核心频率）或加 <code>--gpu-power-limit</code>，把 <code>--gpu-off-temperature</code> 调到 70。</p>
+
+  <h2>四、收益怎么看</h2>
+  <p>矿池网站输入你的钱包地址，能看到实时算力、24 小时收益、待支付余额。达到矿池最低支付额（通常 0.01–0.1 币）会自动打到钱包。</p>
+
+  <div class="ok" style="margin-top:26px">
+    <b>安全提示</b>：钱包地址只能填你自己的。任何人让你把收益打到他的地址，都是骗局。下载只认本站或本仓库链接，不要用来路不明的"优化版"矿机。
+  </div>
+
+  <p style="color:var(--mut);font-size:13px;margin-top:30px">最后更新：2026-12-03 · 程序来源：官方开源版本，未做任何修改</p>
+</div>
+</body>
+</html>
