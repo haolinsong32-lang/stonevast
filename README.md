@@ -1,4 +1,4 @@
-# StoneVast 石广
+﻿# StoneVast 石广
 
 [![Telegram](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhaolinsong32-lang%2Fstonevast%2Fmain%2Fapi%2Ftg-shield.json)](https://t.me/+ES7qp-bOLURjM2I1)
 [![Website](https://img.shields.io/badge/Website-stonevast.com-f0a35e)](https://stonevast.com)
@@ -66,6 +66,29 @@ Don't trust our dashboard. First confirm local rules, pool reachability and a po
 | **Break-even Calculator** | Input GPU + ¥/kWh → GO / NO-GO verdict | [calculator.html](https://stonevast.com/calculator.html) |
 | **Real-time Dashboard** | Hashrate, power, daily net, cumulative | [dashboard.html](https://stonevast.com/dashboard.html) |
 | **APR vs APY Explainer** | Because most people in crypto confuse these | [calculator.html § APR vs APY](https://stonevast.com/calculator.html) |
+
+---
+
+## Miner Download & Setup Guide · 矿机下载与教程
+
+Official-source, unmodified miners plus a step-by-step Chinese guide. We do not repackage binaries and we do not take a cut of your hashrate — you fill in your own wallet, and rewards go straight to your address.
+
+官方原版矿机程序 + 中文分步教程。不改包、不抽算力，钱包填你自己的，收益直连你的地址。
+
+| What | Link |
+|---|---|
+| **Download guide** — SRBMiner 3.9.0 / XMRig 6.22.2, 3 mirrors | [mining-guide.html](https://stonevast.com/mining-guide.html) |
+| **Hardware matching** — pick GPU + RAM + cores → hashrate & daily net estimate | [mining-fit.html](https://stonevast.com/mining-fit.html) |
+| **Break-even Calculator** | [calculator.html](https://stonevast.com/calculator.html) |
+
+Covered in the guide:
+
+- SRBMiner-MULTI startup params for **PEARL (pearlhash)**, **RVN (kawpow)**, **ETC (etchash)**, **ERGO (autolykos2)**
+- XMRig startup params for **Monero (RandomX)**
+- GPU temperature limits, huge-page allocation errors, and "hashrate shows but the pool sees nothing" troubleshooting
+- Dual-mining guidance: when 32 GB RAM actually helps and when it just overheats the laptop
+
+> Safety: never mine to a wallet address someone else gave you. Download only from official releases; avoid repackaged "optimized" miners.
 
 ---
 
