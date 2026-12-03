@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硬件匹配 · 挖矿方案推荐</title>
+<style>
+  :root{--bg:#0b0f14;--card:#121821;--line:#1f2a37;--fg:#e6edf3;--mut:#8b98a5;--acc:#2ecc8f;--blue:#3b82f6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 20px 70px}
+  h1{font-size:28px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}
+  label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+  select,input{width:100%;background:#0d1319;border:1px solid var(--line);border-radius:9px;color:var(--fg);padding:11px 12px;font-size:15px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  button{margin-top:20px;width:100%;background:var(--acc);color:#04110c;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:700;cursor:pointer}
+  button:hover{filter:brightness(1.08)}
+  .out{display:none;margin-top:18px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0;background:#0f1620}
+  .plan h3{margin:0 0 8px;font-size:16px}
+  .tag{display:inline-block;font-size:12px;border-radius:20px;padding:2px 10px;margin-right:6px}
+  .t1{background:#12241b;color:#8fe0b8;border:1px solid #1d4d38}
+  .t2{background:#101c2e;color:#8fbff0;border:1px solid #1e3a5f}
+  .kv{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #1a2431;font-size:14px}
+  .kv:last-child{border:0}
+  .kv b{color:var(--acc)}
+  a.btn{display:inline-block;margin-top:10px;padding:9px 15px;border-radius:9px;background:var(--blue);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+  .note{font-size:13px;color:var(--mut);margin-top:10px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>硬件匹配 · 选对方案再开矿</h1>
+  <p class="sub">填你的配置，给出算法、程序、预估算力和日收益。数据基于本地实测与公开算力表，实际以运行结果为准。</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>显卡</label>
+        <select id="gpu">
+          <option value="4090">RTX 4090（24G）</option>
+          <option value="4080">RTX 4080（16G）</option>
+          <option value="3090">RTX 3090（24G）</option>
+          <option value="4070ti">RTX 4070 Ti（12G）</option>
+          <option value="4070" selected>RTX 4070 / 4070 Laptop</option>
+          <option value="3080">RTX 3080（10G）</option>
+          <option value="3070">RTX 3070（8G）</option>
+          <option value="4060ti">RTX 4060 Ti（8G/16G）</option>
+          <option value="4060">RTX 4060 / Laptop</option>
+          <option value="3060ti">RTX 3060 Ti（8G）</option>
+          <option value="3060">RTX 3060（12G）</option>
+          <option value="2060">RTX 2060（6G）</option>
+          <option value="1660s">GTX 1660 Super（6G）</option>
+          <option value="amd">AMD RX 6000/7000 系</option>
+          <option value="none">只有核显 / 无独显</option>
+        </select>
+      </div>
+      <div>
+        <label>内存</label>
+        <select id="ram">
+          <option value="8">8 GB</option>
+          <option value="16" selected>16 GB</option>
+          <option value="32">32 GB</option>
+          <option value="64">64 GB 及以上</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>CPU 核心数（物理核心）</label>
+        <select id="cpu">
+          <option value="4">4 核</option>
+          <option value="6">6 核</option>
+          <option value="8" selected>8 核</option>
+          <option value="12">12 核</option>
+          <option value="16">16 核及以上</option>
+        </select>
+      </div>
+      <div>
+        <label>设备类型</label>
+        <select id="dev">
+          <option value="laptop">笔记本</option>
+          <option value="desktop">台式机</option>
+        </select>
+      </div>
+    </div>
+    <button onclick="calc()">生成我的方案</button>
+  </div>
+
+  <div class="out" id="out"></div>
+
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:8px">方案依据</div>
+    <div class="note">
+      · PEARL 算力按本地实测（4070 Laptop 约 58 TH/s，功耗约 50W）线性估算，全网难度与币价波动会直接影响日收益<br>
+      · 日收益 = 你的算力 ÷ 全网算力 × 每日产出 × 币价，表中按当前价格折算为人民币<br>
+      · 双挖（GPU + CPU）需要内存 ≥ 32GB 且散热余量足够，笔记本建议只单挖<br>
+      · 所有程序均为官方开源原版，收益直接进你自己的钱包
+    </div>
+    <a class="btn" href="./mining-guide.html">查看下载与完整教程 →</a>
+  </div>
+</div>
+
+<script>
+const HASHRATE = { // PEARL pearlhash 估算 TH/s
+  '4090':120,'4080':85,'3090':118,'4070ti':72,'4070':60,'3080':92,
+  '3070':62,'4060ti':44,'4060':33,'3060ti':48,'3060':36,'2060':25,'1660s':15,'amd':40,'none':0
+};
+const POWER = { '4090':320,'4080':250,'3090':300,'4070ti':200,'4070':120,'3080':230,'3070':140,'4060ti':120,'4060':90,'3060ti':110,'3060':100,'2060':90,'1660s':80,'amd':150,'none':0 };
+const YUAN_PER_TH = 0.083; // 基于 58TH ≈ 4.8 元/天
+const XMR_PER_CORE = 0.55; // 元/天/物理核心（大致）
+
+function calc(){
+  const g = gpu.value, r = +ram.value, c = +cpu.value, d = dev.value;
+  const th = HASHRATE[g], pw = POWER[g];
+  const gDaily = th * YUAN_PER_TH;
+  const elec = d === 'laptop' ? 0.62 : 0.55; // 元/度
+  const kWh = pw / 1000 * 24;
+  const cost = kWh * elec;
+  const netGpu = gDaily - cost;
+
+  let html = '<div class="card"><div style="font-weight:600;font-size:17px;margin-bottom:6px">为你生成的方案</div>';
+
+  // GPU 方案
+  if (th > 0) {
+    const cpuCores = Math.max(0, Math.min(c - 2, Math.floor(r / 4)));
+    const dualOk = r >= 32 && d === 'desktop' && cpuCores >= 4;
+    html += `
+    <div class="plan">
+      <h3>GPU 方案 · PEARL（pearlhash）</h3>
+      <span class="tag t1">推荐</span><span class="tag t2">SRBMiner 3.9.0</span>
+      <div class="kv"><span>预计算力</span><b>${th} TH/s</b></div>
+      <div class="kv"><span>整卡功耗</span><b>${pw} W</b></div>
+      <div class="kv"><span>日毛收益</span><b>≈ ¥${gDaily.toFixed(2)}</b></div>
+      <div class="kv"><span>日电费</span><span>≈ ¥${cost.toFixed(2)}</span></div>
+      <div class="kv"><span>日净收益</span><b>≈ ¥${netGpu.toFixed(2)}</b></div>
+      <div class="note">启动参数：<code>--algorithm pearlhash --pool prl.kryptex.network:7048 --wallet 你的地址.设备名</code></div>
+    </div>`;
+    if (dualOk) {
+      const xmr = cpuCores * XMR_PER_CORE;
+      html += `
+      <div class="plan">
+        <h3>CPU 附加 · 门罗 XMR（RandomX）</h3>
+        <span class="tag t1">可双挖</span><span class="tag t2">XMRig 6.22.2</span>
+        <div class="kv"><span>分配线程</span><b>${cpuCores} 线程</b></div>
+        <div class="kv"><span>日毛收益</span><b>≈ ¥${xmr.toFixed(2)}</b></div>
+        <div class="kv"><span>说明</span><span>内存 ${r}GB 足够，注意散热</span></div>
+        <div class="note">GPU 挖矿参数里加 <code>--disable-cpu</code>，CPU 单独用 XMRig 跑，互不抢资源。</div>
+      </div>`;
+    } else {
+      html += `<div class="plan"><h3>关于 CPU 挖矿</h3><div class="note">${
+        r < 32 ? '你的内存 ' + r + 'GB，双挖容易触发大页分配失败和频繁换页，建议只跑 GPU。' :
+        d === 'laptop' ? '笔记本不建议 GPU+CPU 同时满载，散热扛不住，建议只跑 GPU。' :
+        '当前核心数不足以支撑有意义的 CPU 挖矿，建议只跑 GPU。'
+      }</div></div>`;
+    }
+  } else {
+    html += `
+    <div class="plan">
+      <h3>无独显方案 · 门罗 XMR（CPU）</h3>
+      <span class="tag t1">推荐</span><span class="tag t2">XMRig 6.22.2</span>
+      <div class="kv"><span>建议线程</span><b>${Math.max(2, c - 2)} 线程</b></div>
+      <div class="kv"><span>日毛收益</span><b>≈ ¥${(Math.max(2, c - 2) * XMR_PER_CORE).toFixed(2)}</b></div>
+      <div class="kv"><span>内存要求</span><span>${r >= 16 ? '满足' : '偏低，建议 16GB 以上'}</span></div>
+      <div class="note">只开核显也能挖，温度低、电费小，适合长期挂机。</div>
+    </div>`;
+  }
+
+  // 硬件建议
+  html += `<div class="plan"><h3>配置建议</h3>
+    <div class="kv"><span>内存 ${r}GB</span><span>${r>=32?'可双挖，余量充足':r>=16?'单挖充裕，双挖吃紧':'单挖够用，别开双挖'}</span></div>
+    <div class="kv"><span>设备</span><span>${d==='laptop'?'注意进出风口，温度上限设 75℃':'可长期满载，温度上限设 80℃'}</span></div>
+    <div class="kv"><span>回本逻辑</span><span>${netGpu>0?'当前电费可覆盖，净收益为正':'当前价位电费偏高，建议只在大算力时开'}</span></div>
+  </div>`;
+
+  html += '</div>';
+  const out = document.getElementById('out');
+  out.innerHTML = html;
+  out.style.display = 'block';
+  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
