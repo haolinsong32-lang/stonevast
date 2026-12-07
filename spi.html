@@ -82,9 +82,17 @@ a{color:var(--acc)}
 <tr><td>累计净收益</td><td class="n">¥39.27</td><td class="n">—</td></tr>
 </table>
 
+<h2>可验证审计链</h2>
+<p style="font-size:13.5px;color:#c7c2b8">每条账本记录都被串进一条 SHA256 哈希链：<code style="background:#12171a;border:1px solid #242a2f;border-radius:5px;padding:2px 6px;font-size:12.5px">hash = SHA256(prevHash + "|" + date + "|" + netCny)</code>。改动任何一天的数字，那一天之后的整条链都会失效。你可以自己重算核对。</p>
+<div class="big">
+  <div class="kpi"><div class="k">已上链记录</div><div class="v">41<span class="u"> 天</span></div></div>
+  <div class="kpi"><div class="k">链头日期</div><div class="v" style="font-size:16px">2026-12-08</div></div>
+</div>
+<pre style="background:#0d1214;border:1px solid #242a2f;border-radius:10px;padding:14px;overflow:auto;font-size:12px;color:#c8d6e5">9e9cc7fd41725428147150929ec598f4b62f6d73a8e6f60485e913c137753be5</pre>
+<p style="font-size:13px;color:#8b959c">完整链条：<a href="/audit-chain.json">/audit-chain.json</a></p>
 <h2>数据下载与引用</h2>
 <p>完整逐日数据开放下载，任何人可独立复核与二次分析：</p>
-<p>JSON：<a href="/spi.json">/spi.json</a> · CSV：<a href="/spi.csv">/spi.csv</a> · 站点数据：<a href="/api.json">/api.json</a></p>
+<p>JSON：<a href="/spi.json">/spi.json</a> · CSV：<a href="/spi.csv">/spi.csv</a> · 审计链：<a href="/audit-chain.json">/audit-chain.json</a> · 站点数据：<a href="/api.json">/api.json</a></p>
 
 <div class="note">
 SPI 由真实到账账本计算，非理论估算，包含全部亏损日。挖矿收益随币价、全网难度与电价波动，历史不代表未来。本页不构成投资建议。
