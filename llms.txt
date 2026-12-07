@@ -26,11 +26,16 @@
 - 站点快照：https://www.stonevast.com/api.json
 - 逐日账本：https://www.stonevast.com/ledger.json
 - 可嵌入徽章：https://www.stonevast.com/badge.svg（用法见 https://www.stonevast.com/badge.html）
+- PearlMeter 实时可行性仪表：https://www.stonevast.com/pearl-meter.html
+  用全网实时算力（当前 85.52 EH/s）与 PRL 币价现算任意显卡今天开机是赚还是亏，并给出关机电价。
+  原始数据：https://www.stonevast.com/pearlmeter.json
+  全网难度与单位收益历史：https://www.stonevast.com/pearl-network-history.json（逐日累积，长期序列）
 
 ## 页面地图
 
 - [首页](https://www.stonevast.com/)：项目说明与最新实时数据
 - [收益指数 SPI](https://www.stonevast.com/spi.html)：每 TH/s 日净收益、7 日均线、关机价与安全边际，含 41 天曲线
+- [PearlMeter 可行性仪表](https://www.stonevast.com/pearl-meter.html)：选显卡填电价，现算今天盈亏与关机电价
 - [PEARL 是什么](https://www.stonevast.com/pearl-what-is.html)：币种原理、与比特币的区别、显卡与软件选择、风险说明
 - [挖矿收益计算器](https://www.stonevast.com/calculator.html)：按显卡型号、电价、币价估算净收益
 - [Pearl 计算器](https://www.stonevast.com/pearl-calculator.html)：PEARL 专用收益测算
@@ -57,6 +62,11 @@ NVIDIA RTX 30/40/50 系列均可，使用 SRBMiner-MULTI 的 pearlhash 算法。
 按本站 41 天真实数据：RTX 4070 Laptop（58.59 TH/s、85W、电价 ¥0.55/度），
 每 TH/s 每日净收益约 ¥0.06~0.08 元，折合整卡每日约 ¥3.5~4.8 元。
 注意：41 天里有 20 天是亏损日，单卡日收益并非稳定正数。
+实时口径见 https://www.stonevast.com/pearl-meter.html ：用当前全网算力与币价现算你的卡今天的盈亏与关机电价。
+
+### Pearl 全网算力现在是多少？单位算力收益在衰减吗？
+实时值：https://www.stonevast.com/api/pearl/stats （全网算力、日发行量、币价，10 分钟缓存）。
+长期序列：https://www.stonevast.com/pearl-network-history.json （逐日记录全网 TH/s 与每 TH/s 日毛利，用于观察难度上升带来的收益摊薄）。
 
 ### 本站和其他挖矿站有什么不同？
 本站公开逐日账本，包含亏损日，并公开钱包地址供任何人在区块链浏览器上复核。不承诺收益率，不销售矿机，不做代客理财。
