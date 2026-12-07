@@ -1,0 +1,127 @@
+{
+    "tool":  "PearlMeter",
+    "nameZh":  "Pearl 挖矿可行性实时仪表",
+    "updated":  "2026-12-08 07:18:04 (UTC+8)",
+    "priceUsd":  1.45,
+    "priceChange24hPct":  3.91,
+    "networkTHs":  85520000,
+    "dailyEmissionPrl":  736000,
+    "grossPerThUsdDay":  0.012479,
+    "grossPerThCnyDay":  0.08985,
+    "elecCnyPerKwh":  0.55,
+    "usdCny":  7.2,
+    "measuredDeviationPct":  -14.3,
+    "gpus":  [
+                 {
+                     "gpu":  "RTX 3060 12G",
+                     "ths":  55.1,
+                     "w":  155,
+                     "prlDay":  0.4742,
+                     "grossCny":  4.95,
+                     "elecCny":  2.05,
+                     "netCny":  2.9,
+                     "breakElec":  1.33,
+                     "breakPrice":  0.5993
+                 },
+                 {
+                     "gpu":  "RTX 3070 8G",
+                     "ths":  60.2,
+                     "w":  140,
+                     "prlDay":  0.5181,
+                     "grossCny":  5.41,
+                     "elecCny":  1.85,
+                     "netCny":  3.56,
+                     "breakElec":  1.61,
+                     "breakPrice":  0.4954
+                 },
+                 {
+                     "gpu":  "RTX 4060 Ti 16G",
+                     "ths":  62.4,
+                     "w":  125,
+                     "prlDay":  0.537,
+                     "grossCny":  5.61,
+                     "elecCny":  1.65,
+                     "netCny":  3.96,
+                     "breakElec":  1.87,
+                     "breakPrice":  0.4267
+                 },
+                 {
+                     "gpu":  "RTX 4070 Laptop 8G",
+                     "ths":  58.59,
+                     "w":  85,
+                     "prlDay":  0.5042,
+                     "grossCny":  5.26,
+                     "elecCny":  1.12,
+                     "netCny":  4.14,
+                     "breakElec":  2.58,
+                     "breakPrice":  0.309
+                 },
+                 {
+                     "gpu":  "RTX 4070 Super 12G",
+                     "ths":  74.8,
+                     "w":  200,
+                     "prlDay":  0.6437,
+                     "grossCny":  6.72,
+                     "elecCny":  2.64,
+                     "netCny":  4.08,
+                     "breakElec":  1.4,
+                     "breakPrice":  0.5696
+                 },
+                 {
+                     "gpu":  "RTX 4080 16G",
+                     "ths":  88.3,
+                     "w":  250,
+                     "prlDay":  0.7599,
+                     "grossCny":  7.93,
+                     "elecCny":  3.3,
+                     "netCny":  4.63,
+                     "breakElec":  1.32,
+                     "breakPrice":  0.6031
+                 },
+                 {
+                     "gpu":  "RTX 4090 24G",
+                     "ths":  112.6,
+                     "w":  330,
+                     "prlDay":  0.9691,
+                     "grossCny":  10.12,
+                     "elecCny":  4.36,
+                     "netCny":  5.76,
+                     "breakElec":  1.28,
+                     "breakPrice":  0.6243
+                 },
+                 {
+                     "gpu":  "RTX 5070 12G",
+                     "ths":  78.5,
+                     "w":  220,
+                     "prlDay":  0.6756,
+                     "grossCny":  7.05,
+                     "elecCny":  2.9,
+                     "netCny":  4.15,
+                     "breakElec":  1.34,
+                     "breakPrice":  0.597
+                 },
+                 {
+                     "gpu":  "RTX 5080 16G",
+                     "ths":  96.2,
+                     "w":  300,
+                     "prlDay":  0.8279,
+                     "grossCny":  8.64,
+                     "elecCny":  3.96,
+                     "netCny":  4.68,
+                     "breakElec":  1.2,
+                     "breakPrice":  0.6643
+                 },
+                 {
+                     "gpu":  "RTX 5090 32G",
+                     "ths":  138.4,
+                     "w":  450,
+                     "prlDay":  1.1911,
+                     "grossCny":  12.44,
+                     "elecCny":  5.94,
+                     "netCny":  6.5,
+                     "breakElec":  1.15,
+                     "breakPrice":  0.6926
+                 }
+             ],
+    "note":  "理论值按全网算力与固定日发行量均摊计算，未扣矿池费与算力波动；实测偏差为本站 7 日真实到账与理论值之差。"
+}
