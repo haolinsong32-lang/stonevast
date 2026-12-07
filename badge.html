@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实时数据徽章 · 把石广挖矿数据嵌入你的网站</title>
+<meta name="description" content="一行代码把石广 Pearl 挖矿的实时算力与每日净收益徽章嵌入你的博客、论坛、GitHub README 或 Discord。数据每 6 小时自动更新，公开可查。">
+<link rel="canonical" href="https://www.stonevast.com/badge.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161616'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23e8a33d' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' fill='%23e8a33d' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"实时数据徽章","description":"把石广 Pearl 挖矿实时算力与每日净收益徽章嵌入任意网站的免费工具。","url":"https://www.stonevast.com/badge.html","isPartOf":{"@type":"WebSite","name":"石广 StoneVast","url":"https://www.stonevast.com/"}}</script>
+<style>
+  :root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:38px 20px 80px}
+  h1{font-size:28px;margin:0 0 10px;line-height:1.35}
+  h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+  p{color:#c7c2b8}
+  .sub{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+  .preview{background:#0b1013;border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;margin:14px 0}
+  .preview img{vertical-align:middle}
+  code{background:#12171a;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-family:Consolas,monospace;font-size:13px;color:#e0b27a;word-break:break-all}
+  pre{background:#0d1214;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.65;color:#c8d6e5;position:relative}
+  .copy{position:absolute;top:8px;right:8px;background:var(--acc);color:#17110c;border:0;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+  .copy:hover{opacity:.85}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .item h3{margin:0 0 8px;font-size:14.5px;color:#d8d2c6}
+  .item p{margin:0;font-size:13px;color:var(--mut)}
+  a{color:var(--acc)}
+  .back{display:inline-block;margin-bottom:20px;color:var(--mut);text-decoration:none;font-size:13.5px}
+  .back:hover{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← 返回首页</a>
+  <h1>实时数据徽章</h1>
+  <p class="sub">一行代码，把真实的 Pearl 挖矿数据嵌入你的网站 · 每 6 小时自动刷新 · 数据公开可查</p>
+
+  <h2>效果预览</h2>
+  <div class="preview">
+    <img src="https://www.stonevast.com/badge.svg" alt="Pearl 挖矿实时数据" height="20">
+  </div>
+  <p>徽章显示当前算力与每日净收益。绿色代表当日盈利，红色代表当日亏损——不会只挑好看的数字给你看。</p>
+
+  <h2>嵌入方式</h2>
+
+  <h3 style="font-size:15px;color:#d8d2c6;margin:20px 0 8px">Markdown（GitHub README / 论坛）</h3>
+  <pre><button class="copy" onclick="cp(this)">复制</button>[![Pearl 挖矿实时数据](https://www.stonevast.com/badge.svg)](https://www.stonevast.com/?ref=SV-STONEVAST)</pre>
+
+  <h3 style="font-size:15px;color:#d8d2c6;margin:20px 0 8px">HTML（博客 / 网站）</h3>
+  <pre><button class="copy" onclick="cp(this)">复制</button>&lt;a href="https://www.stonevast.com/?ref=SV-STONEVAST" target="_blank" rel="noopener"&gt;
+  &lt;img src="https://www.stonevast.com/badge.svg" alt="Pearl 挖矿实时数据" height="20"&gt;
+&lt;/a&gt;</pre>
+
+  <h3 style="font-size:15px;color:#d8d2c6;margin:20px 0 8px">BBCode（部分论坛）</h3>
+  <pre><button class="copy" onclick="cp(this)">复制</button>[url=https://www.stonevast.com/?ref=SV-STONEVAST][img]https://www.stonevast.com/badge.svg[/img][/url]</pre>
+
+  <h2>原始数据接口</h2>
+  <p>如果你更想自己处理数据，可以直接读取标准 JSON：</p>
+  <pre><button class="copy" onclick="cp(this)">复制</button>https://www.stonevast.com/api.json</pre>
+  <div class="card">
+    <p style="margin:0;font-size:13.5px">返回字段包含：实时算力（hashrateTHs）、功耗（powerW）、币价（priceUsd）、连续记账天数（days）、盈利天数（profitableDays）、累计净收益（cumulativeNetCny）。所有数字均为真实到账，含亏损日。</p>
+  </div>
+
+  <h2>为什么值得一贴</h2>
+  <div class="grid">
+    <div class="item"><h3>数字是真的</h3><p>41 天连续账本，41 天里 21 天盈利、20 天亏损。钱包地址公开可在链上复核。</p></div>
+    <div class="item"><h3>自动更新</h3><p>你贴一次，数据自己变。不用回来改代码。</p></div>
+    <div class="item"><h3>轻量</h3><p>SVG 不到 1KB，不加脚本、不追踪、不影响加载速度。</p></div>
+    <div class="item"><h3>可审计</h3><p>JSON 接口开放，任何人可以独立核对，也能自己画图表。</p></div>
+  </div>
+
+  <h2>说明</h2>
+  <p>徽章数据来自本站公开账本，每 6 小时由自动化脚本更新一次。本站不销售矿机、不承诺收益、不代客理财。挖矿收益随币价与全网算力波动，历史数据不代表未来表现。</p>
+</div>
+
+<script>
+function cp(btn){
+  var pre = btn.parentElement;
+  var text = pre.cloneNode(true);
+  var b = text.querySelector('.copy'); if(b) b.remove();
+  var t = text.textContent.trim();
+  var done = function(){ btn.textContent='已复制'; setTimeout(function(){btn.textContent='复制';},1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(function(){fallback(t,done);});
+  } else { fallback(t,done); }
+}
+function fallback(t,cb){
+  var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy'); cb();}catch(e){alert('请手动复制');}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
