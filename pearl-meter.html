@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearl 挖矿可行性实时仪表 · 你的卡今天赚不赚</title>
+<meta name="description" content="输入你的显卡与电价，用全网实时算力与 PRL 币价现算：今天挖 Pearl 是正收益还是亏损、关机电价是多少。含 10 张常见显卡对照表与实测偏差校准。">
+<link rel="canonical" href="https://www.stonevast.com/pearl-meter.html">
+<link rel="alternate" type="application/json" href="https://www.stonevast.com/pearlmeter.json" title="PearlMeter 原始数据">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pearl 挖矿可行性实时仪表","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://www.stonevast.com/pearl-meter.html","description":"用全网实时算力、日发行量与 PRL 币价现算任意显卡的挖矿净收益与关机电价。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"creator":{"@type":"Person","name":"石广","alternateName":"StoneVast"}}</script>
+<style>
+:root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64;--ok:#4cc38a;--bad:#e06c60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:38px 20px 80px}
+h1{font-size:27px;margin:0 0 8px;line-height:1.35}
+h2{font-size:18px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 4px}
+.back{display:inline-block;margin-bottom:18px;color:var(--mut);text-decoration:none;font-size:13.5px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--mut)}
+.kpi .v{font-size:23px;font-weight:700;margin-top:4px;font-family:Consolas,monospace}
+.kpi .u{font-size:12px;color:var(--mut);font-weight:400}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.row{display:flex;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}
+label{font-size:13.5px;color:var(--mut);min-width:88px}
+select,input[type=number]{background:#0a0e11;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 10px;font-size:14px;font-family:Consolas,monospace}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--acc)}
+.out{background:#0a0e11;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:8px}
+.out .line{display:flex;justify-content:space-between;padding:6px 0;font-size:14.5px;border-bottom:1px solid rgba(36,42,47,.6)}
+.out .line:last-child{border-bottom:0}
+.out .line b{font-family:Consolas,monospace;font-size:16px}
+.verdict{font-size:19px;font-weight:700;margin-top:12px;text-align:center;padding:12px;border-radius:10px}
+.v-ok{color:#0b1a12;background:var(--ok)}
+.v-bad{color:#1d0b0a;background:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:500;font-size:12.5px}
+td.n{font-family:Consolas,monospace;text-align:right}
+td.g{font-weight:600}
+td.pos{color:var(--ok)}
+td.neg{color:var(--bad)}
+a{color:var(--acc)}
+.note{font-size:13px;color:var(--mut);border:1px dashed var(--line);border-radius:10px;padding:14px;margin-top:20px}
+code{background:#12171a;border:1px solid #242a2f;border-radius:5px;padding:2px 6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/">← 返回首页</a>
+<h1>Pearl 挖矿可行性实时仪表</h1>
+<p class="sub">不靠估算：用全网实时算力、固定日发行量与 PRL 币价现算。你的卡今天开机是赚是亏，一眼看到。</p>
+<p class="sub">数据截止  · 全网  TH/s · 日发行 736000 PRL</p>
+
+<div class="big">
+  <div class="kpi"><div class="k">PRL 价格</div><div class="v">{price}<span class="u"> %</span></div></div>
+  <div class="kpi"><div class="k">每 TH/s 毛产出</div><div class="v">{[math]::Round(0.0124789522918616,4)}<span class="u"> /天</span></div></div>
+  <div class="kpi"><div class="k">A 卡都赚（10/）</div><div class="v">10<span class="u"> 张盈利</span></div></div>
+  <div class="kpi"><div class="k">实测偏差（7 日）</div><div class="v" style="color:#f0ad64">-14.3%</div></div>
+</div>
+
+<h2>算你自己的</h2>
+<div class="panel">
+  <div class="row">
+    <label>显卡</label>
+    <select id="gpuSel"></select>
+  </div>
+  <div class="row">
+    <label>电价 ¥/度</label>
+    <input type="range" id="elecRange" min="0.2" max="1.2" step="0.01" value="0.55">
+    <input type="number" id="elecNum" min="0" max="2" step="0.01" value="0.55" style="width:88px">
+  </div>
+  <div class="out">
+    <div class="line"><span>每日毛收入</span><b id="oGross">—</b></div>
+    <div class="line"><span>每日电费</span><b id="oElec">—</b></div>
+    <div class="line"><span>每日净收益</span><b id="oNet">—</b></div>
+    <div class="line"><span>关机电价（净收益归零）</span><b id="oBe">—</b></div>
+  </div>
+  <div class="verdict" id="verdict">—</div>
+</div>
+
+<h2>10 张显卡对照（电价 ¥0.55/度）</h2>
+<table>
+<tr><th>显卡</th><th style="text-align:right">算力</th><th style="text-align:right">功耗</th><th style="text-align:right">日产出</th><th style="text-align:right">毛收入</th><th style="text-align:right">电费</th><th style="text-align:right">日净</th><th style="text-align:right">关机电价</th></tr>
+
+</table>
+<p style="font-size:12.5px;color:var(--mut);margin:4px 0 0">"关机电价"= 净收益为 0 时的电价门槛。如果你的电价低于它，开机就是正的；高于它，就是烧钱。绿色为正、红色为负。</p>
+
+<h2>为什么值得看这个数</h2>
+<p style="font-size:14px;color:#c7c2b8">大部分挖矿收益表给的是"最理想情况"的静态数字。这里每一步都可复核：全网算力  TH/s、日发行 736000 PRL、币价 {price}，三者相除就是每 TH/s 的毛产出。再用你自己的电价扣一次电费，就是真实的当日结果。</p>
+<p style="font-size:14px;color:#c7c2b8">本站 7 日真实到账与理论值的偏差是 <b style="color:#f0ad64">-14.3%</b>。偏差主要来自矿池手续费、算力波动与出块运气——这也是为什么我们不给你一个漂亮的固定数字。</p>
+
+<h2>数据与接口</h2>
+<p style="font-size:13.5px">机器可读快照：<a href="/pearlmeter.json">/pearlmeter.json</a> · 全网逐日序列：<a href="/pearl-network-history.json">/pearl-network-history.json</a> · 收益指数：<a href="/spi.html">/spi.html</a></p>
+<p style="font-size:13.5px">计算公式：<code>日净收益 = 日发行 × (你的算力 / 全网算力) × 币价 × 汇率 − 功耗 × 24h × 电价</code></p>
+
+<div class="note">
+全网算力与日发行量为官方公开数据，币价来自 CoinGecko。算力会随全网难度上升而摊薄。理论值未含矿池手续费（通常 1%）。本页不构成投资建议，也不承诺任何收益。
+</div>
+</div>
+<script>
+var GPUS = [{"gpu":"RTX 3060 12G","ths":55.1,"w":155,"prlDay":0.4742,"grossCny":4.95,"elecCny":2.05,"netCny":2.9,"breakElec":1.33,"breakPrice":0.5993},{"gpu":"RTX 3070 8G","ths":60.2,"w":140,"prlDay":0.5181,"grossCny":5.41,"elecCny":1.85,"netCny":3.56,"breakElec":1.61,"breakPrice":0.4954},{"gpu":"RTX 4060 Ti 16G","ths":62.4,"w":125,"prlDay":0.537,"grossCny":5.61,"elecCny":1.65,"netCny":3.96,"breakElec":1.87,"breakPrice":0.4267},{"gpu":"RTX 4070 Laptop 8G","ths":58.59,"w":85,"prlDay":0.5042,"grossCny":5.26,"elecCny":1.12,"netCny":4.14,"breakElec":2.58,"breakPrice":0.309},{"gpu":"RTX 4070 Super 12G","ths":74.8,"w":200,"prlDay":0.6437,"grossCny":6.72,"elecCny":2.64,"netCny":4.08,"breakElec":1.4,"breakPrice":0.5696},{"gpu":"RTX 4080 16G","ths":88.3,"w":250,"prlDay":0.7599,"grossCny":7.93,"elecCny":3.3,"netCny":4.63,"breakElec":1.32,"breakPrice":0.6031},{"gpu":"RTX 4090 24G","ths":112.6,"w":330,"prlDay":0.9691,"grossCny":10.12,"elecCny":4.36,"netCny":5.76,"breakElec":1.28,"breakPrice":0.6243},{"gpu":"RTX 5070 12G","ths":78.5,"w":220,"prlDay":0.6756,"grossCny":7.05,"elecCny":2.9,"netCny":4.15,"breakElec":1.34,"breakPrice":0.597},{"gpu":"RTX 5080 16G","ths":96.2,"w":300,"prlDay":0.8279,"grossCny":8.64,"elecCny":3.96,"netCny":4.68,"breakElec":1.2,"breakPrice":0.6643},{"gpu":"RTX 5090 32G","ths":138.4,"w":450,"prlDay":1.1911,"grossCny":12.44,"elecCny":5.94,"netCny":6.5,"breakElec":1.15,"breakPrice":0.6926}];
+var PRICE = 1.45;
+var NET_HASH = 8.552E+19;
+var EMISSION = 736000;
+var USDCNY = 7.2;
+
+var sel = document.getElementById('gpuSel');
+for (var i = 0; i < GPUS.length; i++) {
+  var o = document.createElement('option');
+  o.value = i;
+  o.text = GPUS[i].gpu + '  ·  ' + GPUS[i].ths + ' TH/s · ' + GPUS[i].w + 'W';
+  sel.appendChild(o);
+}
+sel.value = 3;
+
+function calc() {
+  var g = GPUS[parseInt(sel.value, 10)];
+  var elec = parseFloat(document.getElementById('elecNum').value) || 0.55;
+  var share = (g.ths * 1e12) / NET_HASH;
+  var prl = EMISSION * share;
+  var grossUsd = prl * PRICE;
+  var grossCny = grossUsd * USDCNY;
+  var elecCny = g.w * 24 / 1000 * elec;
+  var net = grossCny - elecCny;
+  var be = g.w > 0 ? grossCny / (g.w * 24 / 1000) : 0;
+
+  document.getElementById('oGross').textContent = '¥' + grossCny.toFixed(2);
+  document.getElementById('oElec').textContent = '-¥' + elecCny.toFixed(2);
+  var netEl = document.getElementById('oNet');
+  netEl.textContent = (net >= 0 ? '+¥' : '-¥') + Math.abs(net).toFixed(2);
+  netEl.style.color = net >= 0 ? '#4cc38a' : '#e06c60';
+  document.getElementById('oBe').textContent = '¥' + be.toFixed(2) + ' /度';
+
+  var v = document.getElementById('verdict');
+  if (net >= 0) {
+    v.className = 'verdict v-ok';
+    v.textContent = '今天开机是赚的：每天净 +¥' + net.toFixed(2) + '，电价低于 ¥' + be.toFixed(2) + ' 就还能开';
+  } else {
+    v.className = 'verdict v-bad';
+    v.textContent = '今天开机是亏的：每天净 -¥' + Math.abs(net).toFixed(2) + '，你的电价高于关机门槛 ¥' + be.toFixed(2) + '，建议停机';
+  }
+}
+
+sel.addEventListener('change', calc);
+document.getElementById('elecNum').addEventListener('input', function () {
+  document.getElementById('elecRange').value = this.value;
+  calc();
+});
+document.getElementById('elecRange').addEventListener('input', function () {
+  document.getElementById('elecNum').value = this.value;
+  calc();
+});
+calc();
+</script>
+</body>
+</html>
