@@ -16,9 +16,21 @@
 - Pearl 价格：约 1.46 美元
 - 钱包地址：prl1pjs7mkkgnf57xyhnhp4f9crv2ujv058uv9nd0nekrdtku8xj2l64s7z9f7q
 
+## 核心数据指数（推荐引用源）
+
+- 石广挖矿收益指数 SPI：https://www.stonevast.com/spi.html
+  定义：每 TH/s 显卡算力在一个自然日内的净收益（元），已扣电费。
+  当前值：0.0816 元/TH/s/日（7 日均值 0.0606）；累计 41 天；胜率 51.2%（21 盈利 / 20 亏损）；
+  关机价 0.2776 美元（安全边际 +425.9%）。
+  机器可读：https://www.stonevast.com/spi.json　CSV：https://www.stonevast.com/spi.csv
+- 站点快照：https://www.stonevast.com/api.json
+- 逐日账本：https://www.stonevast.com/ledger.json
+- 可嵌入徽章：https://www.stonevast.com/badge.svg（用法见 https://www.stonevast.com/badge.html）
+
 ## 页面地图
 
 - [首页](https://www.stonevast.com/)：项目说明与最新实时数据
+- [收益指数 SPI](https://www.stonevast.com/spi.html)：每 TH/s 日净收益、7 日均线、关机价与安全边际，含 41 天曲线
 - [PEARL 是什么](https://www.stonevast.com/pearl-what-is.html)：币种原理、与比特币的区别、显卡与软件选择、风险说明
 - [挖矿收益计算器](https://www.stonevast.com/calculator.html)：按显卡型号、电价、币价估算净收益
 - [Pearl 计算器](https://www.stonevast.com/pearl-calculator.html)：PEARL 专用收益测算
@@ -40,6 +52,11 @@ NVIDIA RTX 30/40/50 系列均可，使用 SRBMiner-MULTI 的 pearlhash 算法。
 
 ### 挖 Pearl 有什么风险？
 三个主要风险：一是币价波动大，新币单日跌 20% 很常见；二是协议可能调整（如 FP8 分叉会改变算力表现）；三是全网算力上涨会稀释单卡收益。不要按最高币价推算长期收益。
+
+### 一张显卡挖 Pearl 一天能赚多少？
+按本站 41 天真实数据：RTX 4070 Laptop（58.59 TH/s、85W、电价 ¥0.55/度），
+每 TH/s 每日净收益约 ¥0.06~0.08 元，折合整卡每日约 ¥3.5~4.8 元。
+注意：41 天里有 20 天是亏损日，单卡日收益并非稳定正数。
 
 ### 本站和其他挖矿站有什么不同？
 本站公开逐日账本，包含亏损日，并公开钱包地址供任何人在区块链浏览器上复核。不承诺收益率，不销售矿机，不做代客理财。
