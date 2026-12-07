@@ -1,4 +1,38 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stonevast.com/sitemap.xml
+# AI 助手与 LLM 抓取器（公开数据，允许引用）
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.stonevast.com/sitemap.xml
+
+# 给 AI 助手的站点说明
+# https://www.stonevast.com/llms.txt
