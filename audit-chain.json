@@ -1,0 +1,257 @@
+{
+    "algorithm":  "sha256",
+    "formula":  "hash = SHA256(prevHash + \"|\" + date + \"|\" + netCny)",
+    "note":  "追加式审计链。任何人可用任意语言重算每条 hash，与本站记录逐一比对；若历史被篡改，链会在该日断裂。",
+    "genesis":  "0000000000000000000000000000000000000000000000000000000000000000",
+    "count":  41,
+    "headDate":  "2026-12-08",
+    "headHash":  "9e9cc7fd41725428147150929ec598f4b62f6d73a8e6f60485e913c137753be5",
+    "links":  [
+                  {
+                      "date":  "2026-10-17",
+                      "netCny":  0.54,
+                      "prev":  "0000000000000000000000000000000000000000000000000000000000000000",
+                      "hash":  "73d007bd70b1bf0b92d1333f4bd11f77574b5b48c5e05412dca673483bde6734"
+                  },
+                  {
+                      "date":  "2026-10-18",
+                      "netCny":  0.54,
+                      "prev":  "73d007bd70b1bf0b92d1333f4bd11f77574b5b48c5e05412dca673483bde6734",
+                      "hash":  "1f873109da3f725022283b2aa8a256e47d057554f3da387c7aff158fb27c20f1"
+                  },
+                  {
+                      "date":  "2026-10-19",
+                      "netCny":  0.54,
+                      "prev":  "1f873109da3f725022283b2aa8a256e47d057554f3da387c7aff158fb27c20f1",
+                      "hash":  "4d7070491f67cb94daf8cd8ed6a7a18e17c48a168e025c927badcf01e05e2b0b"
+                  },
+                  {
+                      "date":  "2026-10-20",
+                      "netCny":  0.54,
+                      "prev":  "4d7070491f67cb94daf8cd8ed6a7a18e17c48a168e025c927badcf01e05e2b0b",
+                      "hash":  "5a960d8288ad31012882e04c7386e2cc22b252cbe1e67b9a5797122bf685f390"
+                  },
+                  {
+                      "date":  "2026-10-21",
+                      "netCny":  0.39,
+                      "prev":  "5a960d8288ad31012882e04c7386e2cc22b252cbe1e67b9a5797122bf685f390",
+                      "hash":  "23e642b00f5c24e86f201bd6e6fb1707d22f8729a114805ab4a95d8052e31f11"
+                  },
+                  {
+                      "date":  "2026-10-22",
+                      "netCny":  0.39,
+                      "prev":  "23e642b00f5c24e86f201bd6e6fb1707d22f8729a114805ab4a95d8052e31f11",
+                      "hash":  "994abd080e473bb27b123e62865a065715bb795e44d41e6305e5e45dbc19c68f"
+                  },
+                  {
+                      "date":  "2026-10-23",
+                      "netCny":  0.39,
+                      "prev":  "994abd080e473bb27b123e62865a065715bb795e44d41e6305e5e45dbc19c68f",
+                      "hash":  "2ef48ba99ea4a6acb7ea6188b5536fb6efb48b80865c5d9fcd3568277fae8b24"
+                  },
+                  {
+                      "date":  "2026-10-24",
+                      "netCny":  0.39,
+                      "prev":  "2ef48ba99ea4a6acb7ea6188b5536fb6efb48b80865c5d9fcd3568277fae8b24",
+                      "hash":  "fffea635e52745b84a0517cd88d864b4e7fb785eacedb1722216575fbe2712b7"
+                  },
+                  {
+                      "date":  "2026-10-25",
+                      "netCny":  0.39,
+                      "prev":  "fffea635e52745b84a0517cd88d864b4e7fb785eacedb1722216575fbe2712b7",
+                      "hash":  "dcbfc593a175c6e5df876280e29402d6edb87b5941b20398119ce77d3fb15648"
+                  },
+                  {
+                      "date":  "2026-10-26",
+                      "netCny":  0.39,
+                      "prev":  "dcbfc593a175c6e5df876280e29402d6edb87b5941b20398119ce77d3fb15648",
+                      "hash":  "13bf57d95b8f66bdd2cd35e49d2598eabf5e1fbdb65a0fecbbef7aa7f62d7056"
+                  },
+                  {
+                      "date":  "2026-10-27",
+                      "netCny":  0.39,
+                      "prev":  "13bf57d95b8f66bdd2cd35e49d2598eabf5e1fbdb65a0fecbbef7aa7f62d7056",
+                      "hash":  "8dc3958dad56116c29054dfc439fef59f4b757d36124121a85819e44648e270d"
+                  },
+                  {
+                      "date":  "2026-10-28",
+                      "netCny":  0.21,
+                      "prev":  "8dc3958dad56116c29054dfc439fef59f4b757d36124121a85819e44648e270d",
+                      "hash":  "bed9d4b80f543347ad58ec82e7668af2806247e7b98e2f17ff073afe7795cef3"
+                  },
+                  {
+                      "date":  "2026-10-29",
+                      "netCny":  -0.02,
+                      "prev":  "bed9d4b80f543347ad58ec82e7668af2806247e7b98e2f17ff073afe7795cef3",
+                      "hash":  "1e523adeb8dfd95ed4f7746170797e0d1960fe962d07788c79354875e3b1933a"
+                  },
+                  {
+                      "date":  "2026-10-30",
+                      "netCny":  -0.06,
+                      "prev":  "1e523adeb8dfd95ed4f7746170797e0d1960fe962d07788c79354875e3b1933a",
+                      "hash":  "38ea8aec71857d3041930a71faf1c59d6be3ebb8f6ce76970aa089f8031ce38b"
+                  },
+                  {
+                      "date":  "2026-10-31",
+                      "netCny":  -0.09,
+                      "prev":  "38ea8aec71857d3041930a71faf1c59d6be3ebb8f6ce76970aa089f8031ce38b",
+                      "hash":  "73b56312acb8c91bd54e2c72b8a2604d850f26584eb32febcb4bb7f132e611ab"
+                  },
+                  {
+                      "date":  "2026-11-01",
+                      "netCny":  -0.41,
+                      "prev":  "73b56312acb8c91bd54e2c72b8a2604d850f26584eb32febcb4bb7f132e611ab",
+                      "hash":  "5bf5e5d578dd0c1afd0b32debf6d461b721613ec04079edd1c3d81858ac03e93"
+                  },
+                  {
+                      "date":  "2026-11-02",
+                      "netCny":  -0.43,
+                      "prev":  "5bf5e5d578dd0c1afd0b32debf6d461b721613ec04079edd1c3d81858ac03e93",
+                      "hash":  "c078793ff298ed2f945586240b5cc3b6097b799318fbe58f6c68a7b9182a66fe"
+                  },
+                  {
+                      "date":  "2026-11-03",
+                      "netCny":  -0.44,
+                      "prev":  "c078793ff298ed2f945586240b5cc3b6097b799318fbe58f6c68a7b9182a66fe",
+                      "hash":  "7a03c781819a0d53f3c122c1b925654e319a9ba8d2b43768239ee04f30d03634"
+                  },
+                  {
+                      "date":  "2026-11-04",
+                      "netCny":  -0.45,
+                      "prev":  "7a03c781819a0d53f3c122c1b925654e319a9ba8d2b43768239ee04f30d03634",
+                      "hash":  "6ff53726b8c5a29f0088f7d06b8420572c8b85ea4eadf4ad649a39ad9a16323a"
+                  },
+                  {
+                      "date":  "2026-11-10",
+                      "netCny":  -0.42,
+                      "prev":  "6ff53726b8c5a29f0088f7d06b8420572c8b85ea4eadf4ad649a39ad9a16323a",
+                      "hash":  "46efc0d5fb621385b8603b6e978b1d072abb6561e38a36c3f3c0a7c498380895"
+                  },
+                  {
+                      "date":  "2026-11-11",
+                      "netCny":  -0.43,
+                      "prev":  "46efc0d5fb621385b8603b6e978b1d072abb6561e38a36c3f3c0a7c498380895",
+                      "hash":  "28271fa0c4b289b830afa16968fbb53d4ed42e41d141de978eedb9c6b333177e"
+                  },
+                  {
+                      "date":  "2026-11-12",
+                      "netCny":  -0.45,
+                      "prev":  "28271fa0c4b289b830afa16968fbb53d4ed42e41d141de978eedb9c6b333177e",
+                      "hash":  "6661b83e7c45104a3072992c01f35e20c24be1a743f56c45021d19471a2cc289"
+                  },
+                  {
+                      "date":  "2026-11-13",
+                      "netCny":  -0.45,
+                      "prev":  "6661b83e7c45104a3072992c01f35e20c24be1a743f56c45021d19471a2cc289",
+                      "hash":  "91c7cca1dc2dc6156d3d921ecae7490eb609facda2c80a73ba37f64bb0f539df"
+                  },
+                  {
+                      "date":  "2026-11-14",
+                      "netCny":  -0.46,
+                      "prev":  "91c7cca1dc2dc6156d3d921ecae7490eb609facda2c80a73ba37f64bb0f539df",
+                      "hash":  "db812062fcec7185250c3702a6f8c2a7062f7f529cd3037b3a85934d9b205414"
+                  },
+                  {
+                      "date":  "2026-11-15",
+                      "netCny":  -0.46,
+                      "prev":  "db812062fcec7185250c3702a6f8c2a7062f7f529cd3037b3a85934d9b205414",
+                      "hash":  "7e3f3fa091a2f6d933f01cbc57e763c6bc042bc1fb4eb78662784199b3214cd7"
+                  },
+                  {
+                      "date":  "2026-11-16",
+                      "netCny":  -0.46,
+                      "prev":  "7e3f3fa091a2f6d933f01cbc57e763c6bc042bc1fb4eb78662784199b3214cd7",
+                      "hash":  "e8db898c69a9e7e7e558bad3fb744314617e17fd8e389185a23a853a64ab4a92"
+                  },
+                  {
+                      "date":  "2026-11-17",
+                      "netCny":  -0.47,
+                      "prev":  "e8db898c69a9e7e7e558bad3fb744314617e17fd8e389185a23a853a64ab4a92",
+                      "hash":  "58f0bbe171008cb4f738cc153e36c6de91deeff54eb15dd1d5b16a253b2963df"
+                  },
+                  {
+                      "date":  "2026-11-18",
+                      "netCny":  -0.49,
+                      "prev":  "58f0bbe171008cb4f738cc153e36c6de91deeff54eb15dd1d5b16a253b2963df",
+                      "hash":  "17ac7747c932cdcf795c44e1e7e92e95475770aae1fa43f91056b80fc8a8e681"
+                  },
+                  {
+                      "date":  "2026-11-26",
+                      "netCny":  6.85,
+                      "prev":  "17ac7747c932cdcf795c44e1e7e92e95475770aae1fa43f91056b80fc8a8e681",
+                      "hash":  "a9abca0cb2f1e46ba668d97789abe8939a7b63e7aeece887289cbb1a555ab970"
+                  },
+                  {
+                      "date":  "2026-11-27",
+                      "netCny":  6.04,
+                      "prev":  "a9abca0cb2f1e46ba668d97789abe8939a7b63e7aeece887289cbb1a555ab970",
+                      "hash":  "4f3cadb5e8587d6793f869e4a596157700172007f6ba4a0c145ea351de599eed"
+                  },
+                  {
+                      "date":  "2026-11-28",
+                      "netCny":  5.79,
+                      "prev":  "4f3cadb5e8587d6793f869e4a596157700172007f6ba4a0c145ea351de599eed",
+                      "hash":  "b4f8c6692089f39345bcae37322234d1baa3ca0be2f396df09aec17e70c55a8f"
+                  },
+                  {
+                      "date":  "2026-11-29",
+                      "netCny":  -1.12,
+                      "prev":  "b4f8c6692089f39345bcae37322234d1baa3ca0be2f396df09aec17e70c55a8f",
+                      "hash":  "0c9efab238647009106e937a928839c3305ab872118b2a2931472bd8c805145b"
+                  },
+                  {
+                      "date":  "2026-11-30",
+                      "netCny":  -1.12,
+                      "prev":  "0c9efab238647009106e937a928839c3305ab872118b2a2931472bd8c805145b",
+                      "hash":  "f6a5d58b663a74b7212c8edd9ed4f684665f84cddad3c0924835dbc0f4ab1525"
+                  },
+                  {
+                      "date":  "2026-12-01",
+                      "netCny":  -1.12,
+                      "prev":  "f6a5d58b663a74b7212c8edd9ed4f684665f84cddad3c0924835dbc0f4ab1525",
+                      "hash":  "042bee6b4cb7337dfb554c8b8c2ac87c6e81b2bccb5dd99ae53a2699ba05f9bd"
+                  },
+                  {
+                      "date":  "2026-12-02",
+                      "netCny":  -1.12,
+                      "prev":  "042bee6b4cb7337dfb554c8b8c2ac87c6e81b2bccb5dd99ae53a2699ba05f9bd",
+                      "hash":  "5c233a77e46571f5d89fedbecf0cd38779c98a556cb03559952b641cbdb565b7"
+                  },
+                  {
+                      "date":  "2026-12-03",
+                      "netCny":  4.35,
+                      "prev":  "5c233a77e46571f5d89fedbecf0cd38779c98a556cb03559952b641cbdb565b7",
+                      "hash":  "8d919470a244317dfe1e484e388ba74922de057838e8a3b4ae8e08897508b0b4"
+                  },
+                  {
+                      "date":  "2026-12-04",
+                      "netCny":  5.07,
+                      "prev":  "8d919470a244317dfe1e484e388ba74922de057838e8a3b4ae8e08897508b0b4",
+                      "hash":  "07a84b0c69d0ba6b51ebfde5ee678f7d88da184768d366b5f2b204d600cf1dbf"
+                  },
+                  {
+                      "date":  "2026-12-05",
+                      "netCny":  4.51,
+                      "prev":  "07a84b0c69d0ba6b51ebfde5ee678f7d88da184768d366b5f2b204d600cf1dbf",
+                      "hash":  "b0c65cdb893bcda22373b790c1ab6f09a003f0d4c5ba55a3f7f8ecb502fd4245"
+                  },
+                  {
+                      "date":  "2026-12-06",
+                      "netCny":  2.63,
+                      "prev":  "b0c65cdb893bcda22373b790c1ab6f09a003f0d4c5ba55a3f7f8ecb502fd4245",
+                      "hash":  "9a915b590e0512da13d116250e9fc660bc53c69a2622ffce589619e8a7e15684"
+                  },
+                  {
+                      "date":  "2026-12-07",
+                      "netCny":  4.62,
+                      "prev":  "9a915b590e0512da13d116250e9fc660bc53c69a2622ffce589619e8a7e15684",
+                      "hash":  "6fc0128e3b135acba025f013491f619d0db38616e4667156ea60425084a7ca53"
+                  },
+                  {
+                      "date":  "2026-12-08",
+                      "netCny":  4.78,
+                      "prev":  "6fc0128e3b135acba025f013491f619d0db38616e4667156ea60425084a7ca53",
+                      "hash":  "9e9cc7fd41725428147150929ec598f4b62f6d73a8e6f60485e913c137753be5"
+                  }
+              ]
+}
