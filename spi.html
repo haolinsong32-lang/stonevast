@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>石广挖矿收益指数 SPI · 每日更新</title>
+<meta name="description" content="石广挖矿收益指数（SPI）：基于 41 天真实到账账本计算的显卡挖矿基准指数，含每 TH/s 日净收益、7 日均线、盈亏平衡币价。每日自动更新，含亏损日。">
+<link rel="canonical" href="https://www.stonevast.com/spi.html">
+<link rel="alternate" type="application/json" href="https://www.stonevast.com/spi.json" title="SPI 原始数据">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"石广挖矿收益指数 SPI","description":"显卡 Pearl 挖矿每 TH/s 每日净收益基准指数，基于连续真实到账账本，含亏损日。","url":"https://www.stonevast.com/spi.html","temporalCoverage":"2026-10-17/","creator":{"@type":"Person","name":"石广","alternateName":"StoneVast"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://www.stonevast.com/spi.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://www.stonevast.com/spi.csv"}]}</script>
+<style>
+:root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:38px 20px 80px}
+h1{font-size:28px;margin:0 0 8px;line-height:1.35}
+h2{font-size:18px;margin:36px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+p{color:#c7c2b8}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 8px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--mut);letter-spacing:.3px}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px;font-family:Consolas,monospace}
+.kpi .u{font-size:12px;color:var(--mut);font-weight:400}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:500;font-size:12.5px}
+td.n{font-family:Consolas,monospace;text-align:right}
+a{color:var(--acc)}
+.back{display:inline-block;margin-bottom:18px;color:var(--mut);text-decoration:none;font-size:13.5px}
+.note{font-size:13px;color:var(--mut);border:1px dashed var(--line);border-radius:10px;padding:14px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/">← 返回首页</a>
+<h1>石广挖矿收益指数 <span style="color:var(--acc)">SPI</span></h1>
+<p class="sub">StoneVast Pearl Index · 每 TH/s 显卡算力在一个自然日的净收益（已扣电费）</p>
+<p class="sub">数据截止 2026-12-08 06:00:04 (UTC+8) · 起算 2026-10-17 · 连续 41 天 · 显卡 RTX 4070 Laptop 8GB @ 58.59 TH/s</p>
+
+<div class="big">
+  <div class="kpi"><div class="k">当日每 TH/s 净收益</div><div class="v">¥0.0816<span class="u"> /TH/s</span></div></div>
+  <div class="kpi"><div class="k">7 日均值</div><div class="v">¥0.0606<span class="u"> /TH/s</span></div></div>
+  <div class="kpi"><div class="k">累计净收益</div><div class="v">¥39.27</div></div>
+  <div class="kpi"><div class="k">盈利天占比</div><div class="v">51.2%<span class="u"> 21/41</span></div></div>
+</div>
+
+<h2>41 天真实净收益曲线</h2>
+<div class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="100%" style="max-width:760px;height:auto" role="img" aria-label="石广挖矿收益指数 41 天净收益曲线">
+<rect width="760" height="260" fill="#0b1013"/>
+<line x1="46" y1="197.332496863237" x2="744" y2="197.332496863237" stroke="#3a444a" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="38" y="201.332496863237" fill="#6d777d" font-size="11" text-anchor="end" font-family="Consolas,monospace">0</text>
+<text x="38" y="31" fill="#6d777d" font-size="11" text-anchor="end" font-family="Consolas,monospace">6.8</text>
+<text x="38" y="224" fill="#6d777d" font-size="11" text-anchor="end" font-family="Consolas,monospace">-1.1</text>
+<polygon points="46,197.3 46,183.5 63.5,183.5 80.9,183.5 98.4,183.5 115.8,187.4 133.3,187.4 150.7,187.4 168.2,187.4 185.6,187.4 203.1,187.4 220.5,187.4 238,192 255.4,197.8 272.9,198.9 290.3,199.6 307.8,207.8 325.2,208.3 342.7,208.6 360.1,208.9 377.6,208.1 395,208.3 412.5,208.9 429.9,208.9 447.4,209.1 464.8,209.1 482.3,209.1 499.7,209.4 517.2,209.9 534.6,22 552.1,42.7 569.5,49.1 587,226 604.4,226 621.9,226 639.3,226 656.8,86 674.2,67.6 691.7,81.9 709.1,130 726.6,79.1 744,75 744,197.3" fill="#f0ad64" fill-opacity="0.10"/>
+<polyline points="46,183.5 63.5,183.5 80.9,183.5 98.4,183.5 115.8,187.4 133.3,187.4 150.7,187.4 168.2,187.4 185.6,187.4 203.1,187.4 220.5,187.4 238,192 255.4,197.8 272.9,198.9 290.3,199.6 307.8,207.8 325.2,208.3 342.7,208.6 360.1,208.9 377.6,208.1 395,208.3 412.5,208.9 429.9,208.9 447.4,209.1 464.8,209.1 482.3,209.1 499.7,209.4 517.2,209.9 534.6,22 552.1,42.7 569.5,49.1 587,226 604.4,226 621.9,226 639.3,226 656.8,86 674.2,67.6 691.7,81.9 709.1,130 726.6,79.1 744,75" fill="none" stroke="#f0ad64" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="744" cy="75" r="3.5" fill="#f0ad64"/>
+<text x="46" y="250" fill="#6d777d" font-size="11" font-family="Consolas,monospace">2026-10-17</text>
+<text x="395" y="250" fill="#6d777d" font-size="11" text-anchor="middle" font-family="Consolas,monospace">2026-11-11</text>
+<text x="744" y="250" fill="#6d777d" font-size="11" text-anchor="end" font-family="Consolas,monospace">2026-12-08</text>
+</svg>
+</div>
+<p style="font-size:13px;color:var(--mut);margin:4px 0 0">零轴以上为盈利日。曲线中途下沉的段落是亏损日，未做任何平滑或隐藏。</p>
+
+<h2>关机价与安全边际</h2>
+<div class="big">
+  <div class="kpi"><div class="k">当前 PRL 价格</div><div class="v">{price}</div></div>
+  <div class="kpi"><div class="k">关机价（净收益归零）</div><div class="v">{breakEvenUsd}</div></div>
+  <div class="kpi"><div class="k">安全边际</div><div class="v" style="color:#4cc38a">+425.9%</div></div>
+</div>
+<p style="font-size:13px;color:var(--mut)">关机价 = 当前算力与电价下，币价跌到该值时当日净收益刚好为 0。电价按 ¥0.55/度、功耗 85W 计算，每日电费约 ¥1.122。</p>
+
+<h2>极值与明细</h2>
+<table>
+<tr><th>项目</th><th style="text-align:right">数值</th><th style="text-align:right">日期</th></tr>
+<tr><td>最佳单日</td><td class="n" style="color:#4cc38a">¥6.85</td><td class="n">2026-11-26</td></tr>
+<tr><td>最差单日</td><td class="n" style="color:#e06c60">¥-1.12</td><td class="n">2026-12-01</td></tr>
+<tr><td>盈利天数</td><td class="n">21 天</td><td class="n">—</td></tr>
+<tr><td>亏损天数</td><td class="n">20 天</td><td class="n">—</td></tr>
+<tr><td>累计净收益</td><td class="n">¥39.27</td><td class="n">—</td></tr>
+</table>
+
+<h2>数据下载与引用</h2>
+<p>完整逐日数据开放下载，任何人可独立复核与二次分析：</p>
+<p>JSON：<a href="/spi.json">/spi.json</a> · CSV：<a href="/spi.csv">/spi.csv</a> · 站点数据：<a href="/api.json">/api.json</a></p>
+
+<div class="note">
+SPI 由真实到账账本计算，非理论估算，包含全部亏损日。挖矿收益随币价、全网难度与电价波动，历史不代表未来。本页不构成投资建议。
+</div>
+</div>
+</body>
+</html>
