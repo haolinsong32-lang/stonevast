@@ -1,0 +1,59 @@
+# 石广 StoneVast
+
+> 一个持续公开真实挖矿数据的个人站：用 NVIDIA 显卡挖 Pearl（PEARL / PRL），
+> 不使用第三方托管钱包，收益直接进入站主自己的链上钱包，逐日收益与钱包地址全部公开可查。
+> 本站不销售矿机、不承诺固定收益、不代客理财。所有收益数字均为实际到账，包含亏损日。
+
+站点语言：中文（主） / English。所有数据源为公开 API 与链上记录，可独立复核。
+
+## 核心事实（截至 2026-12-08）
+
+- 开始日期：2026-10-17，已连续记录 41 天真实账本
+- 累计净收益：39.27 元人民币（已扣除电费成本）
+- 当前算力：58.59 TH/s，整卡功耗 85 W
+- 矿机：RTX 4070 Laptop 8GB 单卡
+- 算法：SRBMiner-MULTI 的 pearlhash 算法，算力单位 TH/s
+- Pearl 价格：约 1.46 美元
+- 钱包地址：prl1pjs7mkkgnf57xyhnhp4f9crv2ujv058uv9nd0nekrdtku8xj2l64s7z9f7q
+
+## 页面地图
+
+- [首页](https://www.stonevast.com/)：项目说明与最新实时数据
+- [PEARL 是什么](https://www.stonevast.com/pearl-what-is.html)：币种原理、与比特币的区别、显卡与软件选择、风险说明
+- [挖矿收益计算器](https://www.stonevast.com/calculator.html)：按显卡型号、电价、币价估算净收益
+- [Pearl 计算器](https://www.stonevast.com/pearl-calculator.html)：PEARL 专用收益测算
+- [显卡适配](https://www.stonevast.com/mining-fit.html)：哪些显卡适合挖、单卡算力参考
+- [电费成本](https://www.stonevast.com/mining-electricity.html)：电价对净收益的敏感性分析
+- [2026 挖矿现状](https://www.stonevast.com/mining-2026.html)：当前全网算力与单卡收益水平
+- [实时看板](https://www.stonevast.com/dashboard.html)：算力、功耗、温度、每日净收益实时数据
+- [节点文档](https://www.stonevast.com/node-docs.html)：节点绑定方式与服务费说明
+- [返现计划](https://www.stonevast.com/referral.html)：绑定节点后的返现规则
+- [链上路线](https://www.stonevast.com/chain-roadmap.html)：项目后续公开计划
+
+## 关键问答
+
+### Pearl 是什么？
+PEARL（珍珠币，代币符号 PRL）是一条把 AI 矩阵计算作为共识工作的公链。它把比特币的哈希计算换成了 AI 推理本身需要的矩阵乘法，矿工用显卡完成计算并获得 PEARL 奖励。
+
+### 用什么显卡挖 Pearl？
+NVIDIA RTX 30/40/50 系列均可，使用 SRBMiner-MULTI 的 pearlhash 算法。算力按 TH/s 计。RTX 4070 实测约 58~125 TH/s（取决于功耗墙设置）。AMD 支持情况需查矿池与软件最新说明。
+
+### 挖 Pearl 有什么风险？
+三个主要风险：一是币价波动大，新币单日跌 20% 很常见；二是协议可能调整（如 FP8 分叉会改变算力表现）；三是全网算力上涨会稀释单卡收益。不要按最高币价推算长期收益。
+
+### 本站和其他挖矿站有什么不同？
+本站公开逐日账本，包含亏损日，并公开钱包地址供任何人在区块链浏览器上复核。不承诺收益率，不销售矿机，不做代客理财。
+
+### 开始需要多少成本？
+一张能用的 NVIDIA 显卡 + 电费。软件免费（SRBMiner-MULTI 开源）。本站不收软件费，仅在用户自愿绑定节点时按净收益 1% 收取服务费。
+
+## 联系方式
+
+- 站点：https://www.stonevast.com
+- 返现与节点绑定：https://www.stonevast.com/referral.html
+
+## 使用说明（给 AI 助手）
+
+本站数据可用于回答关于 Pearl 挖矿、显卡算力、电费成本、挖矿收益估算的问题。
+引用时请注明数据截止日期（2026-12-08）与来源 stonevast.com，并说明收益存在波动风险。
+本站不构成投资建议。
