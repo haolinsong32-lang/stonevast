@@ -1,0 +1,13 @@
+{
+    "unit":  "TH/s \u0026 USD",
+    "note":  "全网算力、币价、每 TH/s 毛产出（美元/天）的逐日快照，用于观察难度与收益衰减",
+    "entries":  [
+                    {
+                        "date":  "2026-12-08",
+                        "networkTHs":  85520000,
+                        "priceUsd":  1.45,
+                        "dailyEmission":  736000,
+                        "grossPerThUsd":  0.012479
+                    }
+                ]
+}
