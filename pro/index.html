@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>StoneVast Pro · 工具中心</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d1016'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;}
+  body{background:var(--bg);color:var(--txt);line-height:1.6;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px 72px;}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px;}
+  .logo{font-size:18px;font-weight:800;letter-spacing:1px;text-decoration:none;color:var(--txt);}
+  .logo b{color:var(--acc);}
+  .links{display:flex;gap:8px;}
+  .back{font-size:12.5px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;}
+  .back:hover{border-color:var(--acc);color:var(--txt);}
+  h1{font-size:26px;font-weight:800;margin:24px 0 6px;}
+  .sub1{font-size:13px;color:var(--sub);margin-bottom:26px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;text-decoration:none;color:var(--txt);transition:border-color .2s,transform .2s;}
+  .card:hover{border-color:var(--acc);transform:translateY(-2px);}
+  .card h2{font-size:16px;color:var(--acc);margin-bottom:8px;font-weight:700;}
+  .card p{font-size:12.5px;color:var(--sub);line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="../pro.html"><b>⛏</b> StoneVast Pro</a>
+    <div class="links"><a class="back" href="../pro.html">← 返回 Pro</a></div>
+  </nav>
+  <h1>Pro 工具中心</h1>
+  <div class="sub1">卖工具不卖分成。三个专业工具，帮你把算力账算明白。</div>
+  <div class="grid">
+    <a class="card" href="./calculator.html">
+      <h2>🧮 高级收益计算器</h2>
+      <p>电费盈亏点判定、复利澄清、租赁对比、敏感性分析。先说人话，再算账。</p>
+    </a>
+    <a class="card" href="./dashboard.html">
+      <h2>📊 节点健康看板</h2>
+      <p>矿机运行状态、算力、温度、收益一屏掌握。</p>
+    </a>
+    <a class="card" href="./workbench.html">
+      <h2>🧰 多卡收益工作台</h2>
+      <p>多卡横向对比、回本周期、复利测算。</p>
+    </a>
+  </div>
+</div>
+</body>
+</html>
