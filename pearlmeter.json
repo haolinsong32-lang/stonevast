@@ -1,26 +1,26 @@
 {
     "tool":  "PearlMeter",
     "nameZh":  "Pearl 挖矿可行性实时仪表",
-    "updated":  "2026-12-08 18:00:14 (UTC+8)",
-    "priceUsd":  1.4,
-    "priceChange24hPct":  -1.82,
+    "updated":  "2026-12-08 20:03:23 (UTC+8)",
+    "priceUsd":  1.36,
+    "priceChange24hPct":  -4.57,
     "networkTHs":  85520000,
     "dailyEmissionPrl":  736000,
-    "grossPerThUsdDay":  0.012049,
-    "grossPerThCnyDay":  0.08675,
+    "grossPerThUsdDay":  0.011704,
+    "grossPerThCnyDay":  0.08427,
     "elecCnyPerKwh":  0.55,
     "usdCny":  7.2,
-    "measuredDeviationPct":  -11.3,
+    "measuredDeviationPct":  -8,
     "gpus":  [
                  {
                      "gpu":  "RTX 3060 12G",
                      "ths":  55.1,
                      "w":  155,
                      "prlDay":  0.4742,
-                     "grossCny":  4.78,
+                     "grossCny":  4.64,
                      "elecCny":  2.05,
-                     "netCny":  2.73,
-                     "breakElec":  1.28,
+                     "netCny":  2.6,
+                     "breakElec":  1.25,
                      "breakPrice":  0.5993
                  },
                  {
@@ -28,10 +28,10 @@
                      "ths":  60.2,
                      "w":  140,
                      "prlDay":  0.5181,
-                     "grossCny":  5.22,
+                     "grossCny":  5.07,
                      "elecCny":  1.85,
-                     "netCny":  3.37,
-                     "breakElec":  1.55,
+                     "netCny":  3.23,
+                     "breakElec":  1.51,
                      "breakPrice":  0.4954
                  },
                  {
@@ -39,10 +39,10 @@
                      "ths":  62.4,
                      "w":  125,
                      "prlDay":  0.537,
-                     "grossCny":  5.41,
+                     "grossCny":  5.26,
                      "elecCny":  1.65,
-                     "netCny":  3.76,
-                     "breakElec":  1.8,
+                     "netCny":  3.61,
+                     "breakElec":  1.75,
                      "breakPrice":  0.4267
                  },
                  {
@@ -50,10 +50,10 @@
                      "ths":  58.59,
                      "w":  85,
                      "prlDay":  0.5042,
-                     "grossCny":  5.08,
+                     "grossCny":  4.94,
                      "elecCny":  1.12,
-                     "netCny":  3.96,
-                     "breakElec":  2.49,
+                     "netCny":  3.82,
+                     "breakElec":  2.42,
                      "breakPrice":  0.309
                  },
                  {
@@ -61,10 +61,10 @@
                      "ths":  74.8,
                      "w":  200,
                      "prlDay":  0.6437,
-                     "grossCny":  6.49,
+                     "grossCny":  6.3,
                      "elecCny":  2.64,
-                     "netCny":  3.85,
-                     "breakElec":  1.35,
+                     "netCny":  3.66,
+                     "breakElec":  1.31,
                      "breakPrice":  0.5696
                  },
                  {
@@ -72,10 +72,10 @@
                      "ths":  88.3,
                      "w":  250,
                      "prlDay":  0.7599,
-                     "grossCny":  7.66,
+                     "grossCny":  7.44,
                      "elecCny":  3.3,
-                     "netCny":  4.36,
-                     "breakElec":  1.28,
+                     "netCny":  4.14,
+                     "breakElec":  1.24,
                      "breakPrice":  0.6031
                  },
                  {
@@ -83,10 +83,10 @@
                      "ths":  112.6,
                      "w":  330,
                      "prlDay":  0.9691,
-                     "grossCny":  9.77,
+                     "grossCny":  9.49,
                      "elecCny":  4.36,
-                     "netCny":  5.41,
-                     "breakElec":  1.23,
+                     "netCny":  5.13,
+                     "breakElec":  1.2,
                      "breakPrice":  0.6243
                  },
                  {
@@ -94,10 +94,10 @@
                      "ths":  78.5,
                      "w":  220,
                      "prlDay":  0.6756,
-                     "grossCny":  6.81,
+                     "grossCny":  6.62,
                      "elecCny":  2.9,
-                     "netCny":  3.91,
-                     "breakElec":  1.29,
+                     "netCny":  3.71,
+                     "breakElec":  1.25,
                      "breakPrice":  0.597
                  },
                  {
@@ -105,10 +105,10 @@
                      "ths":  96.2,
                      "w":  300,
                      "prlDay":  0.8279,
-                     "grossCny":  8.35,
+                     "grossCny":  8.11,
                      "elecCny":  3.96,
-                     "netCny":  4.39,
-                     "breakElec":  1.16,
+                     "netCny":  4.15,
+                     "breakElec":  1.13,
                      "breakPrice":  0.6643
                  },
                  {
@@ -116,10 +116,10 @@
                      "ths":  138.4,
                      "w":  450,
                      "prlDay":  1.1911,
-                     "grossCny":  12.01,
+                     "grossCny":  11.66,
                      "elecCny":  5.94,
-                     "netCny":  6.07,
-                     "breakElec":  1.11,
+                     "netCny":  5.72,
+                     "breakElec":  1.08,
                      "breakPrice":  0.6926
                  }
              ],
