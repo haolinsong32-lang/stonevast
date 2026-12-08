@@ -7,6 +7,12 @@
 <meta name="description" content="输入你的显卡与电价，用全网实时算力与 PRL 币价现算：今天挖 Pearl 是正收益还是亏损、关机电价是多少。含 10 张常见显卡对照表与实测偏差校准。">
 <link rel="canonical" href="https://www.stonevast.com/pearl-meter.html">
 <link rel="alternate" type="application/json" href="https://www.stonevast.com/pearlmeter.json" title="PearlMeter 原始数据">
+<meta property="og:title" content="Pearl 挖矿可行性实时仪表 · 石广 StoneVast">
+<meta property="og:description" content="选你的显卡和电价，现算今天挖 Pearl 是赚是亏、关机电价多少。全网实时数据，公开 14.3% 实测偏差。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.stonevast.com/pearl-meter.html">
+<meta property="og:image" content="https://www.stonevast.com/assets/mech-bust.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pearl 挖矿可行性实时仪表","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://www.stonevast.com/pearl-meter.html","description":"用全网实时算力、日发行量与 PRL 币价现算任意显卡的挖矿净收益与关机电价。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"creator":{"@type":"Person","name":"石广","alternateName":"StoneVast"}}</script>
 <style>
 :root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64;--ok:#4cc38a;--bad:#e06c60}
@@ -41,6 +47,10 @@ td.n{font-family:Consolas,monospace;text-align:right}
 td.g{font-weight:600}
 td.pos{color:var(--ok)}
 td.neg{color:var(--bad)}
+.share{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.share button{background:var(--acc);color:#1a1206;border:0;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.share button:hover{filter:brightness(1.08)}
+.share .tip{font-size:12.5px;color:var(--mut)}
 a{color:var(--acc)}
 .note{font-size:13px;color:var(--mut);border:1px dashed var(--line);border-radius:10px;padding:14px;margin-top:20px}
 code{background:#12171a;border:1px solid #242a2f;border-radius:5px;padding:2px 6px;font-size:12.5px}
@@ -51,13 +61,13 @@ code{background:#12171a;border:1px solid #242a2f;border-radius:5px;padding:2px 6
 <a class="back" href="/">← 返回首页</a>
 <h1>Pearl 挖矿可行性实时仪表</h1>
 <p class="sub">不靠估算：用全网实时算力、固定日发行量与 PRL 币价现算。你的卡今天开机是赚是亏，一眼看到。</p>
-<p class="sub">数据截止 2026-12-08 07:26 · 全网 85,520,000 TH/s · 日发行 736000 PRL</p>
+<p class="sub">数据截止 2026-12-08 11:30 · 全网 85,520,000 TH/s · 日发行 736000 PRL</p>
 
 <div class="big">
-  <div class="kpi"><div class="k">PRL 价格</div><div class="v">$1.45<span class="u"> 3.7%</span></div></div>
-  <div class="kpi"><div class="k">每 TH/s 毛产出</div><div class="v">$0.0125<span class="u"> /天</span></div></div>
+  <div class="kpi"><div class="k">PRL 价格</div><div class="v">$1.39<span class="u"> 1.4%</span></div></div>
+  <div class="kpi"><div class="k">每 TH/s 毛产出</div><div class="v">$0.012<span class="u"> /天</span></div></div>
   <div class="kpi"><div class="k">盈利卡占比（10/10）</div><div class="v">10<span class="u"> 张盈利</span></div></div>
-  <div class="kpi"><div class="k">实测偏差（7 日）</div><div class="v" style="color:#f0ad64">-14.3%</div></div>
+  <div class="kpi"><div class="k">实测偏差（7 日）</div><div class="v" style="color:#4cc38a">-9.5%</div></div>
 </div>
 
 <h2>算你自己的</h2>
@@ -78,28 +88,32 @@ code{background:#12171a;border:1px solid #242a2f;border-radius:5px;padding:2px 6
     <div class="line"><span>关机电价（净收益归零）</span><b id="oBe">—</b></div>
   </div>
   <div class="verdict" id="verdict">—</div>
+  <div class="share">
+    <button id="btnShare">复制我的结果（带链接）</button>
+    <span id="shareTip" class="tip"></span>
+  </div>
 </div>
 
 <h2>10 张显卡对照（电价 ¥0.55/度）</h2>
 <table>
 <tr><th>显卡</th><th style="text-align:right">算力</th><th style="text-align:right">功耗</th><th style="text-align:right">日产出</th><th style="text-align:right">毛收入</th><th style="text-align:right">电费</th><th style="text-align:right">日净</th><th style="text-align:right">关机电价</th></tr>
-<tr><td class="g">RTX 3060 12G</td><td class="n">55.1 TH/s</td><td class="n">155 W</td><td class="n">0.4742 PRL</td><td class="n">¥4.95</td><td class="n">¥2.05</td><td class="n pos">¥2.9</td><td class="n">¥1.33/度</td></tr>
-<tr><td class="g">RTX 3070 8G</td><td class="n">60.2 TH/s</td><td class="n">140 W</td><td class="n">0.5181 PRL</td><td class="n">¥5.41</td><td class="n">¥1.85</td><td class="n pos">¥3.56</td><td class="n">¥1.61/度</td></tr>
-<tr><td class="g">RTX 4060 Ti 16G</td><td class="n">62.4 TH/s</td><td class="n">125 W</td><td class="n">0.537 PRL</td><td class="n">¥5.61</td><td class="n">¥1.65</td><td class="n pos">¥3.96</td><td class="n">¥1.87/度</td></tr>
-<tr><td class="g">RTX 4070 Laptop 8G</td><td class="n">58.59 TH/s</td><td class="n">85 W</td><td class="n">0.5042 PRL</td><td class="n">¥5.26</td><td class="n">¥1.12</td><td class="n pos">¥4.14</td><td class="n">¥2.58/度</td></tr>
-<tr><td class="g">RTX 4070 Super 12G</td><td class="n">74.8 TH/s</td><td class="n">200 W</td><td class="n">0.6437 PRL</td><td class="n">¥6.72</td><td class="n">¥2.64</td><td class="n pos">¥4.08</td><td class="n">¥1.4/度</td></tr>
-<tr><td class="g">RTX 4080 16G</td><td class="n">88.3 TH/s</td><td class="n">250 W</td><td class="n">0.7599 PRL</td><td class="n">¥7.93</td><td class="n">¥3.3</td><td class="n pos">¥4.63</td><td class="n">¥1.32/度</td></tr>
-<tr><td class="g">RTX 4090 24G</td><td class="n">112.6 TH/s</td><td class="n">330 W</td><td class="n">0.9691 PRL</td><td class="n">¥10.12</td><td class="n">¥4.36</td><td class="n pos">¥5.76</td><td class="n">¥1.28/度</td></tr>
-<tr><td class="g">RTX 5070 12G</td><td class="n">78.5 TH/s</td><td class="n">220 W</td><td class="n">0.6756 PRL</td><td class="n">¥7.05</td><td class="n">¥2.9</td><td class="n pos">¥4.15</td><td class="n">¥1.34/度</td></tr>
-<tr><td class="g">RTX 5080 16G</td><td class="n">96.2 TH/s</td><td class="n">300 W</td><td class="n">0.8279 PRL</td><td class="n">¥8.64</td><td class="n">¥3.96</td><td class="n pos">¥4.68</td><td class="n">¥1.2/度</td></tr>
-<tr><td class="g">RTX 5090 32G</td><td class="n">138.4 TH/s</td><td class="n">450 W</td><td class="n">1.1911 PRL</td><td class="n">¥12.44</td><td class="n">¥5.94</td><td class="n pos">¥6.5</td><td class="n">¥1.15/度</td></tr>
+<tr><td class="g">RTX 3060 12G</td><td class="n">55.1 TH/s</td><td class="n">155 W</td><td class="n">0.4742 PRL</td><td class="n">¥4.75</td><td class="n">¥2.05</td><td class="n pos">¥2.7</td><td class="n">¥1.28/度</td></tr>
+<tr><td class="g">RTX 3070 8G</td><td class="n">60.2 TH/s</td><td class="n">140 W</td><td class="n">0.5181 PRL</td><td class="n">¥5.19</td><td class="n">¥1.85</td><td class="n pos">¥3.34</td><td class="n">¥1.54/度</td></tr>
+<tr><td class="g">RTX 4060 Ti 16G</td><td class="n">62.4 TH/s</td><td class="n">125 W</td><td class="n">0.537 PRL</td><td class="n">¥5.37</td><td class="n">¥1.65</td><td class="n pos">¥3.72</td><td class="n">¥1.79/度</td></tr>
+<tr><td class="g">RTX 4070 Laptop 8G</td><td class="n">58.59 TH/s</td><td class="n">85 W</td><td class="n">0.5042 PRL</td><td class="n">¥5.05</td><td class="n">¥1.12</td><td class="n pos">¥3.92</td><td class="n">¥2.47/度</td></tr>
+<tr><td class="g">RTX 4070 Super 12G</td><td class="n">74.8 TH/s</td><td class="n">200 W</td><td class="n">0.6437 PRL</td><td class="n">¥6.44</td><td class="n">¥2.64</td><td class="n pos">¥3.8</td><td class="n">¥1.34/度</td></tr>
+<tr><td class="g">RTX 4080 16G</td><td class="n">88.3 TH/s</td><td class="n">250 W</td><td class="n">0.7599 PRL</td><td class="n">¥7.61</td><td class="n">¥3.3</td><td class="n pos">¥4.31</td><td class="n">¥1.27/度</td></tr>
+<tr><td class="g">RTX 4090 24G</td><td class="n">112.6 TH/s</td><td class="n">330 W</td><td class="n">0.9691 PRL</td><td class="n">¥9.7</td><td class="n">¥4.36</td><td class="n pos">¥5.34</td><td class="n">¥1.22/度</td></tr>
+<tr><td class="g">RTX 5070 12G</td><td class="n">78.5 TH/s</td><td class="n">220 W</td><td class="n">0.6756 PRL</td><td class="n">¥6.76</td><td class="n">¥2.9</td><td class="n pos">¥3.86</td><td class="n">¥1.28/度</td></tr>
+<tr><td class="g">RTX 5080 16G</td><td class="n">96.2 TH/s</td><td class="n">300 W</td><td class="n">0.8279 PRL</td><td class="n">¥8.29</td><td class="n">¥3.96</td><td class="n pos">¥4.33</td><td class="n">¥1.15/度</td></tr>
+<tr><td class="g">RTX 5090 32G</td><td class="n">138.4 TH/s</td><td class="n">450 W</td><td class="n">1.1911 PRL</td><td class="n">¥11.92</td><td class="n">¥5.94</td><td class="n pos">¥5.98</td><td class="n">¥1.1/度</td></tr>
 
 </table>
 <p style="font-size:12.5px;color:var(--mut);margin:4px 0 0">"关机电价"= 净收益为 0 时的电价门槛。如果你的电价低于它，开机就是正的；高于它，就是烧钱。绿色为正、红色为负。</p>
 
 <h2>为什么值得看这个数</h2>
-<p style="font-size:14px;color:#c7c2b8">大部分挖矿收益表给的是"最理想情况"的静态数字。这里每一步都可复核：全网算力 85,520,000 TH/s、日发行 736000 PRL、币价 $1.45，三者相除就是每 TH/s 的毛产出。再用你自己的电价扣一次电费，就是真实的当日结果。</p>
-<p style="font-size:14px;color:#c7c2b8">本站 7 日真实到账与理论值的偏差是 <b style="color:#f0ad64">-14.3%</b>。偏差主要来自矿池手续费、算力波动与出块运气——这也是为什么我们不给你一个漂亮的固定数字。</p>
+<p style="font-size:14px;color:#c7c2b8">大部分挖矿收益表给的是"最理想情况"的静态数字。这里每一步都可复核：全网算力 85,520,000 TH/s、日发行 736000 PRL、币价 $1.39，三者相除就是每 TH/s 的毛产出。再用你自己的电价扣一次电费，就是真实的当日结果。</p>
+<p style="font-size:14px;color:#c7c2b8">本站 7 日真实到账与理论值的偏差是 <b style="color:#4cc38a">-9.5%</b>。偏差主要来自矿池手续费、算力波动与出块运气——这也是为什么我们不给你一个漂亮的固定数字。</p>
 
 <h2>数据与接口</h2>
 <p style="font-size:13.5px">机器可读快照：<a href="/pearlmeter.json">/pearlmeter.json</a> · 全网逐日序列：<a href="/pearl-network-history.json">/pearl-network-history.json</a> · 收益指数：<a href="/spi.html">/spi.html</a></p>
@@ -110,8 +124,8 @@ code{background:#12171a;border:1px solid #242a2f;border-radius:5px;padding:2px 6
 </div>
 </div>
 <script>
-var GPUS = [{"gpu":"RTX 3060 12G","ths":55.1,"w":155,"prlDay":0.4742,"grossCny":4.95,"elecCny":2.05,"netCny":2.9,"breakElec":1.33,"breakPrice":0.5993},{"gpu":"RTX 3070 8G","ths":60.2,"w":140,"prlDay":0.5181,"grossCny":5.41,"elecCny":1.85,"netCny":3.56,"breakElec":1.61,"breakPrice":0.4954},{"gpu":"RTX 4060 Ti 16G","ths":62.4,"w":125,"prlDay":0.537,"grossCny":5.61,"elecCny":1.65,"netCny":3.96,"breakElec":1.87,"breakPrice":0.4267},{"gpu":"RTX 4070 Laptop 8G","ths":58.59,"w":85,"prlDay":0.5042,"grossCny":5.26,"elecCny":1.12,"netCny":4.14,"breakElec":2.58,"breakPrice":0.309},{"gpu":"RTX 4070 Super 12G","ths":74.8,"w":200,"prlDay":0.6437,"grossCny":6.72,"elecCny":2.64,"netCny":4.08,"breakElec":1.4,"breakPrice":0.5696},{"gpu":"RTX 4080 16G","ths":88.3,"w":250,"prlDay":0.7599,"grossCny":7.93,"elecCny":3.3,"netCny":4.63,"breakElec":1.32,"breakPrice":0.6031},{"gpu":"RTX 4090 24G","ths":112.6,"w":330,"prlDay":0.9691,"grossCny":10.12,"elecCny":4.36,"netCny":5.76,"breakElec":1.28,"breakPrice":0.6243},{"gpu":"RTX 5070 12G","ths":78.5,"w":220,"prlDay":0.6756,"grossCny":7.05,"elecCny":2.9,"netCny":4.15,"breakElec":1.34,"breakPrice":0.597},{"gpu":"RTX 5080 16G","ths":96.2,"w":300,"prlDay":0.8279,"grossCny":8.64,"elecCny":3.96,"netCny":4.68,"breakElec":1.2,"breakPrice":0.6643},{"gpu":"RTX 5090 32G","ths":138.4,"w":450,"prlDay":1.1911,"grossCny":12.44,"elecCny":5.94,"netCny":6.5,"breakElec":1.15,"breakPrice":0.6926}];
-var PRICE = 1.45;
+var GPUS = [{"gpu":"RTX 3060 12G","ths":55.1,"w":155,"prlDay":0.4742,"grossCny":4.75,"elecCny":2.05,"netCny":2.7,"breakElec":1.28,"breakPrice":0.5993},{"gpu":"RTX 3070 8G","ths":60.2,"w":140,"prlDay":0.5181,"grossCny":5.19,"elecCny":1.85,"netCny":3.34,"breakElec":1.54,"breakPrice":0.4954},{"gpu":"RTX 4060 Ti 16G","ths":62.4,"w":125,"prlDay":0.537,"grossCny":5.37,"elecCny":1.65,"netCny":3.72,"breakElec":1.79,"breakPrice":0.4267},{"gpu":"RTX 4070 Laptop 8G","ths":58.59,"w":85,"prlDay":0.5042,"grossCny":5.05,"elecCny":1.12,"netCny":3.92,"breakElec":2.47,"breakPrice":0.309},{"gpu":"RTX 4070 Super 12G","ths":74.8,"w":200,"prlDay":0.6437,"grossCny":6.44,"elecCny":2.64,"netCny":3.8,"breakElec":1.34,"breakPrice":0.5696},{"gpu":"RTX 4080 16G","ths":88.3,"w":250,"prlDay":0.7599,"grossCny":7.61,"elecCny":3.3,"netCny":4.31,"breakElec":1.27,"breakPrice":0.6031},{"gpu":"RTX 4090 24G","ths":112.6,"w":330,"prlDay":0.9691,"grossCny":9.7,"elecCny":4.36,"netCny":5.34,"breakElec":1.22,"breakPrice":0.6243},{"gpu":"RTX 5070 12G","ths":78.5,"w":220,"prlDay":0.6756,"grossCny":6.76,"elecCny":2.9,"netCny":3.86,"breakElec":1.28,"breakPrice":0.597},{"gpu":"RTX 5080 16G","ths":96.2,"w":300,"prlDay":0.8279,"grossCny":8.29,"elecCny":3.96,"netCny":4.33,"breakElec":1.15,"breakPrice":0.6643},{"gpu":"RTX 5090 32G","ths":138.4,"w":450,"prlDay":1.1911,"grossCny":11.92,"elecCny":5.94,"netCny":5.98,"breakElec":1.1,"breakPrice":0.6926}];
+var PRICE = 1.39;
 var NET_HASH = 8.552E+19;
 var EMISSION = 736000;
 var USDCNY = 7.2;
@@ -124,6 +138,51 @@ for (var i = 0; i < GPUS.length; i++) {
   sel.appendChild(o);
 }
 sel.value = 3;
+
+function readParams() {
+  var q = {};
+  var s = window.location.search.replace(/^\?/, '');
+  if (!s) { return q; }
+  var parts = s.split('&');
+  for (var k = 0; k < parts.length; k++) {
+    var kv = parts[k].split('=');
+    if (kv.length === 2) { q[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1].replace(/\+/g, ' ')); }
+  }
+  return q;
+}
+
+function applyParams() {
+  var q = readParams();
+  var hit = -1;
+  if (q.gpu) {
+    var key = q.gpu.toLowerCase();
+    for (var i = 0; i < GPUS.length; i++) {
+      if (GPUS[i].gpu.toLowerCase() === key) { hit = i; break; }
+    }
+    if (hit < 0 && /^\d+$/.test(q.gpu)) {
+      var n = parseInt(q.gpu, 10);
+      if (n >= 0 && n < GPUS.length) { hit = n; }
+    }
+  }
+  if (hit >= 0) { sel.value = hit; }
+  if (q.elec) {
+    var e = parseFloat(q.elec);
+    if (!isNaN(e) && e >= 0 && e <= 2) {
+      document.getElementById('elecNum').value = e.toFixed(2);
+      document.getElementById('elecRange').value = e.toFixed(2);
+    }
+  }
+}
+
+function shareUrl(g, elec, net) {
+  var base = window.location.origin + window.location.pathname;
+  return base + '?gpu=' + encodeURIComponent(g.gpu) + '&elec=' + elec.toFixed(2);
+}
+
+function shareText(g, elec, net, gross, be) {
+  var head = net >= 0 ? '我的 ' + g.gpu + ' 今天挖 Pearl 净赚 +¥' + net.toFixed(2) + '/天' : '我的 ' + g.gpu + ' 今天挖 Pearl 是亏的 -¥' + Math.abs(net).toFixed(2) + '/天';
+  return head + '（电价 ¥' + elec.toFixed(2) + '/度，关机电价 ¥' + be.toFixed(2) + '/度）\n' + shareUrl(g, elec, net);
+}
 
 function calc() {
   var g = GPUS[parseInt(sel.value, 10)];
@@ -151,7 +210,16 @@ function calc() {
     v.className = 'verdict v-bad';
     v.textContent = '今天开机是亏的：每天净 -¥' + Math.abs(net).toFixed(2) + '，你的电价高于关机门槛 ¥' + be.toFixed(2) + '，建议停机';
   }
+
+  cur.g = g;
+  cur.elec = elec;
+  cur.net = net;
+  cur.be = be;
+  var tip = document.getElementById('shareTip');
+  if (tip) { tip.textContent = ''; }
 }
+
+var cur = {};
 
 sel.addEventListener('change', calc);
 document.getElementById('elecNum').addEventListener('input', function () {
@@ -162,6 +230,35 @@ document.getElementById('elecRange').addEventListener('input', function () {
   document.getElementById('elecNum').value = this.value;
   calc();
 });
+
+var btn = document.getElementById('btnShare');
+if (btn) {
+  btn.addEventListener('click', function () {
+    if (!cur.g) { return; }
+    var url = shareUrl(cur.g, cur.elec, cur.net);
+    var text = shareText(cur.g, cur.elec, cur.net, 0, cur.be);
+    var tip = document.getElementById('shareTip');
+    var done = function (ok) {
+      tip.textContent = ok ? '已复制，可直接粘贴到群里' : '复制失败，请手动复制地址栏链接';
+    };
+    if (navigator.share) {
+      navigator.share({ title: 'Pearl 挖矿可行性', text: text, url: url }).then(function () { done(true); }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { done(document.execCommand('copy')); } catch (e) { done(false); }
+      document.body.removeChild(ta);
+    }
+  });
+}
+
+applyParams();
 calc();
 </script>
 </body>
