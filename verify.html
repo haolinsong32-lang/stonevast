@@ -95,7 +95,12 @@
   <div id="otsBox" class="card">
     <p style="margin:0;color:var(--mut);font-size:13.5px">加载锚定记录中…</p>
   </div>
-  <h3>自己验证锚定</h3>
+  <h3>一键核验（不用装任何东西）</h3>
+  <p style="font-size:13.5px;color:var(--mut);margin:0 0 12px">点下面这个按钮，你的浏览器会自己下载当前线上账本、在本地算出它的 SHA256，再和已经写进比特币区块的那个哈希比对。全程在你的电脑上完成，结果只取决于数学。</p>
+  <button class="btn" id="verifyAnchor">一键核验比特币锚定</button>
+  <div id="anchorOut" style="margin-top:14px"></div>
+
+  <h3>自己验证锚定（命令行）</h3>
 <pre><button class="copy" onclick="cp(this)">复制</button># 1. 安装官方客户端
 pip install opentimestamps-client
 
@@ -367,6 +372,49 @@ fileInput.addEventListener('change', function(){
 document.getElementById('run').addEventListener('click', function(){ handleRaw(paste.value); });
 document.getElementById('dlCert').addEventListener('click', exportCert);
 document.getElementById('cpProof').addEventListener('click', copyProof);
+
+document.getElementById('verifyAnchor').addEventListener('click', async function(){
+  var btn = this, box = document.getElementById('anchorOut');
+  btn.disabled = true; btn.textContent = '核验中…';
+  box.innerHTML = '<p style="margin:0;color:var(--mut);font-size:13.5px">正在下载线上账本并在本地计算 SHA256…</p>';
+  try {
+    var r1 = await fetch('/audit-chain.json', { cache: 'no-store' });
+    if (!r1.ok) { throw new Error('账本下载失败 HTTP ' + r1.status); }
+    var buf = await r1.arrayBuffer();
+    var digest = hex(await crypto.subtle.digest('SHA-256', buf));
+    var r2 = await fetch('/ots-anchors.json', { cache: 'no-store' });
+    var d = await r2.json();
+    var es = (d && d.entries) || [];
+    var hit = null;
+    for (var i = 0; i < es.length; i++) { if (String(es[i].sha256).toLowerCase() === digest) { hit = es[i]; break; } }
+    var sizeTxt = (buf.byteLength / 1024).toFixed(1) + ' KB';
+    if (!hit) {
+      box.innerHTML = '<div class="res bad"><b>未找到匹配的比特币锚定</b>本地算出的哈希是 ' + digest + '，与现有锚定记录都不一致。可能是账本刚更新、锚定还在等待区块确认。</div>';
+      return;
+    }
+    var hs = hit.btcBlockHeights || [];
+    var uniq = [];
+    for (var j = 0; j < hs.length; j++) { if (uniq.indexOf(hs[j]) < 0) { uniq.push(hs[j]); } }
+    var links = uniq.map(function(h){ return '<a href="https://mempool.space/block-height/' + h + '" target="_blank" rel="noopener">' + h + '</a>'; });
+    var statusTxt = (hit.status === 'confirmed' && uniq.length)
+      ? '已写入比特币区块 ' + links.join(' / ') + '，任何人可在区块浏览器上核对出块时间。'
+      : '已提交到公共日历，正在等待下一个比特币区块确认。';
+    box.innerHTML = '<div class="res ok"><b>核验通过</b>' +
+      '本地重算 SHA256（' + sizeTxt + '）与锚定记录完全一致。<br>' +
+      '哈希：<code>' + digest + '</code><br>' +
+      statusTxt + '</div>' +
+      '<div class="meta">' +
+        '<div><small>账本日期</small><span>' + hit.date + '</span></div>' +
+        '<div><small>记录条数</small><span>' + hit.count + '</span></div>' +
+        '<div><small>比特币区块</small><span>' + (uniq.length ? uniq.join(' / ') : '等待确认') + '</span></div>' +
+        '<div><small>证明大小</small><span>' + (hit.proofBytes || 0) + ' 字节</span></div>' +
+      '</div>';
+  } catch (e) {
+    box.innerHTML = '<div class="res bad"><b>核验失败</b>' + (e && e.message ? e.message : '未知错误') + '</div>';
+  } finally {
+    btn.disabled = false; btn.textContent = '一键核验比特币锚定';
+  }
+});
 
 fetch('/ots-anchors.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
   var box = document.getElementById('otsBox');
