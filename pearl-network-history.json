@@ -8,6 +8,13 @@
                         "priceUsd":  1.36,
                         "dailyEmission":  736000,
                         "grossPerThUsd":  0.011704
+                    },
+                    {
+                        "date":  "2026-12-09",
+                        "networkTHs":  85520000,
+                        "priceUsd":  1.34,
+                        "dailyEmission":  736000,
+                        "grossPerThUsd":  0.011532
                     }
                 ]
 }

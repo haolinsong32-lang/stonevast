@@ -4,24 +4,24 @@
     "nameZh":  "石广挖矿收益指数",
     "definition":  "每 TH/s 显卡算力在一个自然日内的净收益（元），已扣电费",
     "source":  "stonevast.com",
-    "updated":  "2026-12-08 18:00:03 (UTC+8)",
+    "updated":  "2026-12-09 00:00:03 (UTC+8)",
     "since":  "2026-10-17",
-    "days":  41,
+    "days":  42,
     "gpu":  "RTX 4070 Laptop 8GB",
-    "hashrateTHs":  58.59,
+    "hashrateTHs":  58.62,
     "powerW":  85,
     "elecCnyPerKwh":  0.55,
     "metrics":  {
-                    "netDayCny":  4.54,
-                    "perTHDayCny":  0.0775,
-                    "perTHDayCny7dAvg":  0.06,
-                    "cumulativeNetCny":  39.03,
-                    "profitableDays":  21,
+                    "netDayCny":  4.3,
+                    "perTHDayCny":  0.0734,
+                    "perTHDayCny7dAvg":  0.0732,
+                    "cumulativeNetCny":  43.33,
+                    "profitableDays":  22,
                     "lossDays":  20,
-                    "winRatePct":  51.2,
-                    "breakEvenPriceUsd":  0.2774,
-                    "priceUsd":  1.4,
-                    "safetyMarginPct":  404.7,
+                    "winRatePct":  52.4,
+                    "breakEvenPriceUsd":  0.2773,
+                    "priceUsd":  1.34,
+                    "safetyMarginPct":  383.2,
                     "bestDay":  {
                                     "date":  "2026-11-26",
                                     "netCny":  6.85
@@ -150,17 +150,17 @@
                    {
                        "date":  "2026-11-14",
                        "net":  -0.46,
-                       "perTH":  -0.0079
+                       "perTH":  -0.0078
                    },
                    {
                        "date":  "2026-11-15",
                        "net":  -0.46,
-                       "perTH":  -0.0079
+                       "perTH":  -0.0078
                    },
                    {
                        "date":  "2026-11-16",
                        "net":  -0.46,
-                       "perTH":  -0.0079
+                       "perTH":  -0.0078
                    },
                    {
                        "date":  "2026-11-17",
@@ -180,7 +180,7 @@
                    {
                        "date":  "2026-11-27",
                        "net":  6.04,
-                       "perTH":  0.1031
+                       "perTH":  0.103
                    },
                    {
                        "date":  "2026-11-28",
@@ -220,7 +220,7 @@
                    {
                        "date":  "2026-12-05",
                        "net":  4.51,
-                       "perTH":  0.077
+                       "perTH":  0.0769
                    },
                    {
                        "date":  "2026-12-06",
@@ -230,12 +230,17 @@
                    {
                        "date":  "2026-12-07",
                        "net":  4.62,
-                       "perTH":  0.0789
+                       "perTH":  0.0788
                    },
                    {
                        "date":  "2026-12-08",
                        "net":  4.54,
-                       "perTH":  0.0775
+                       "perTH":  0.0774
+                   },
+                   {
+                       "date":  "2026-12-09",
+                       "net":  4.3,
+                       "perTH":  0.0734
                    }
                ],
     "disclaimer":  "全部为真实到账数据，含亏损日。历史不代表未来。不构成投资建议。"

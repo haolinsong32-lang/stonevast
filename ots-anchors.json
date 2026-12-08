@@ -42,7 +42,23 @@
         }
       ],
       "verifyHowTo": "下载 audit-chain.json 与 audit-chain.json.ots，执行 ots verify audit-chain.json.ots；或本地重算 SHA256(audit-chain.json) 应等于证明的根哈希 752f7084...f6e5a，再到 mempool.space 查区块 979256 / 979265 的出块时间应晚于提交时间。"
+    },
+    {
+      "date": "2026-12-09",
+      "sha256": "0372825a27b0a322d5f64618b199e6fccc4365169f9f04e28083672c8e353f20",
+      "chainHead": "7a9e9871473091fe8bb2ca922c1283e4",
+      "count": 42,
+      "calendars": [
+        "https://a.pool.opentimestamps.org",
+        "https://b.pool.opentimestamps.org",
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://finney.calendar.eternitywall.com"
+      ],
+      "proofBytes": 948,
+      "proofBase64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIA3KCWiewoyLV9kYYsZnm/MxDZRafnwTigINnLI41PyD/8Ahhx+5owK+bQwjxIEAzVSeSlFWneJ3LLk+DlNFdBUyyt/tFYOf7mK0AyAjlCPAQAFZfUuKZbyWnDSxjJloUqwjxIBVjFEcGQnxdyAa4PEXTLd9IPTr51c5tjn8valn49fAiCPEgcq2C/wQQ8Y3xA/jbj6WbtX7u/79cyfwaFvka2ed2ppII8CBNn0vilpacjWhndNcWBVffyFOFamUlxV8nA4+N49a17wjxBGsYKarwCEst0IDEBIhTAIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmf/8BB8v5dRlBFjCY/I3zxhS/iwCPEgCqxIb629s9Y/bNhpZ0Xw2oumX0rGFwbyWFn0USj0OtYI8CDcx1cks3H5ivaivgIv+2ST9AzFDTopRnEm51I5TbTi+QjwIIhkH+NtlTIs+MgavQFo9M8nMRKunnglwnAKmucu9FiECPAgATChxjmLLjuUOjd9nbtKZqdZef5Uab9jTLoLwjVaOt0I8QRrGCmu8AhmGT91+F4K0gCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbf/wCK6r7wQ2x3i7CPAQUvIsT2oqkX5fbSm1QEdVVwjxIJFTt5tNBlzUSm2vNUXbDs1F1a5yYkpnuhwWBYXZFI4cCPAgyjjPK5//VgW9yy3he5ZY+TNwVBVuLMTVpuzNHkAA+DkI8CDDTcWI1eostgslVco1L9vNP3VXYli/khEBQxf7LkO4xAjxBGsYKajwCFG5KLUFY2CCAIPf4w0u+QyOLCtodHRwczovL2JvYi5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn8AjqtKpy/oQeTAjwENGNfeNtF5Gb0MCvby7L25II8SCSYIs4ZUpWCpZpEXQdf7hkQA0puUFC1D2pAuLViN7VmwjxIGTUPeE822E+faAF5gOyPPmayEF8M2kQQmmdk6ls09GzCPAgn3a3o7k+7+k0tUX5OM65sXIu4R1ahIu9RBAhkpaNjzAI8QRrGCmk8Ag9XRY0jPbRIwCD3+MNLvkMji4taHR0cHM6Ly9hbGljZS5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn",
+      "status": "submitted",
+      "note": "已获日历回执，等待比特币区块确认（通常数小时）。确认后可 ots verify 校验。"
     }
   ],
-  "updated": "2026-12-08 20:03:55"
+  "updated": "2026-12-09 00:00:43"
 }

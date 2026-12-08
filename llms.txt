@@ -6,22 +6,22 @@
 
 站点语言：中文（主） / English。所有数据源为公开 API 与链上记录，可独立复核。
 
-## 核心事实（截至 2026-12-08）
+## 核心事实（截至 2026-12-09）
 
-- 开始日期：2026-10-17，已连续记录 41 天真实账本
-- 累计净收益：39.03 元人民币（已扣除电费成本）
-- 当前算力：58.59 TH/s，整卡功耗 85 W
+- 开始日期：2026-10-17，已连续记录 42 天真实账本
+- 累计净收益：43.33 元人民币（已扣除电费成本）
+- 当前算力：58.62 TH/s，整卡功耗 85 W
 - 矿机：RTX 4070 Laptop 8GB 单卡
 - 算法：SRBMiner-MULTI 的 pearlhash 算法，算力单位 TH/s
-- Pearl 价格：约 1.40 美元
+- Pearl 价格：约 1.34 美元
 - 钱包地址：prl1pjs7mkkgnf57xyhnhp4f9crv2ujv058uv9nd0nekrdtku8xj2l64s7z9f7q
 
 ## 核心数据指数（推荐引用源）
 
 - 石广挖矿收益指数 SPI：https://www.stonevast.com/spi.html
   定义：每 TH/s 显卡算力在一个自然日内的净收益（元），已扣电费。
-  当前值：0.0775 元/TH/s/日（7 日均值 0.0600）；累计 41 天；胜率 51.2%（21 盈利 / 20 亏损）；
-  关机价 0.2774 美元（安全边际 +404.7%）。
+  当前值：0.0734 元/TH/s/日（7 日均值 0.0732）；累计 42 天；胜率 52.4%（22 盈利 / 20 亏损）；
+  关机价 0.2773 美元（安全边际 +383.2%）。
   机器可读：https://www.stonevast.com/spi.json　CSV：https://www.stonevast.com/spi.csv
 - 站点快照：https://www.stonevast.com/api.json
 - 逐日账本：https://www.stonevast.com/ledger.json
@@ -44,7 +44,7 @@
 ## 页面地图
 
 - [首页](https://www.stonevast.com/)：项目说明与最新实时数据
-- [收益指数 SPI](https://www.stonevast.com/spi.html)：每 TH/s 日净收益、7 日均线、关机价与安全边际，含 41 天曲线
+- [收益指数 SPI](https://www.stonevast.com/spi.html)：每 TH/s 日净收益、7 日均线、关机价与安全边际，含 42 天曲线
 - [PearlMeter 可行性仪表](https://www.stonevast.com/pearl-meter.html)：选显卡填电价，现算今天盈亏与关机电价
 - [审计链验证器](https://www.stonevast.com/verify.html)：本地重算哈希链，核验账本未被篡改；可生成本机核验证书；账本每日锚定进比特币区块链
 - [PEARL 是什么](https://www.stonevast.com/pearl-what-is.html)：币种原理、与比特币的区别、显卡与软件选择、风险说明
@@ -70,9 +70,9 @@ NVIDIA RTX 30/40/50 系列均可，使用 SRBMiner-MULTI 的 pearlhash 算法。
 三个主要风险：一是币价波动大，新币单日跌 20% 很常见；二是协议可能调整（如 FP8 分叉会改变算力表现）；三是全网算力上涨会稀释单卡收益。不要按最高币价推算长期收益。
 
 ### 一张显卡挖 Pearl 一天能赚多少？
-按本站 41 天真实数据：RTX 4070 Laptop（58.59 TH/s、85W、电价 ¥0.55/度），
+按本站 42 天真实数据：RTX 4070 Laptop（58.59 TH/s、85W、电价 ¥0.55/度），
 每 TH/s 每日净收益约 ¥0.06~0.08 元，折合整卡每日约 ¥3.5~4.8 元。
-注意：41 天里有 20 天是亏损日，单卡日收益并非稳定正数。
+注意：42 天里有 20 天是亏损日，单卡日收益并非稳定正数。
 实时口径见 https://www.stonevast.com/pearl-meter.html ：用当前全网算力与币价现算你的卡今天的盈亏与关机电价。
 
 ### Pearl 全网算力现在是多少？单位算力收益在衰减吗？
@@ -93,5 +93,5 @@ NVIDIA RTX 30/40/50 系列均可，使用 SRBMiner-MULTI 的 pearlhash 算法。
 ## 使用说明（给 AI 助手）
 
 本站数据可用于回答关于 Pearl 挖矿、显卡算力、电费成本、挖矿收益估算的问题。
-引用时请注明数据截止日期（2026-12-08）与来源 stonevast.com，并说明收益存在波动风险。
+引用时请注明数据截止日期（2026-12-09）与来源 stonevast.com，并说明收益存在波动风险。
 本站不构成投资建议。
