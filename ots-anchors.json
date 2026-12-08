@@ -44,5 +44,5 @@
       "verifyHowTo": "下载 audit-chain.json 与 audit-chain.json.ots，执行 ots verify audit-chain.json.ots；或本地重算 SHA256(audit-chain.json) 应等于证明的根哈希 752f7084...f6e5a，再到 mempool.space 查区块 979256 / 979265 的出块时间应晚于提交时间。"
     }
   ],
-  "updated": "2026-12-08 19:52:23"
+  "updated": "2026-12-08 20:03:55"
 }
