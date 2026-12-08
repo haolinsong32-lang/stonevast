@@ -89,6 +89,22 @@
     </div>
   </div>
 
+  <h2>已经锚定进比特币</h2>
+  <p>光有自家哈希链还不够——网站自己维护的链，理论上网站自己也能重造。所以本站每天把账本文件的 SHA256 提交给 <a href="https://opentimestamps.org" target="_blank" rel="noopener">OpenTimestamps</a> 的四个公共日历服务器，由它们聚合后锚定进<strong>比特币区块链</strong>。比特币区块一旦确认，任何人在事后都无法再伪造「这份账本在那天之前就已经存在」。</p>
+  <p>这不需要钱包、不需要 gas、不花一分钱，靠的是比特币本身的时间戳安全性。下面是逐日锚定记录：</p>
+  <div id="otsBox" class="card">
+    <p style="margin:0;color:var(--mut);font-size:13.5px">加载锚定记录中…</p>
+  </div>
+  <h3>自己验证锚定</h3>
+<pre><button class="copy" onclick="cp(this)">复制</button># 1. 安装官方客户端
+pip install opentimestamps-client
+
+# 2. 下载当日账本原始文件与证明
+#    audit-chain.json 与 audit-chain.json.ots
+
+# 3. 验证（会去比特币区块头里找对应记录）
+ots verify audit-chain.json.ots</pre>
+
   <h2>格式说明（开源）</h2>
   <p>这是本站使用的完整格式定义。任何人、任何矿工都可以用同一份格式公开自己的账本——格式统一之后，不同矿工的账本才能被放在一起比较、聚合、审计。</p>
 
@@ -351,6 +367,21 @@ fileInput.addEventListener('change', function(){
 document.getElementById('run').addEventListener('click', function(){ handleRaw(paste.value); });
 document.getElementById('dlCert').addEventListener('click', exportCert);
 document.getElementById('cpProof').addEventListener('click', copyProof);
+
+fetch('/ots-anchors.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+  var box = document.getElementById('otsBox');
+  var es = (d && d.entries) || [];
+  if (!es.length) { box.innerHTML = '<p style="margin:0;color:var(--mut)">暂无锚定记录。</p>'; return; }
+  var html = '<p style="margin:0 0 12px;font-size:13.5px">已锚定 <b>' + es.length + '</b> 天，最近一次：<b>' + es[es.length - 1].date + '</b></p>';
+  html += '<div class="meta" style="margin:0">';
+  for (var i = es.length - 1; i >= 0 && i >= es.length - 6; i--) {
+    html += '<div><small>' + es[i].date + ' · ' + es[i].count + ' 条</small><span>' + String(es[i].sha256).slice(0, 16) + '…</span></div>';
+  }
+  html += '</div>';
+  box.innerHTML = html;
+}).catch(function(){
+  document.getElementById('otsBox').innerHTML = '<p style="margin:0;color:var(--mut)">锚定记录暂时无法加载，不影响上面的账本验证。</p>';
+});
 </script>
 </body>
 </html>
