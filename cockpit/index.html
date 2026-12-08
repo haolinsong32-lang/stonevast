@@ -1,0 +1,815 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0a0c10" />
+<title>矿工驾驶舱 · 输入显卡电价，实时算挖矿净收益 | StoneVast 石广</title>
+<meta name="description" content="StoneVast 石广矿工驾驶舱：选择显卡与电价，实时计算 Pearl（PRL）挖矿每日净收益、月收益、年收益、参考回本天数与盈亏平衡电价。覆盖 27 张主流显卡，只给你看得懂的净收益。" />
+<link rel="canonical" href="https://www.stonevast.com/cockpit/" />
+<style>
+  :root{
+    --bg:#0a0c10;
+    --card:#12151c;
+    --card-2:#141821;
+    --line:#1e2430;
+    --line-2:#232a38;
+    --text:#e8eaed;
+    --muted:#8b95a7;
+    --dim:#6d7789;
+    --gold:#f0b90b;
+    --gold-soft:rgba(240,185,11,.12);
+    --red:#ff6b6b;
+    --green:#2ebd85;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--text);
+    background:
+      radial-gradient(1100px 620px at 10% -10%, rgba(240,185,11,.10), transparent 62%),
+      radial-gradient(900px 520px at 100% -6%, rgba(46,189,133,.055), transparent 60%),
+      var(--bg);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  .header-inner{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;
+    padding-top:46px;padding-bottom:26px;
+  }
+  h1{
+    margin:0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:.5px;
+    background:linear-gradient(100deg,#ffe9a3 0%,#f0b90b 48%,#d99a00 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 26px rgba(240,185,11,.20));
+  }
+  .subtitle{margin:12px 0 0;color:var(--muted);font-size:15px;letter-spacing:.02em}
+  .coin-chip{
+    display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    padding:9px 14px;border-radius:99px;border:1px solid var(--line);
+    background:rgba(18,21,28,.72);
+    color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .coin-chip b{color:var(--text);font-weight:700}
+  .coin-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(46,189,133,.8)}
+  .coin-chip .sep{width:1px;height:11px;background:var(--line-2)}
+  .layout{
+    display:grid;grid-template-columns:380px minmax(0,1fr);gap:22px;align-items:start;
+    padding-bottom:26px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.045), 0 24px 46px -38px #000;
+  }
+  .panel{padding:22px}
+  .block + .block{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+  .section-label{
+    margin:0 0 11px;font-size:11px;font-weight:700;letter-spacing:.18em;
+    color:var(--dim);text-transform:uppercase;
+  }
+  /* 显卡网格 */
+  .gpu-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px;
+  }
+  .gpu-btn{
+    display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2;
+    padding:9px 4px;border-radius:10px;cursor:pointer;font:inherit;font-size:12px;
+    color:#b9c2d0;background:#171b24;border:1px solid var(--line-2);
+    transition:transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease;
+  }
+  .gpu-btn .w{font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .gpu-btn:hover{color:#fff;border-color:#3a4456;transform:translateY(-1px)}
+  .gpu-btn.active{
+    color:#fff;border-color:var(--gold);
+    background:linear-gradient(180deg,rgba(240,185,11,.20),rgba(240,185,11,.05));
+    box-shadow:0 0 0 1px rgba(240,185,11,.45), 0 0 20px rgba(240,185,11,.22);
+  }
+  .gpu-btn.active .w{color:var(--gold)}
+  .current-card{margin:12px 0 0;font-size:12px;color:var(--muted)}
+  .current-card b{color:var(--gold);font-weight:700}
+  /* 张数 */
+  .stepper{display:flex;align-items:center;gap:10px}
+  .step-btn{
+    width:44px;height:44px;flex:0 0 44px;border-radius:11px;cursor:pointer;
+    background:#171b24;border:1px solid var(--line-2);color:var(--text);
+    font-size:20px;font-weight:600;line-height:1;transition:.16s;
+  }
+  .step-btn:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 16px rgba(240,185,11,.18)}
+  .step-btn:active{transform:scale(.96)}
+  #count{
+    width:78px;height:44px;text-align:center;border-radius:11px;
+    background:#0d1016;border:1px solid #2a3342;color:#fff;
+    font:inherit;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;
+  }
+  #count:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(240,185,11,.12)}
+  #count::-webkit-outer-spin-button,#count::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  #count{-moz-appearance:textfield;appearance:textfield}
+  .stepper-hint{margin-left:2px;font-size:12px;color:var(--dim)}
+  /* 电价 */
+  .price-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:2px}
+  .price-big{font-size:28px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(240,185,11,.25)}
+  .price-big .unit{font-size:13px;font-weight:600;color:var(--muted);margin-left:3px;text-shadow:none}
+  .price-tip{font-size:11px;color:var(--dim)}
+  #priceRange{
+    -webkit-appearance:none;appearance:none;width:100%;height:6px;margin:14px 0 0;
+    border-radius:99px;background:#262d3a;outline:none;cursor:pointer;
+    transition:box-shadow .2s;
+  }
+  #priceRange:focus-visible{box-shadow:0 0 0 3px rgba(240,185,11,.16)}
+  #priceRange::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:var(--gold);border:3px solid var(--bg);
+    box-shadow:0 0 0 1px var(--gold), 0 0 16px rgba(240,185,11,.55);
+    cursor:pointer;transition:transform .15s;
+  }
+  #priceRange::-webkit-slider-thumb:hover{transform:scale(1.08)}
+  #priceRange::-moz-range-thumb{
+    width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);
+    box-shadow:0 0 0 1px var(--gold), 0 0 16px rgba(240,185,11,.55);cursor:pointer;
+  }
+  .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+  .preset{
+    padding:7px 2px 8px;border-radius:9px;cursor:pointer;font:inherit;font-size:11px;
+    color:#9aa4b5;background:#171b24;border:1px solid var(--line-2);
+    line-height:1.35;text-align:center;transition:.15s;
+  }
+  .preset span{font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .preset:hover{border-color:#3a4456;color:#fff}
+  .preset.active{border-color:var(--gold);color:var(--gold);background:rgba(240,185,11,.10)}
+  .preset.active span{color:var(--gold)}
+  /* 结果 */
+  .results{display:grid;gap:16px;min-width:0}
+  .hero{position:relative;overflow:hidden;padding:26px 26px 24px;background:linear-gradient(180deg,var(--card-2),var(--card))}
+  .hero::before{
+    content:"";position:absolute;right:-90px;top:-130px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(240,185,11,.16),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+  .hero-label{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+  .badge.profit{color:var(--gold);background:var(--gold-soft);border:1px solid rgba(240,185,11,.35)}
+  .badge.loss{color:var(--red);background:rgba(255,107,107,.10);border:1px solid rgba(255,107,107,.4)}
+  .hero-num{
+    position:relative;margin:8px 0 6px;font-size:64px;line-height:1.05;font-weight:800;
+    letter-spacing:-1px;font-variant-numeric:tabular-nums;
+  }
+  .hero-num.profit{color:var(--gold);text-shadow:0 0 36px rgba(240,185,11,.30)}
+  .hero-num.loss{color:var(--red);text-shadow:0 0 32px rgba(255,107,107,.24)}
+  .hero-sub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
+  .metric{padding:18px 22px;border-left:1px solid var(--line);min-width:0}
+  .metric:first-child{border-left:0}
+  .metric .k{font-size:12px;color:var(--muted)}
+  .metric .v{margin-top:6px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .metric .v.elec{color:#ff9a86}
+  .periods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .period{padding:18px 20px;min-width:0}
+  .p-k{font-size:12px;color:var(--muted)}
+  .p-v{margin-top:7px;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .p-v.small{font-size:22px}
+  .p-v.neg{color:var(--red)}
+  .p-note{margin-top:7px;font-size:11px;color:var(--dim)}
+  .bar-card{padding:20px 22px 18px}
+  .bar-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:11px}
+  .bar-head span:last-child{font-variant-numeric:tabular-nums}
+  .bar-track{
+    display:flex;height:14px;border-radius:8px;overflow:hidden;
+    background:#0d1016;border:1px solid var(--line);
+  }
+  .bar-net{height:100%;width:0;background:linear-gradient(90deg,#d9a600,#f0b90b 55%,#ffd75e);transition:width .35s ease}
+  .bar-elec{height:100%;width:0;background:linear-gradient(90deg,#b8435a,#ff6b6b);transition:width .35s ease}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:11px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .legend .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+  .dot-net{background:var(--gold)}
+  .dot-elec{background:var(--red)}
+  .be-line{margin:14px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+  .be-line b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+  /* 决策 */
+  .decision{position:relative;overflow:hidden;padding:20px 22px;color:var(--green)}
+  .decision::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:currentColor}
+  .decision.good{color:var(--green);background:linear-gradient(90deg,rgba(46,189,133,.09),transparent 62%)}
+  .decision.warn{color:var(--gold);background:linear-gradient(90deg,rgba(240,185,11,.09),transparent 62%)}
+  .decision.bad{color:var(--red);background:linear-gradient(90deg,rgba(255,107,107,.09),transparent 62%)}
+  .d-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800}
+  .d-dot{width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor;flex:0 0 10px}
+  .d-advice{margin:9px 0 0;color:#b9c2d0;font-size:13.5px;line-height:1.75}
+  /* 排名 */
+  .rank-card{padding:20px 22px;display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:center}
+  .rank-box{border-right:1px solid var(--line);padding-right:22px}
+  .rank-label{font-size:12px;color:var(--muted)}
+  .rank-num{margin-top:6px;font-size:40px;line-height:1;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(240,185,11,.22)}
+  .rank-num small{font-size:15px;font-weight:600;color:var(--muted);text-shadow:none}
+  .rank-note{margin-top:8px;font-size:11px;color:var(--dim)}
+  .rec-title{margin:0 0 9px;font-size:12px;color:var(--muted)}
+  .recs{display:flex;flex-wrap:wrap;gap:8px}
+  .rec-chip{
+    display:flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;
+    padding:8px 13px;border-radius:10px;font:inherit;
+    background:#171b24;border:1px solid var(--line-2);color:#c3cad6;
+    transition:.16s;line-height:1.25;
+  }
+  .rec-chip b{font-size:12.5px;font-weight:700;color:var(--text)}
+  .rec-chip span{font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums}
+  .rec-chip:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(240,185,11,.16);transform:translateY(-1px)}
+  .rec-empty{margin:0;font-size:13px;color:var(--dim);line-height:1.7}
+  /* 页脚 */
+  .cta-card{padding:24px 22px 20px}
+  .cta-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:.01em}
+  .cta-head p{margin:7px 0 0;font-size:13px;color:var(--muted)}
+  .cta-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    padding:15px 14px;border-radius:12px;text-decoration:none;text-align:center;
+    font-size:15px;font-weight:800;transition:.18s;border:1px solid transparent;
+  }
+  .btn small{font-size:11px;font-weight:500;opacity:.72}
+  .btn-gold{
+    color:#171004;background:linear-gradient(180deg,#ffd75e,#f0b90b 60%,#e0a800);
+    box-shadow:0 14px 32px -16px rgba(240,185,11,.75);
+  }
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 38px -16px rgba(240,185,11,.85)}
+  .btn-ghost{color:var(--text);background:#171b24;border-color:#2a3342}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+  .share-btn{
+    width:100%;margin-top:12px;padding:12px;border-radius:11px;cursor:pointer;
+    font:inherit;font-size:13px;font-weight:600;color:var(--muted);
+    background:transparent;border:1px dashed #2a3342;transition:.16s;
+  }
+  .share-btn:hover{color:var(--gold);border-color:rgba(240,185,11,.5);background:rgba(240,185,11,.05)}
+  .disclaimer{margin:18px 0 0;padding-top:15px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.85;color:#5f6b7d}
+  .copyright{margin:10px 0 0;font-size:11px;color:#4a5464}
+  .toast{
+    position:fixed;left:50%;bottom:32px;z-index:99;
+    transform:translate(-50%,18px);opacity:0;pointer-events:none;
+    padding:10px 18px;border-radius:99px;font-size:13px;
+    color:var(--text);background:#1b2130;border:1px solid rgba(240,185,11,.4);
+    box-shadow:0 16px 34px -14px #000;transition:opacity .25s, transform .25s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  @media (max-width:1024px){
+    .layout{grid-template-columns:1fr}
+    .gpu-grid{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (max-width:700px){
+    .header-inner{padding-top:32px;padding-bottom:20px;align-items:flex-start}
+    h1{font-size:33px}
+    .subtitle{font-size:13.5px}
+    .gpu-grid{grid-template-columns:repeat(3,1fr)}
+    .hero{padding:22px 20px}
+    .hero-num{font-size:46px}
+    .metric{padding:14px 13px}
+    .metric .v{font-size:17px}
+    .period{padding:15px 14px}
+    .p-v{font-size:20px}
+    .p-v.small{font-size:19px}
+    .rank-card{grid-template-columns:1fr;gap:16px}
+    .rank-box{border-right:0;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:14px}
+    .cta-buttons{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .periods{grid-template-columns:1fr;gap:10px}
+    .period{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:14px 16px}
+    .p-k{font-size:12px}
+    .p-v,.p-v.small{margin-top:0;font-size:19px}
+    .p-note{width:100%;text-align:right;margin-top:0;font-size:11px}
+    .bar-head{flex-direction:column;gap:4px}
+  }
+  @media (max-width:430px){
+    .gpu-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-num{font-size:39px}
+  }
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0 2px}
+.topnav .brand{color:#e8eaed;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:14px}
+.topnav .brand b{color:#f0b90b}
+.topnav .navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.topnav .navlinks a{color:#8b95a7;text-decoration:none;font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid transparent;transition:all .18s}
+.topnav .navlinks a:hover{color:#e8eaed;border-color:#1e2430;background:#12151c}
+@media(max-width:600px){.topnav .navlinks a{font-size:11px;padding:5px 8px}}
+</style>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="站点导航">
+    <a class="brand" href="/">StoneVast <b>石广</b></a>
+    <div class="navlinks">
+      <a href="/gpu/">显卡收益榜</a>
+      <a href="/coins/">币种收益榜</a>
+      <a href="/pools/">矿池对比</a>
+      <a href="/pearl-calculator.html">PRL 计算器</a>
+      <a href="/ai/">AI 工作台</a>
+      <a href="/join.html">赚钱入口</a>
+    </div>
+  </nav>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>矿工驾驶舱</h1>
+        <p class="subtitle">输入你的显卡和电价，10 秒知道今天该不该挖</p>
+      </div>
+      <div class="coin-chip" title="当前收益币种与公开行情（估算用）">
+        <span class="coin-dot" aria-hidden="true"></span>
+        <span>Pearl <b>PRL</b></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>币价 $<span id="coinPrice">1.3400</span></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>$<span id="coinPerTH">0.01262</span> / TH / 天</span>
+      </div>
+    </div>
+  </header>
+
+  <a href="/ai/" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,rgba(56,189,248,.14),rgba(56,189,248,.05));border:1px solid rgba(56,189,248,.35);border-radius:12px;padding:14px 18px;margin:16px 0 0;text-decoration:none;color:inherit;flex-wrap:wrap;">
+    <span style="font-size:13.5px;line-height:1.5;"><b style="color:#38bdf8;">挖矿显卡别闲置</b> — 把同一块显卡变成「本地 AI 工作台」，知识库/文案/视频本地跑，零 API 费。</span>
+    <span style="font-size:12.5px;font-weight:700;color:#0d1016;background:#38bdf8;border-radius:8px;padding:6px 14px;white-space:nowrap;">了解 AI 工作台 →</span>
+  </a>
+
+  <main class="layout">
+    <section class="card panel" aria-label="收益参数">
+      <div class="block">
+        <p class="section-label">01 · 选择显卡</p>
+        <div class="gpu-grid" id="gpuGrid" role="group" aria-label="显卡列表（共 27 张）"></div>
+        <p class="current-card">当前：<b id="curName">RTX 4070</b> · <span id="curSpec">125 TH/s · 200W</span></p>
+      </div>
+
+      <div class="block">
+        <p class="section-label">02 · 显卡张数</p>
+        <div class="stepper">
+          <button type="button" class="step-btn" id="countMinus" aria-label="减少一张">−</button>
+          <input id="count" type="number" min="1" max="100" step="1" value="1" inputmode="numeric" aria-label="显卡张数" />
+          <button type="button" class="step-btn" id="countPlus" aria-label="增加一张">+</button>
+          <span class="stepper-hint">张（1–100）</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <p class="section-label">03 · 电价</p>
+        <div class="price-line">
+          <span class="price-big" id="priceVal">¥0.4983<span class="unit">/度</span></span>
+          <span class="price-tip">西安民电 · 0.20–1.20 元/度</span>
+        </div>
+        <input type="range" id="priceRange" min="0.2" max="1.2" step="0.001" value="0.4983" aria-label="电价（元每度）" />
+        <div class="presets" id="presets">
+          <button type="button" class="preset active" data-price="0.4983">西安民电<br><span>¥0.4983</span></button>
+          <button type="button" class="preset" data-price="0.2983">西安谷电<br><span>¥0.2983</span></button>
+          <button type="button" class="preset" data-price="0.65">商用<br><span>¥0.65</span></button>
+          <button type="button" class="preset" data-price="0.7983">第三档<br><span>¥0.7983</span></button>
+        </div>
+        <p style="margin:10px 0 0;color:#8b95a7;font-size:11px;line-height:1.7">西安莲湖区阶梯电价：第一档 ¥0.4983（年 2160 度内）· 谷电 ¥0.2983（23:00–7:00）· 年超 4200 度进第三档 ¥0.7983</p>
+      </div>
+    </section>
+
+    <section class="results" aria-label="收益结果">
+      <div class="card hero">
+        <div class="hero-top">
+          <span class="hero-label">每日净收益（已扣电费）</span>
+          <span class="badge profit" id="netBadge">净赚 79%</span>
+        </div>
+        <div class="hero-num profit" id="netDaily">¥0.00</div>
+        <div class="hero-sub" id="heroSub">RTX 4070 × 1 · 电价 ¥0.50/度</div>
+      </div>
+
+      <div class="card metrics">
+        <div class="metric"><div class="k">日毛收</div><div class="v" id="mGross">¥0.00</div></div>
+        <div class="metric"><div class="k">日电费</div><div class="v elec" id="mElec">¥0.00</div></div>
+        <div class="metric"><div class="k">日耗电</div><div class="v" id="mKwh">0.0 kWh</div></div>
+      </div>
+
+      <div class="periods">
+        <div class="card period">
+          <div class="p-k">月收益 · 30 天</div>
+          <div class="p-v" id="pMonth">¥0.00</div>
+        </div>
+        <div class="card period">
+          <div class="p-k">年收益 · 365 天</div>
+          <div class="p-v" id="pYear">¥0.00</div>
+        </div>
+        <div class="card period">
+          <div class="p-k">参考回本</div>
+          <div class="p-v small" id="pBe">555 天</div>
+          <div class="p-note" id="pBeNote">按当前电价折算</div>
+        </div>
+      </div>
+
+      <div class="card bar-card">
+        <div class="bar-head">
+          <span>毛利拆分：净利 + 电费</span>
+          <span id="barRatio">净利率 79%</span>
+        </div>
+        <div class="bar-track" role="img" aria-label="毛利中净利与电费的占比">
+          <div class="bar-net" id="barNet"></div>
+          <div class="bar-elec" id="barElec"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot dot-net" aria-hidden="true"></i><span id="legendNet">净利 ¥0.00</span></span>
+          <span><i class="dot dot-elec" aria-hidden="true"></i><span id="legendElec">电费 ¥0.00</span></span>
+        </div>
+        <p class="be-line">盈亏平衡电价：电费超过 <b id="bePrice">¥2.37/度</b> 就亏钱</p>
+      </div>
+
+      <div class="card decision good" id="decision">
+        <div class="d-title"><span class="d-dot" aria-hidden="true"></span><span id="decStatus">值得挖</span></div>
+        <p class="d-advice" id="decAdvice">正在按当前参数计算…</p>
+      </div>
+
+      <div class="card rank-card">
+        <div class="rank-box">
+          <div class="rank-label">净收益排名</div>
+          <div class="rank-num">第 <span id="rankNum">1</span><small> / 27</small></div>
+          <div class="rank-note">按单卡日净收益 · 当前电价</div>
+        </div>
+        <div class="rank-right">
+          <p class="rec-title">同算力段净收益更高的卡</p>
+          <div class="recs" id="recs"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="card cta-card">
+      <div class="cta-head">
+        <h2>看懂了净收益，下一步开始挖</h2>
+        <p>同样的显卡，矿池与卖币渠道不同，到手差距很大。</p>
+      </div>
+      <div class="cta-buttons">
+        <a class="btn btn-gold" href="https://pool.kryptex.com/?REF=716720B8&amp;utm_source=cockpit&amp;utm_medium=site" target="_blank" rel="noopener nofollow sponsored">
+          <span>注册矿池开始挖</span>
+          <small>低手续费矿池 · 收益直达钱包</small>
+        </a>
+        <a class="btn btn-ghost" href="https://www.okx.com/join/64738590?utm_source=cockpit&amp;utm_medium=site" target="_blank" rel="noopener nofollow sponsored">
+          <span>注册 OKX 卖币 · 返佣 40%</span>
+          <small>把算力换成 USDT，提现更灵活</small>
+        </a>
+      </div>
+      <button type="button" class="share-btn" id="shareBtn">复制我的收益结果，分享给矿友</button>
+      <p class="disclaimer">免责声明：本页收益为基于公开数据（Pearl 网络收益、币价、显卡算力与功耗）的估算，实际收益会随币价、网络难度、矿池规则、硬件体质与电价波动，不构成任何投资建议或收益承诺。请把电费、设备折旧与风险一起算进决策。</p>
+      <p class="copyright">© 2026 StoneVast 石广 · stonevast.com/cockpit/</p>
+    </div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===== 数据：来自值班日志快照（2026-12-06） ===== */
+  var USD_CNY = 7.2;
+
+  var COIN = { name: 'Pearl', tag: 'PRL', usdPerTH: 0.01262, priceUsd: 1.34003 };
+
+  var CARDS = [
+    {slug:'rtx4090', name:'RTX 4090', net:2.5689560336763333, be:623, hash:293000000000000, watt:450},
+    {slug:'rtx4080', name:'RTX 4080', net:2.0260841908325538, be:543, hash:235000000000000, watt:380},
+    {slug:'rtx4070ti', name:'RTX 4070 Ti', net:1.5628091674462117, be:512, hash:180000000000000, watt:285},
+    {slug:'rtx4070', name:'RTX 4070', net:1.0815341440598689, be:555, hash:125000000000000, watt:200},
+    {slug:'rtx4060ti', name:'RTX 4060 Ti', net:0.86522731524789509, be:462, hash:100000000000000, watt:160},
+    {slug:'rtx4060', name:'RTX 4060', net:0.74624321796071091, be:402, hash:85000000000000, watt:130},
+    {slug:'rtx3090', name:'RTX 3090', net:1.9071000935453695, be:524, hash:220000000000000, watt:350},
+    {slug:'rtx3080', name:'RTX 3080', net:1.4998091674462115, be:467, hash:180000000000000, watt:320},
+    {slug:'rtx3070', name:'RTX 3070', net:1.1031955098222639, be:408, hash:130000000000000, watt:220},
+    {slug:'rtx3060ti', name:'RTX 3060 Ti', net:1.0238727782974744, be:342, hash:120000000000000, watt:200},
+    {slug:'rtx3060', name:'RTX 3060', net:0.73190458372310574, be:383, hash:90000000000000, watt:170},
+    {slug:'rtx2080ti', name:'RTX 2080 Ti', net:0.9338727782974745, be:535, hash:120000000000000, watt:250},
+    {slug:'rtx2080', name:'RTX 2080', net:0.70856594948550056, be:536, hash:95000000000000, watt:215},
+    {slug:'rtx2070', name:'RTX 2070', net:0.5499204864359214, be:546, hash:75000000000000, watt:175},
+    {slug:'rtx2060', name:'RTX 2060', net:0.42193638914873727, be:521, hash:60000000000000, watt:150},
+    {slug:'gtx1660s', name:'GTX 1660 Super', net:0.24529092609915817, be:734, hash:40000000000000, watt:120},
+    {slug:'gtx1080ti', name:'GTX 1080 Ti', net:0.18427502338634238, be:1899, hash:55000000000000, watt:250},
+    {slug:'gtx1070', name:'GTX 1070', net:0.13362956033676343, be:1497, hash:35000000000000, watt:150},
+    {slug:'rx7900xtx', name:'RX 7900 XTX', net:2.2440682881197382, be:446, hash:250000000000000, watt:355},
+    {slug:'rx7900xt', name:'RX 7900 XT', net:1.8817773620205802, be:425, hash:210000000000000, watt:300},
+    {slug:'rx7800xt', name:'RX 7800 XT', net:1.4870864359214218, be:336, hash:170000000000000, watt:263},
+    {slug:'rx6900xt', name:'RX 6900 XT', net:1.3051637043966329, be:460, hash:160000000000000, watt:300},
+    {slug:'rx6800xt', name:'RX 6800 XT', net:1.2798409728718427, be:391, hash:150000000000000, watt:250},
+    {slug:'rx6800', name:'RX 6800', net:1.1645182413470536, be:386, hash:140000000000000, watt:250},
+    {slug:'rx6700xt', name:'RX 6700 XT', net:0.85455004677268465, be:386, hash:110000000000000, watt:230},
+    {slug:'rx6600', name:'RX 6600', net:0.56965912067352675, be:351, hash:70000000000000, watt:132},
+    {slug:'a770', name:'Arc A770', net:1.094195509822264, be:256, hash:130000000000000, watt:225}
+  ];
+
+  var STORE_KEY = 'stonevast_cockpit_v1';
+  var state = { slug:'rtx4070', count:1, price:0.4983 };
+
+  function $(id){ return document.getElementById(id); }
+  function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+  function fmt(n, d){
+    if (d == null) d = 2;
+    return Number(n).toLocaleString('zh-CN', {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function money(n){ return (n < 0 ? '-' : '') + '¥' + fmt(Math.abs(n)); }
+  function fmtPrice(v){
+    var s = String(v);
+    var dp = (s.split('.')[1] || '').length;
+    return fmt(v, dp > 2 ? 4 : 2);
+  }
+  function cardBySlug(slug){
+    for (var i = 0; i < CARDS.length; i++){ if (CARDS[i].slug === slug) return CARDS[i]; }
+    return CARDS[3];
+  }
+  function perCardNet(card, price){
+    return (card.hash / 1e12) * COIN.usdPerTH * USD_CNY - (card.watt / 1000) * 24 * price;
+  }
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+  function animate(el, to, formatter, dur){
+    dur = dur || 300;
+    var from = Number(el.dataset.v || 0);
+    if (el._raf) cancelAnimationFrame(el._raf);
+    if (!isFinite(to)) to = 0;
+    if (document.hidden || Math.abs(to - from) < 0.005){ el.textContent = formatter(to); el.dataset.v = to; return; }
+    var t0 = performance.now();
+    var step = function(t){
+      var k = Math.min(1, (t - t0) / dur);
+      var eased = 1 - Math.pow(1 - k, 3);
+      var v = from + (to - from) * eased;
+      el.textContent = formatter(v);
+      if (k < 1){ el._raf = requestAnimationFrame(step); }
+      else { el.textContent = formatter(to); el.dataset.v = to; }
+    };
+    el._raf = requestAnimationFrame(step);
+  }
+
+  /* ===== 持久化 ===== */
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o) return;
+      if (o.slug && cardBySlug(o.slug).slug === o.slug) state.slug = o.slug;
+      if (isFinite(o.count)) state.count = clamp(Math.round(o.count), 1, 100);
+      if (isFinite(o.price)) state.price = clamp(Math.round(o.price * 100) / 100, 0.2, 1.2);
+    } catch(e){}
+  }
+
+  /* ===== 构建显卡网格 ===== */
+  var grid = $('gpuGrid');
+  CARDS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gpu-btn';
+    b.dataset.slug = c.slug;
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="n">' + c.name + '</span><span class="w">' + c.watt + 'W</span>';
+    b.addEventListener('click', function(){ selectCard(c.slug); });
+    grid.appendChild(b);
+  });
+
+  function selectCard(slug){
+    state.slug = slug;
+    syncSelection();
+    update();
+    save();
+  }
+
+  function syncSelection(){
+    var btns = grid.querySelectorAll('.gpu-btn');
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].dataset.slug === state.slug;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var c = cardBySlug(state.slug);
+    $('curName').textContent = c.name;
+    $('curSpec').textContent = fmt(c.hash / 1e12, 0) + ' TH/s · ' + c.watt + 'W';
+  }
+
+  /* ===== 输入控件 ===== */
+  var range = $('priceRange');
+  var countInput = $('count');
+
+  function paintSlider(){
+    var pct = (state.price - 0.2) / 1.0 * 100;
+    range.style.background = 'linear-gradient(90deg,#f0b90b ' + pct + '%,#262d3a ' + pct + '%)';
+  }
+  function syncInputs(){
+    range.value = state.price;
+    countInput.value = state.count;
+    $('priceVal').innerHTML = '¥' + fmtPrice(state.price) + '<span class="unit">/度</span>';
+    paintSlider();
+    var presets = $('presets').querySelectorAll('.preset');
+    for (var i = 0; i < presets.length; i++){
+      presets[i].classList.toggle('active', Math.abs(parseFloat(presets[i].dataset.price) - state.price) < 0.001);
+    }
+  }
+  function setPrice(v){
+    state.price = clamp(Math.round(v * 100) / 100, 0.2, 1.2);
+    syncInputs();
+    update();
+    save();
+  }
+  function setCount(v){
+    state.count = clamp(Math.round(v), 1, 100);
+    countInput.value = state.count;
+    update();
+    save();
+  }
+
+  range.addEventListener('input', function(){ setPrice(parseFloat(range.value)); });
+  $('presets').addEventListener('click', function(e){
+    var btn = e.target.closest('.preset');
+    if (btn) setPrice(parseFloat(btn.dataset.price));
+  });
+  $('countMinus').addEventListener('click', function(){ setCount(state.count - 1); });
+  $('countPlus').addEventListener('click', function(){ setCount(state.count + 1); });
+  countInput.addEventListener('input', function(){
+    var v = parseInt(countInput.value, 10);
+    if (isNaN(v)) return;
+    state.count = clamp(v, 1, 100);
+    update();
+    save();
+  });
+  countInput.addEventListener('change', function(){ countInput.value = state.count; });
+  countInput.addEventListener('blur', function(){ countInput.value = state.count; });
+
+  /* ===== 核心计算与渲染 ===== */
+  function update(){
+    var card = cardBySlug(state.slug);
+    var n = state.count;
+    var p = state.price;
+
+    var grossUsd = (card.hash / 1e12) * COIN.usdPerTH * n;
+    var grossCny = grossUsd * USD_CNY;
+    var kwh = (card.watt / 1000) * 24 * n;
+    var elecCny = kwh * p;
+    var netCny = grossCny - elecCny;
+    var bePrice = kwh > 0 ? grossCny / kwh : 0;
+    var baseNet = (card.hash / 1e12) * COIN.usdPerTH * USD_CNY - (card.watt / 1000) * 24 * 0.5;
+    var curPerCard = perCardNet(card, p);
+    var margin = grossCny > 0 ? netCny / grossCny : 0;
+
+    /* 主数字 */
+    var netEl = $('netDaily');
+    animate(netEl, netCny, money, 300);
+    netEl.className = 'hero-num ' + (netCny >= 0 ? 'profit' : 'loss');
+
+    var badge = $('netBadge');
+    if (netCny >= 0){
+      badge.textContent = '净赚 ' + fmt(margin * 100, 0) + '%';
+      badge.className = 'badge profit';
+    } else {
+      badge.textContent = '亏电费';
+      badge.className = 'badge loss';
+    }
+    $('heroSub').textContent = card.name + ' × ' + n + ' · 电价 ¥' + fmtPrice(p) + '/度 · ' + COIN.name + ' (' + COIN.tag + ')';
+
+    /* 三个小指标 */
+    animate($('mGross'), grossCny, money);
+    animate($('mElec'), elecCny, money);
+    animate($('mKwh'), kwh, function(v){ return fmt(v, 1) + ' kWh'; });
+
+    /* 三档换算 */
+    var mEl = $('pMonth'), yEl = $('pYear');
+    animate(mEl, netCny * 30, money);
+    animate(yEl, netCny * 365, money);
+    mEl.classList.toggle('neg', netCny < 0);
+    yEl.classList.toggle('neg', netCny < 0);
+
+    var beEl = $('pBe');
+    if (curPerCard > 0 && baseNet > 0){
+      var days = Math.round(card.be * (baseNet / curPerCard));
+      beEl.textContent = days.toLocaleString('zh-CN') + ' 天';
+      beEl.classList.remove('neg');
+      $('pBeNote').textContent = '按当前电价折算 · 基准 ' + card.be + ' 天';
+    } else {
+      beEl.textContent = '无法回本';
+      beEl.classList.add('neg');
+      $('pBeNote').textContent = '当前电价下单卡已亏电费';
+    }
+
+    /* 毛利堆叠条 */
+    var barTotal = elecCny + Math.max(netCny, 0);
+    var netPct = barTotal > 0 ? (Math.max(netCny, 0) / barTotal) * 100 : 0;
+    $('barNet').style.width = netPct.toFixed(2) + '%';
+    $('barElec').style.width = (100 - netPct).toFixed(2) + '%';
+    $('legendNet').textContent = '净利 ' + money(netCny);
+    $('legendElec').textContent = '电费 ' + money(elecCny);
+    $('barRatio').textContent = '净利率 ' + fmt(margin * 100, 1) + '%';
+    $('bePrice').textContent = '¥' + fmt(bePrice) + '/度';
+
+    /* 决策卡 */
+    var dec = $('decision');
+    var statusEl = $('decStatus');
+    var adviceEl = $('decAdvice');
+    dec.classList.remove('good', 'warn', 'bad');
+    if (netCny > 0 && margin > 0.4){
+      dec.classList.add('good');
+      statusEl.textContent = '值得挖';
+      adviceEl.textContent = '每张卡每天净赚 ' + money(curPerCard) + '，净利率 ' + fmt(margin * 100, 0) +
+        '%，电费只吃掉毛利的 ' + fmt((1 - margin) * 100, 0) + '%。电价不涨过 ¥' + fmt(bePrice) +
+        '/度，这台机器就值得继续挖。';
+    } else if (netCny >= 0){
+      dec.classList.add('warn');
+      statusEl.textContent = '勉强，盯紧电价';
+      adviceEl.textContent = '净利率只有 ' + fmt(margin * 100, 0) + '%，电费吃掉 ' + fmt((1 - margin) * 100, 0) +
+        '% 的毛利。电价一旦超过 ¥' + fmt(bePrice) + '/度 就白干，建议优先用低价电，并盯紧币价与网络难度。';
+    } else {
+      dec.classList.add('bad');
+      statusEl.textContent = '亏电费，建议停机或换币';
+      adviceEl.textContent = '按 ¥' + fmt(p) + '/度 计算，每张卡每天亏 ' + money(Math.abs(curPerCard)) +
+        '，' + n + ' 张卡每天合计亏 ' + money(Math.abs(netCny)) + '。建议停机，或换功耗更低的卡、更低电价的场地，等条件合适再开。';
+    }
+
+    /* 横向对比 */
+    var ranked = CARDS.map(function(c){ return {c:c, v:perCardNet(c, p)}; })
+      .sort(function(a, b){ return b.v - a.v; });
+    var rank = 1;
+    for (var i = 0; i < ranked.length; i++){ if (ranked[i].c.slug === card.slug){ rank = i + 1; break; } }
+    $('rankNum').textContent = rank;
+
+    var recs = ranked.filter(function(x){
+      return x.c.slug !== card.slug &&
+        x.c.hash >= card.hash * 0.85 &&
+        x.c.hash <= card.hash * 1.7 &&
+        x.v > curPerCard;
+    }).slice(0, 3);
+
+    var recBox = $('recs');
+    recBox.innerHTML = '';
+    if (recs.length){
+      recs.forEach(function(x){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rec-chip';
+        b.innerHTML = '<b>' + x.c.name + '</b><span>净利 ' + money(x.v) + '/天 · ' + fmt(x.c.hash / 1e12, 0) + ' TH/s</span>';
+        b.addEventListener('click', function(){ selectCard(x.c.slug); });
+        recBox.appendChild(b);
+      });
+    } else {
+      var p2 = document.createElement('p');
+      p2.className = 'rec-empty';
+      p2.textContent = '同算力段暂无净收益更高的卡，当前这张已是该区间的好选择。';
+      recBox.appendChild(p2);
+    }
+
+    return { card:card, n:n, p:p, grossCny:grossCny, elecCny:elecCny, netCny:netCny, bePrice:bePrice, margin:margin, rank:rank };
+  }
+
+  /* ===== 分享 ===== */
+  function buildShareText(){
+    var r = update();
+    var lines = [
+      '【StoneVast 矿工驾驶舱】',
+      r.card.name + ' × ' + r.n + ' · 电价 ¥' + fmtPrice(r.p) + '/度',
+      '每日净收益 ' + money(r.netCny) + '（月 ' + money(r.netCny * 30) + ' / 年 ' + money(r.netCny * 365) + '）',
+      '盈亏平衡电价 ¥' + fmtPrice(r.bePrice) + '/度 · 今日净收益排名 第' + r.rank + ' / ' + CARDS.length,
+      '算算你的显卡值不值得挖：https://www.stonevast.com/cockpit/'
+    ];
+    return lines.join('\n');
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if (ok){ toast('已复制，去发给矿友吧'); }
+    else { window.prompt('自动复制失败，请手动复制以下文案：', text); }
+  }
+  $('shareBtn').addEventListener('click', function(){
+    var text = buildShareText();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('已复制，去发给矿友吧'); })
+        .catch(function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  /* ===== 初始化 ===== */
+  $('coinPrice').textContent = fmt(COIN.priceUsd, 4);
+  $('coinPerTH').textContent = fmt(COIN.usdPerTH, 5);
+
+  load();
+  syncSelection();
+  syncInputs();
+  update();
+})();
+</script>
+</body>
+</html>
