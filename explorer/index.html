@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRL 区块浏览器 · 石广 StoneVast</title>
+<meta name="description" content="Pearl (PRL) 中文区块浏览器：实时区块高度、难度、最新区块与交易查询，数据直连石广自建的全节点。">
+<link rel="canonical" href="https://www.stonevast.com/explorer/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0d'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0a0b0d;--bg2:#101318;--card:#12151a;--line:#22272e;--fg:#f5f3ee;--sub:#8f959e;--acc:#f0ad64;--ok:#8fe0b8;--bad:#e06c5e;--content:1100px;--font:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--content);margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(10,11,13,.86);backdrop-filter:blur(14px)}
+  .navin{display:flex;align-items:center;gap:24px;height:62px}
+  .logo{font-weight:800;font-size:16px;letter-spacing:-.02em}
+  .logo b{color:var(--acc)}
+  .links{display:flex;gap:20px;margin-left:auto;font-size:13.5px;color:var(--sub)}
+  .links a:hover{color:var(--fg)}
+  .navcta{background:var(--acc);color:#17110c;font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:9px}
+
+  header{padding:46px 0 28px}
+  .eyebrow{font:600 11px/1 var(--font);letter-spacing:.24em;color:var(--acc);text-transform:uppercase}
+  h1{margin:14px 0 0;font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+  .sub{margin:12px 0 0;color:var(--sub);font-size:14.5px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .stat .k{color:var(--sub);font-size:12px;letter-spacing:.04em}
+  .stat .v{margin-top:6px;font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:12px;color:var(--sub);font-weight:600;margin-left:4px}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:middle;box-shadow:0 0 0 3px rgba(143,224,184,.12)}
+
+  .search{display:flex;gap:10px;margin:24px 0 0}
+  .search input{flex:1;padding:13px 15px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font:14px ui-monospace,Consolas,monospace}
+  .search input:focus{outline:none;border-color:var(--acc)}
+  .search button{padding:13px 22px;border-radius:11px;border:0;background:var(--acc);color:#17110c;font-weight:700;font-size:14px;cursor:pointer}
+  .search button:hover{filter:brightness(1.06)}
+
+  .panel{margin:26px 0 60px}
+  .panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .panelhead h2{margin:0;font-size:17px;font-weight:700}
+  .panelhead .live{font:12px ui-monospace,Consolas,monospace;color:var(--sub)}
+  table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  th,td{padding:12px 14px;text-align:left;font-size:13.5px;border-bottom:1px solid var(--line)}
+  th{background:var(--bg2);color:var(--sub);font-weight:600;font-size:12px;letter-spacing:.05em}
+  tr:last-child td{border-bottom:0}
+  td.mono,a.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+  td.num{font-variant-numeric:tabular-nums}
+  .bh{color:var(--acc);font-weight:700}
+  tr.row:hover{background:#151a20;cursor:pointer}
+  .hash{color:#7fb8ff}
+  .hash:hover{text-decoration:underline}
+  .muted{color:var(--sub)}
+
+  .detail{display:none;margin:26px 0 60px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+  .detail.show{display:block}
+  .dhead{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .dhead h3{margin:0;font-size:16px}
+  .dhead .close{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+  .dbody{padding:18px 20px}
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;font-size:13.5px}
+  .kv .k{color:var(--sub)}
+  .kv .v{word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+  .txlist{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .txlist h4{margin:0 0 10px;font-size:13.5px;color:var(--sub);font-weight:600}
+  .txlist a{display:block;padding:7px 0;border-bottom:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#7fb8ff;word-break:break-all}
+  .txlist a:hover{color:var(--fg)}
+  .err{color:var(--bad);font-size:13.5px;margin-top:12px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--sub);font-size:12.5px}
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+  .foot a:hover{color:var(--fg)}
+  @media(max-width:760px){
+    .links{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .search{flex-direction:column}
+    .kv{grid-template-columns:100px 1fr}
+  }
+</style>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<nav>
+  <div class="wrap navin">
+    <a class="logo" href="/">STONEVAST <b>石广</b></a>
+    <div class="links">
+      <a href="/explorer/">区块浏览器</a>
+      <a href="/earnings/">收益表</a>
+      <a href="/mining-guide.html">挖矿教程</a>
+      <a href="/bonus.html">返现</a>
+      <a href="/explorer/en/" style="color:#7fb8ff">EN</a>
+    </div>
+    <a class="navcta" href="/mining-guide.html">开始挖矿</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Pearl · PRL Explorer</div>
+    <h1>PRL 中文区块浏览器</h1>
+    <p class="sub">数据直连石广自建的 Pearl 全节点，实时更新。</p>
+    <div class="stats">
+      <div class="stat"><div class="k"><span class="dot"></span>主网高度</div><div class="v" id="sHeight">—</div></div>
+      <div class="stat"><div class="k">难度</div><div class="v" id="sDiff">—</div></div>
+      <div class="stat"><div class="k">节点连接</div><div class="v" id="sConn">—</div></div>
+      <div class="stat"><div class="k">最近出块</div><div class="v" id="sTime">—</div></div>
+    </div>
+    <div class="search">
+      <input id="q" placeholder="输入区块高度、区块哈希或交易 ID" autocomplete="off" spellcheck="false">
+      <button id="btnSearch">查询</button>
+    </div>
+  </header>
+
+  <div id="err" class="err"></div>
+
+  <section class="panel">
+    <div class="panelhead"><h2>最新区块</h2><span class="live" id="live">—</span></div>
+    <table>
+      <thead><tr><th>高度</th><th>区块哈希</th><th>交易数</th><th>大小</th><th>时间</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5" class="muted">加载中…</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="detail" id="detail">
+    <div class="dhead"><h3 id="dTitle">区块详情</h3><button class="close" id="dClose">关闭</button></div>
+    <div class="dbody" id="dBody"></div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div>石广 StoneVast · PRL 区块浏览器</div>
+      <div>
+        <a href="/">首页</a> · <a href="/earnings/">收益表</a> · <a href="/mining-guide.html">挖矿教程</a> · <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var API = '/api/explorer';
+  var el = function(id){ return document.getElementById(id); };
+
+  function fmtTime(ts){
+    if (!ts) return '—';
+    var d = new Date(ts * 1000);
+    var p = function(n){ return n < 10 ? '0' + n : n; };
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function ago(ts){
+    if (!ts) return '—';
+    var s = Math.max(0, Math.floor(Date.now()/1000 - ts));
+    if (s < 60) return s + ' 秒前';
+    if (s < 3600) return Math.floor(s/60) + ' 分钟前';
+    if (s < 86400) return Math.floor(s/3600) + ' 小时前';
+    return Math.floor(s/86400) + ' 天前';
+  }
+  function short(h){ return h ? h.slice(0, 12) + '…' + h.slice(-8) : '—'; }
+  function get(url){
+    return fetch(url).then(function(r){ return r.json(); });
+  }
+  function showErr(m){ el('err').textContent = m || ''; }
+
+  var tip = 0;
+  function loadInfo(){
+    get(API + '/info').then(function(j){
+      if (!j.ok) throw new Error(j.err || 'info failed');
+      var d = j.data;
+      tip = d.blocks;
+      el('sHeight').textContent = d.blocks.toLocaleString();
+      el('sDiff').textContent = (d.difficulty/1e6).toFixed(2) + ' M';
+      el('sConn').textContent = d.connections;
+      var last = d.recent && d.recent[0];
+      el('sTime').textContent = last ? ago(last.time) : '—';
+      showErr('');
+    }).catch(function(e){ showErr('节点数据获取失败：' + e.message); });
+  }
+
+  function renderRows(blocks){
+    if (!blocks.length){ el('rows').innerHTML = '<tr><td colspan="5" class="muted">暂无区块</td></tr>'; return; }
+    el('rows').innerHTML = blocks.map(function(b){
+      return '<tr class="row" data-h="' + b.hash + '">' +
+        '<td class="num bh">' + b.height + '</td>' +
+        '<td class="mono"><a class="hash" href="?block=' + b.hash + '">' + short(b.hash) + '</a></td>' +
+        '<td class="num">' + b.txcount + '</td>' +
+        '<td class="num">' + (b.size/1024).toFixed(1) + ' KB</td>' +
+        '<td class="muted">' + ago(b.time) + '</td>' +
+      '</tr>';
+    }).join('');
+    Array.prototype.forEach.call(el('rows').querySelectorAll('tr.row'), function(tr){
+      tr.addEventListener('click', function(){ openBlock(tr.getAttribute('data-h')); });
+    });
+  }
+
+  function loadBlocks(){
+    get(API + '/blocks?limit=20').then(function(j){
+      if (!j.ok) throw new Error(j.err || 'blocks failed');
+      renderRows(j.data.blocks);
+      el('live').textContent = '高度 ' + j.data.tip.toLocaleString() + ' · 自动刷新';
+    }).catch(function(e){ el('rows').innerHTML = '<tr><td colspan="5" class="muted">加载失败</td></tr>'; });
+  }
+
+  function openBlock(ident){
+    history.replaceState(null, '', '?block=' + ident);
+    el('detail').classList.add('show');
+    el('dTitle').textContent = '区块详情';
+    el('dBody').innerHTML = '<div class="muted">加载中…</div>';
+    el('detail').scrollIntoView({behavior:'smooth', block:'start'});
+    get(API + '/block/' + ident).then(function(j){
+      if (!j.ok) throw new Error(j.err || 'block failed');
+      var b = j.data;
+      el('dTitle').textContent = '区块 #' + b.height;
+      var html = '<div class="kv">' +
+        '<div class="k">高度</div><div class="v">' + b.height + '</div>' +
+        '<div class="k">哈希</div><div class="v">' + b.hash + '</div>' +
+        '<div class="k">时间</div><div class="v">' + fmtTime(b.time) + '</div>' +
+        '<div class="k">交易数</div><div class="v">' + b.txcount + '</div>' +
+        '<div class="k">大小</div><div class="v">' + (b.size/1024).toFixed(1) + ' KB</div>' +
+        '<div class="k">难度</div><div class="v">' + Number(b.difficulty).toFixed(2) + '</div>' +
+        '<div class="k">上一区块</div><div class="v"><a class="hash" href="?block=' + b.prev + '">' + b.prev + '</a></div>' +
+      '</div>';
+      if (b.txs && b.txs.length){
+        html += '<div class="txlist"><h4>交易（' + b.txcount + (b.truncated ? '，仅显示前 50 笔' : '') + '）</h4>' +
+          b.txs.map(function(t){ return '<a href="?tx=' + t.txid + '">' + t.txid + (t.value != null ? ' · ' + t.value + ' PRL' : '') + '</a>'; }).join('') +
+        '</div>';
+      }
+      el('dBody').innerHTML = html;
+    }).catch(function(e){ el('dBody').innerHTML = '<div class="err">查询失败：' + e.message + '</div>'; });
+  }
+
+  function openTx(txid){
+    history.replaceState(null, '', '?tx=' + txid);
+    el('detail').classList.add('show');
+    el('dTitle').textContent = '交易详情';
+    el('dBody').innerHTML = '<div class="muted">加载中…</div>';
+    el('detail').scrollIntoView({behavior:'smooth', block:'start'});
+    get(API + '/tx/' + txid).then(function(j){
+      if (!j.ok) throw new Error(j.err || 'tx failed');
+      var t = j.data;
+      var html = '<div class="kv">' +
+        '<div class="k">交易 ID</div><div class="v">' + t.txid + '</div>' +
+        '<div class="k">确认数</div><div class="v">' + (t.confirmations || 0) + '</div>' +
+        '<div class="k">时间</div><div class="v">' + fmtTime(t.time) + '</div>' +
+        '<div class="k">所在区块</div><div class="v">' + (t.blockhash ? '<a class="hash" href="?block=' + t.blockhash + '">' + t.blockhash + '</a>' : '未确认') + '</div>' +
+        '<div class="k">输入 / 输出</div><div class="v">' + t.vin + ' / ' + t.vout.length + '</div>' +
+      '</div>';
+      if (t.vout && t.vout.length){
+        html += '<div class="txlist"><h4>输出</h4>' + t.vout.map(function(o){
+          return '<a>#' + o.n + ' · ' + o.value + ' PRL</a>';
+        }).join('') + '</div>';
+      }
+      el('dBody').innerHTML = html;
+    }).catch(function(e){ el('dBody').innerHTML = '<div class="err">查询失败：' + e.message + '</div>'; });
+  }
+
+  function search(){
+    var v = (el('q').value || '').trim();
+    if (!v) return;
+    if (/^\d+$/.test(v)) { openBlock(v); return; }
+    if (/^[0-9a-fA-F]{64}$/.test(v)) {
+      // 先当区块查，失败再当交易查
+      get(API + '/block/' + v).then(function(j){
+        if (j.ok) openBlock(v); else openTx(v);
+      }).catch(function(){ openTx(v); });
+      return;
+    }
+    showErr('请输入区块高度、64 位区块哈希或交易 ID');
+  }
+
+  el('btnSearch').addEventListener('click', search);
+  el('q').addEventListener('keydown', function(e){ if (e.key === 'Enter') search(); });
+  el('dClose').addEventListener('click', function(){
+    el('detail').classList.remove('show');
+    history.replaceState(null, '', location.pathname);
+  });
+
+  loadInfo(); loadBlocks();
+  setInterval(function(){ loadInfo(); loadBlocks(); }, 10000);
+
+  var p = new URLSearchParams(location.search);
+  if (p.get('block')) openBlock(p.get('block'));
+  if (p.get('tx')) openTx(p.get('tx'));
+})();
+</script>
+</body>
+</html>
