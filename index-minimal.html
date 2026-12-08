@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>石广 StoneVast · 用显卡挖 Pearl，收益直接进你的钱包</title>
+<meta name="description" content="石广 StoneVast：官方原版程序挖 Pearl，不收软件费，收益直接进你自己的钱包；节点绑定按净收益 1% 收服务费。RTX 30/40/50 一键开始，25 张显卡每日净收益随时可查，绑定节点每月领返现。">
+<link rel="canonical" href="https://www.stonevast.com/">
+<meta property="og:title" content="石广 StoneVast · 用显卡挖 Pearl">
+<meta property="og:description" content="官方原版程序，不收软件费，收益直接进你的钱包；节点绑定按净收益 1% 收服务费。25 张显卡每日净收益随时可查。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.stonevast.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0d'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0a0b0d; --bg2:#101318; --card:#12151a; --line:#22272e;
+    --fg:#f5f3ee; --sub:#8f959e; --acc:#f0ad64; --ok:#8fe0b8;
+    --content:1100px;
+    --font:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--content);margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(10,11,13,.82);backdrop-filter:blur(14px)}
+  .navin{display:flex;align-items:center;gap:28px;height:64px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:17px}
+  .logo b{color:var(--acc);font-weight:800}
+  .links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--sub)}
+  .links a:hover{color:var(--fg)}
+  .navcta{background:var(--acc);color:#17110c;font-weight:700;font-size:14px;padding:9px 16px;border-radius:10px}
+  .navcta:hover{filter:brightness(1.06)}
+
+  .hero{padding:clamp(88px,13vh,150px) 0 clamp(72px,10vh,120px)}
+  .eyebrow{font:600 11px/1 var(--font);letter-spacing:.24em;color:var(--acc);text-transform:uppercase;margin-bottom:26px}
+  h1{margin:0;font-weight:800;font-size:clamp(42px,7.2vw,92px);line-height:.96;letter-spacing:-.045em}
+  h1 span{display:block;color:var(--acc);margin-top:10px}
+  .hero p{max-width:560px;margin:28px 0 0;color:var(--sub);font-size:clamp(15px,1.5vw,18px);line-height:1.8}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;transition:.18s}
+  .btn-primary{background:var(--acc);color:#17110c}
+  .btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--fg)}
+  .btn-ghost:hover{border-color:#3a424b;background:var(--bg2)}
+  .meta{margin-top:22px;color:#6f767f;font-size:12.5px;letter-spacing:.04em}
+  .meta i{font-style:normal;color:var(--acc);margin:0 8px}
+
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding:0}
+  .stat{padding:28px 24px}
+  .stat+.stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.03em}
+  .stat b em{font-style:normal;font-size:13px;color:var(--sub);font-weight:600;margin-left:6px}
+  .stat span{display:block;margin-top:6px;color:var(--sub);font-size:12.5px}
+
+  section{padding:clamp(72px,10vh,112px) 0}
+  .sechead{margin-bottom:44px}
+  .sechead .tag{font:600 11px/1 var(--font);letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+  .sechead h2{margin:16px 0 0;font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .sechead p{margin:14px 0 0;color:var(--sub);max-width:560px}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+  .feat .no{font:700 12px/1 var(--font);color:var(--acc);letter-spacing:.1em}
+  .feat h3{margin:18px 0 8px;font-size:17px;font-weight:700}
+  .feat p{margin:0;color:var(--sub);font-size:14px;line-height:1.75}
+
+  .table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .table th,.table td{padding:14px 16px;text-align:left;font-size:14.5px}
+  .table th{background:var(--bg2);color:var(--sub);font-weight:600;font-size:12.5px;letter-spacing:.05em}
+  .table tr+tr td{border-top:1px solid var(--line)}
+  .table td.good{color:var(--ok);font-weight:700}
+  .table a{color:#7fb8ff}
+  .table a:hover{text-decoration:underline}
+
+  .cta{text-align:center;padding:clamp(80px,12vh,130px) 0}
+  .cta h2{margin:0 auto;max-width:720px;font-size:clamp(28px,4.4vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.12}
+  .cta p{margin:18px auto 0;color:var(--sub);max-width:480px}
+  .cta .actions{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--sub);font-size:13px}
+  .foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+  .foot .fl{display:flex;flex-wrap:wrap;gap:18px}
+  .foot a:hover{color:var(--fg)}
+  .foot .note{margin-top:28px;color:#5e656e;font-size:12px;line-height:1.9}
+
+  @media(max-width:820px){
+    .links{display:none}
+    .grid3{grid-template-columns:1fr}
+    .stats .wrap{grid-template-columns:1fr}
+    .stat+.stat{border-left:0;border-top:1px solid var(--line)}
+    h1 span{margin-top:6px}
+  }
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap navin">
+    <a class="logo" href="/">STONEVAST <b>石广</b></a>
+    <div class="links">
+      <a href="/explorer/">区块浏览器</a>
+      <a href="/earnings/">收益表</a>
+      <a href="/mining-guide.html">教程</a>
+      <a href="/pools.html">矿池</a>
+      <a href="/bonus.html">返现</a>
+      <a href="/referral.html">推广</a>
+      <a href="/node-docs.html">节点</a>
+    </div>
+    <a class="navcta" href="/mining-guide.html">开始挖矿</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Pearl · GPU Mining</div>
+    <h1>用显卡挖 Pearl<span>收益直接进你的钱包。</span></h1>
+    <p>官方原版程序，不收软件费，收益直接进你自己的钱包。通过石广节点绑定，仅按当日净收益 1% 收取服务费，亏损日不收。RTX 30 / 40 / 50 一键开始，每日净收益随时可查。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/mining-guide.html">开始挖矿 →</a>
+      <a class="btn btn-ghost" href="/earnings/">我的显卡每天赚多少</a>
+    </div>
+    <div class="meta">免费<i>·</i>不需要注册<i>·</i>不碰私钥</div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>152,505<em>区块</em></b><span>Pearl 主网实时高度</span></div>
+    <div class="stat"><b>25<em>张</em></b><span>RTX 显卡收益对照</span></div>
+    <div class="stat"><b>0<em>抽成</em></b><span>收益 100% 归矿工</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <div class="tag">How it works</div>
+      <h2>三分钟开始，不用命令行</h2>
+      <p>下载、粘贴钱包、点开始。不需要注册账号，也不需要卡密。</p>
+    </div>
+    <div class="grid3">
+      <div class="feat"><div class="no">01</div><h3>准备钱包</h3><p>用官方 Pearl 钱包或交易所地址，以 prl1 开头。币始终由你自己掌握。</p></div>
+      <div class="feat"><div class="no">02</div><h3>下载运行</h3><p>官方开源原版程序，解压即用。节点工具双击自动绑定，不接触私钥。</p></div>
+      <div class="feat"><div class="no">03</div><h3>开始产出</h3><p>矿池按算力结算，达标自动打到你填的地址。绑定节点每月还有返现。</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="tag">Earnings</div>
+      <h2>先算收益，再决定挖不挖</h2>
+      <p>按 ¥0.55/度电价、每天 24 小时估算，已扣电费。实际以矿池显示为准。</p>
+    </div>
+    <table class="table">
+      <tr><th>显卡</th><th>算力</th><th>功耗</th><th>每天净收益</th></tr>
+      <tr><td><a href="/earnings/rtx-3060.html">RTX 3060</a></td><td>55.1 TH/s</td><td>155 W</td><td class="good">¥3.7</td></tr>
+      <tr><td><a href="/earnings/rtx-4060.html">RTX 4060</a></td><td>66.8 TH/s</td><td>106 W</td><td class="good">¥5.6</td></tr>
+      <tr><td><a href="/earnings/rtx-4070.html">RTX 4070</a></td><td>125.1 TH/s</td><td>180 W</td><td class="good">¥10.6</td></tr>
+      <tr><td><a href="/earnings/rtx-4090.html">RTX 4090</a></td><td>348.5 TH/s</td><td>415 W</td><td class="good">¥30.8</td></tr>
+    </table>
+    <div class="actions" style="margin-top:26px">
+      <a class="btn btn-ghost" href="/earnings/">查看全部 25 张显卡 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta" style="padding-top:0">
+  <div class="wrap">
+    <h2>你的显卡，现在就可以开始赚钱。</h2>
+    <p>免费使用，收益归你。绑定节点，每月再领一份返现。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/mining-guide.html">开始挖矿 →</a>
+      <a class="btn btn-ghost" href="/bonus.html">绑定领返现</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="margin-bottom:10px">STONEVAST <b>石广</b></div>
+        <div>显卡挖矿收益速查与一键接入</div>
+      </div>
+      <div class="fl">
+        <a href="/earnings/">收益表</a>
+        <a href="/mining-guide.html">教程</a>
+        <a href="/bonus.html">返现</a>
+        <a href="/referral.html">推广</a>
+        <a href="/node-docs.html">节点文档</a>
+        <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <div class="note">挖矿收益随币价与全网算力波动，本页数值为估算，不构成收益承诺。钱包地址只能填你自己的，任何人索要私钥或要求转账「激活」都是诈骗。</div>
+  </div>
+</footer>
+
+</body>
+</html>
