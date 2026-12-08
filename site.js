@@ -65,6 +65,20 @@
     updateParallax();
   }
 
+  // 推荐码捕获：任何页面带 ?ref=CODE 进入时记录到本机，供推荐返点模块读取
+  try {
+    var refParams = new URLSearchParams(window.location.search);
+    var refCode = String(refParams.get('ref') || '').toUpperCase().replace(/[^A-Z0-9\-]/g, '').slice(0, 16);
+    if (refCode) {
+      try { window.localStorage.setItem('sv_ref', refCode); } catch (storageError) {}
+    }
+  } catch (refError) {}
+
+  // 渠道归因：把 ref 一并带进 pageview 上报（统一小写，与渠道清单一致）
+  var analyticsRef = '';
+  try { analyticsRef = String(new URLSearchParams(window.location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9\-]/g, '').slice(0, 16); } catch (anError) {}
+  if (!analyticsRef) { try { analyticsRef = String(window.localStorage.getItem('sv_ref') || '').toLowerCase(); } catch (anError2) {} }
+
   var analyticsEndpoint = 'https://stonevast.com/api/event';
   var analyticsPath = window.location.pathname || '/';
   if (analyticsPath.indexOf('/stonevast/') === 0) analyticsPath = analyticsPath.slice(10);
@@ -87,7 +101,8 @@
     var payload = JSON.stringify({
       eventId: newEventId(),
       name: name,
-      path: analyticsPath
+      path: analyticsPath,
+      ref: analyticsRef
     });
     var sent = false;
     try {

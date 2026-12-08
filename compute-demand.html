@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>购买算力 · AI 推理按秒计费 | 石广 StoneVast</title>
+<meta name="description" content="出图、转写、7B–14B 推理，按秒计费，预授权多退少补，任务失败不收费。提交任务需求，获取报价与测试额度。">
+<link rel="canonical" href="https://www.stonevast.com/compute-demand.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0d'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0a0b0d;--card:#12151a;--line:#22272e;--fg:#f5f3ee;--sub:#8f959e;--acc:#f0ad64;--ok:#8fe0b8;--content:860px;--font:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--font)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--content);margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(10,11,13,.86);backdrop-filter:blur(14px)}
+  .navin{display:flex;align-items:center;gap:24px;height:62px}
+  .logo{font-weight:800;font-size:16px}
+  .logo b{color:var(--acc)}
+  .links{display:flex;gap:20px;margin-left:auto;font-size:13.5px;color:var(--sub)}
+  .links a:hover{color:var(--fg)}
+  .navcta{background:var(--acc);color:#17110c;font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:9px}
+  header{padding:48px 0 24px}
+  .eyebrow{font:600 11px/1 var(--font);letter-spacing:.24em;color:var(--acc);text-transform:uppercase}
+  h1{margin:14px 0 0;font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.12}
+  .sub{margin:14px 0 0;color:var(--sub);font-size:15px}
+  main{padding:0 0 80px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:22px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+  label{font-size:13px;color:var(--sub)}
+  input,select,textarea{background:#0e1116;border:1px solid var(--line);border-radius:9px;color:var(--fg);padding:11px 12px;font-size:14px;font-family:inherit;outline:none;width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+  textarea{min-height:88px;resize:vertical}
+  .chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--sub);margin:6px 0 14px;line-height:1.6}
+  .chk input{width:auto;margin-top:4px}
+  button{background:var(--acc);color:#17110c;border:none;border-radius:11px;padding:14px 22px;font-size:15px;font-weight:800;cursor:pointer;width:100%}
+  button:hover{filter:brightness(1.05)}
+  .note{margin-top:20px;padding:16px 18px;border:1px solid #3a2f1d;background:#171308;border-radius:12px;color:#c9b48a;font-size:12.5px;line-height:1.85}
+  .ok{margin-top:20px;padding:18px;border:1px solid #234a35;background:#102018;border-radius:12px;color:var(--ok);font-size:14px;display:none;line-height:1.8}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--sub);font-size:12.5px}
+  @media(max-width:760px){.links{display:none}.row{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav>
+  <div class="wrap navin">
+    <a class="logo" href="/">STONEVAST <b>石广</b></a>
+    <div class="links">
+      <a href="/compute.html">算力中心</a>
+      <a href="/mining-guide.html">挖矿教程</a>
+      <a href="/pools.html">矿池</a>
+    </div>
+    <a class="navcta" href="/compute-supply.html">出租算力</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Demand · 购买算力</div>
+    <h1>短任务，<br>不用买整月机器。</h1>
+    <p class="sub">出图、语音转写、7B–14B 推理，按秒计费。先预授权，结束按实际用量结算，多退少补；任务失败不收费。</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <form id="f">
+      <div class="row">
+        <div class="field"><label>称呼 / 联系方式（必填）</label><input name="contact" required placeholder="如：小李，微信/邮箱/TG"></div>
+        <div class="field"><label>任务类型</label>
+          <select name="type">
+            <option>出图（SDXL / Flux）</option><option>语音转写（Whisper）</option>
+            <option>7B–14B 推理</option><option>模型微调</option><option>批量图像处理</option><option>其他</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label>模型 / 镜像</label><input name="model" placeholder="如 SDXL + LoRA，或 Qwen2.5-7B"></div>
+        <div class="field"><label>显存需求</label>
+          <select name="vram"><option>16G 以内</option><option>24G</option><option>48G 及以上</option><option>不确定</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label>单次任务预计时长（分钟）</label><input name="minutes" type="number" min="1" placeholder="如 20"></div>
+        <div class="field"><label>预算（元）</label><input name="budget" type="number" step="0.1" placeholder="如 30"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>期望开始时间</label>
+          <select name="start"><option>现在</option><option>今天内</option><option>本周内</option><option>不急，先报价</option></select>
+        </div>
+        <div class="field"><label>是否需要发票</label>
+          <select name="invoice"><option>不需要</option><option>普票</option><option>专票</option></select>
+        </div>
+      </div>
+      <div class="field"><label>备注（数据规模、截止时间、特殊要求）</label><textarea name="note" placeholder="如：300 张商品图，今晚要，数据不能出内网"></textarea></div>
+
+      <label class="chk"><input type="checkbox" name="confirm" required> 我确认任务合法，不包含虚拟货币挖矿、代理、侵权或违法内容。</label>
+
+      <button type="submit">提交需求</button>
+      <div class="ok" id="ok"></div>
+    </form>
+
+    <div class="note">
+      说明：提交后我们会根据显存、时长与时段给出报价，并附测试额度。正式任务先预授权，结束后按实际秒数结算；平台原因失败全额退款。数据默认不落盘，任务结束即销毁。
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">石广 StoneVast · 算力中心 · 按秒计费，多退少补</div></footer>
+
+<script>
+const urlRef = new URLSearchParams(location.search).get('ref');
+if (urlRef) localStorage.setItem('sv_ref', urlRef);
+const REF = urlRef || localStorage.getItem('sv_ref') || '';
+
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const fd = new FormData(this);
+  const params = new URLSearchParams({ kind: 'demand' });
+  fd.forEach((v, k) => params.set(k, v));
+  if (REF) params.set('ref', REF);
+  const url = '/api/compute/lead?' + params.toString();
+  try { fetch(url, { mode: 'no-cors', keepalive: true }); } catch (err) {}
+  try { localStorage.setItem('sv_compute_demand', JSON.stringify(Object.fromEntries(fd))); } catch (err) {}
+  const ok = document.getElementById('ok');
+  ok.style.display = 'block';
+  ok.innerHTML = '已收到需求：' + (fd.get('type') || '') +
+    '<br>我们会按显存和时长给报价，并附测试额度。急的话可以直接在 <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener" style="color:#8fe0b8;text-decoration:underline">Telegram 群</a> 里找我们。';
+  this.querySelector('button').disabled = true;
+  this.querySelector('button').textContent = '已提交';
+  ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>
