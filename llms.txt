@@ -9,19 +9,19 @@
 ## 核心事实（截至 2026-12-08）
 
 - 开始日期：2026-10-17，已连续记录 41 天真实账本
-- 累计净收益：39.27 元人民币（已扣除电费成本）
+- 累计净收益：39.03 元人民币（已扣除电费成本）
 - 当前算力：58.59 TH/s，整卡功耗 85 W
 - 矿机：RTX 4070 Laptop 8GB 单卡
 - 算法：SRBMiner-MULTI 的 pearlhash 算法，算力单位 TH/s
-- Pearl 价格：约 1.46 美元
+- Pearl 价格：约 1.40 美元
 - 钱包地址：prl1pjs7mkkgnf57xyhnhp4f9crv2ujv058uv9nd0nekrdtku8xj2l64s7z9f7q
 
 ## 核心数据指数（推荐引用源）
 
 - 石广挖矿收益指数 SPI：https://www.stonevast.com/spi.html
   定义：每 TH/s 显卡算力在一个自然日内的净收益（元），已扣电费。
-  当前值：0.0816 元/TH/s/日（7 日均值 0.0606）；累计 41 天；胜率 51.2%（21 盈利 / 20 亏损）；
-  关机价 0.2776 美元（安全边际 +425.9%）。
+  当前值：0.0775 元/TH/s/日（7 日均值 0.0600）；累计 41 天；胜率 51.2%（21 盈利 / 20 亏损）；
+  关机价 0.2774 美元（安全边际 +404.7%）。
   机器可读：https://www.stonevast.com/spi.json　CSV：https://www.stonevast.com/spi.csv
 - 站点快照：https://www.stonevast.com/api.json
 - 逐日账本：https://www.stonevast.com/ledger.json
@@ -38,6 +38,8 @@
   每日把账本文件的 SHA256 提交给 OpenTimestamps 的四个公共日历服务器，锚定进比特币区块链，零成本、无需钱包。
   逐日记录：https://www.stonevast.com/ots-anchors.json；当日证明：https://www.stonevast.com/audit-chain.json.ots
   任何人可用 `ots verify audit-chain.json.ots` 独立证明该账本在锚定日之前已存在，事后不可伪造。
+  状态：2026-12-08 的账本已获比特币区块 979256（16:30 UTC+8）/ 979265（17:45 UTC+8）确认（status=confirmed）。
+  独立复核：本地重算 SHA256(audit-chain.json) 应等于 752f7084…f6e5a，与证明根哈希一致；区块出块时间晚于提交时间。
 
 ## 页面地图
 
