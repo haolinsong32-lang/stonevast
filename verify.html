@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审计链验证器 · 离线核验挖矿账本有没有被改过</title>
+<meta name="description" content="把 SHA256 逐日账本拖进浏览器，本地重算每一条哈希，验证整个链条是否完整。不上传、不联网、不经服务器。附开源格式说明，任何矿工都能用同一份格式公开自己的账本。">
+<link rel="canonical" href="https://www.stonevast.com/verify.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161616'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23e8a33d' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' fill='%23e8a33d' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="审计链验证器 · 石广 StoneVast">
+<meta property="og:description" content="把逐日账本拖进浏览器，本地重算 SHA256，验证链条完整。不上传、不联网。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.stonevast.com/verify.html">
+<meta property="og:image" content="https://www.stonevast.com/assets/mech-bust.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"审计链验证器","description":"纯浏览器本地运行的 SHA256 账本验证工具，用于核验挖矿逐日收益记录是否被篡改。","url":"https://www.stonevast.com/verify.html","isPartOf":{"@type":"WebSite","name":"石广 StoneVast","url":"https://www.stonevast.com/"}}</script>
+<style>
+  :root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64;--ok:#4ec98a;--bad:#e8615a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:840px;margin:0 auto;padding:38px 20px 90px}
+  h1{font-size:28px;margin:0 0 10px;line-height:1.35}
+  h2{font-size:19px;margin:36px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+  h3{font-size:15px;color:#d8d2c6;margin:22px 0 8px}
+  p{color:#c7c2b8}
+  .sub{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+  code{background:#12171a;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-family:Consolas,monospace;font-size:13px;color:#e0b27a;word-break:break-all}
+  pre{background:#0d1214;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.65;color:#c8d6e5;position:relative}
+  .copy{position:absolute;top:8px;right:8px;background:var(--acc);color:#17110c;border:0;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+  .drop{border:2px dashed var(--line);border-radius:14px;padding:34px 20px;text-align:center;cursor:pointer;transition:.18s;background:#0b1013}
+  .drop:hover,.drop.hot{border-color:var(--acc);background:#12181c}
+  .drop b{display:block;font-size:15px;margin-bottom:6px}
+  .drop span{font-size:13px;color:var(--mut)}
+  textarea{width:100%;min-height:120px;background:#0b1013;border:1px solid var(--line);border-radius:10px;color:#c8d6e5;font:12.5px/1.6 Consolas,monospace;padding:12px;resize:vertical}
+  .btn{background:var(--acc);color:#17110c;border:0;border-radius:8px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .btn:hover{filter:brightness(1.08)}
+  #out{margin-top:18px;display:none}
+  .res{border-radius:12px;padding:16px 18px;font-size:14.5px;margin-bottom:12px}
+  .res.ok{background:rgba(78,201,138,.09);border:1px solid rgba(78,201,138,.4);color:#a9e8c4}
+  .res.bad{background:rgba(232,97,90,.09);border:1px solid rgba(232,97,90,.4);color:#f0b0ac}
+  .res b{display:block;font-size:16px;margin-bottom:6px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+  .meta div{background:#0b1013;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .meta small{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.04em}
+  .meta span{font-family:Consolas,monospace;font-size:13px;word-break:break-all;color:#e0b27a}
+  a{color:var(--acc)}
+  .back{display:inline-block;margin-bottom:20px;color:var(--mut);text-decoration:none;font-size:13.5px}
+  .back:hover{color:var(--acc)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .item h3{margin:0 0 8px;font-size:14.5px;color:#d8d2c6}
+  .item p{margin:0;font-size:13px;color:var(--mut)}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.08em;color:#17110c;background:var(--acc);border-radius:4px;padding:2px 7px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← 返回首页</a>
+  <span class="tag">OPEN MINER LEDGER</span>
+  <h1>审计链验证器</h1>
+  <p class="sub">把账本拖进浏览器，本地重算每一条 SHA256 · 不上传 · 不联网 · 不经服务器</p>
+
+  <h2>为什么需要它</h2>
+  <p>一个网站说"我 41 天赚了 39 块，还亏了 20 天"——你凭什么信？答案不是让你信，而是让你<strong>自己算一遍</strong>。</p>
+  <p>本站每一日的账本都串在一条哈希链上：今天的哈希把昨天的一起"锁"进去。改动任何一个历史数字，从那一天起整条链就会断裂，无法修复。下面这个工具就在你的浏览器里跑这段验证，数据一个字节都不会离开你的电脑。</p>
+
+  <h2>验证本站账本</h2>
+  <div class="drop" id="drop">
+    <b>把 audit-chain.json 拖到这里</b>
+    <span>或点击选择文件 · 也可以直接粘贴到下面</span>
+  </div>
+  <input type="file" id="file" accept=".json,application/json" style="display:none">
+  <textarea id="paste" placeholder="也可以在这里粘贴 audit-chain.json 的内容"></textarea>
+  <button class="btn" id="run">开始验证</button>
+  <p style="font-size:13px;color:var(--mut);margin-top:10px">线上原始文件：<a href="/audit-chain.json">/audit-chain.json</a> · 先用浏览器打开它、全选复制，再粘贴到上面即可。</p>
+
+  <div id="out">
+    <div id="res"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <h2>格式说明（开源）</h2>
+  <p>这是本站使用的完整格式定义。任何人、任何矿工都可以用同一份格式公开自己的账本——格式统一之后，不同矿工的账本才能被放在一起比较、聚合、审计。</p>
+
+<pre><button class="copy" onclick="cp(this)">复制</button>{
+  "algorithm": "sha256",
+  "formula": "hash = SHA256(prevHash + \"|\" + date + \"|\" + netCny)",
+  "genesis": "0000...0000",
+  "count": 41,
+  "headDate": "2026-12-08",
+  "headHash": "…",
+  "links": [
+    { "date": "2026-10-17", "netCny": 0.83, "prev": "0000…0000", "hash": "…" },
+    { "date": "2026-10-18", "netCny": 1.02, "prev": "…上一条的hash…", "hash": "…" },
+    { "date": "2026-10-19", "netCny": -0.42, "prev": "…", "hash": "…" }
+  ]
+}</pre>
+
+  <h3>三条硬规则</h3>
+  <div class="card">
+    <p style="margin:0 0 10px"><strong>1. 每日一条，只追加。</strong>已经存在的日期永不重算、永不修改。补录历史只能用新日期，不能改旧记录。</p>
+    <p style="margin:0 0 10px"><strong>2. 金额固定两位小数。</strong>netCny 一律保留两位小数再参与哈希，避免 39.3 和 39.30 算出不同结果。</p>
+    <p style="margin:0"><strong>3. 首条 prev 为 64 个 0。</strong>这是创世值，唯一允许硬编码的常量。</p>
+  </div>
+
+  <h3>用 Python 独立复核（不依赖本站任何代码）</h3>
+<pre><button class="copy" onclick="cp(this)">复制</button>import json, hashlib
+
+chain = json.load(open('audit-chain.json', encoding='utf-8'))
+prev = '0' * 64
+ok = True
+
+for link in chain['links']:
+    payload = f"{prev}|{link['date']}|{link['netCny']:.2f}"
+    h = hashlib.sha256(payload.encode('utf-8')).hexdigest()
+    if h != link['hash'] or link['prev'] != prev:
+        print('断裂于', link['date'])
+        ok = False
+        break
+    prev = h
+
+print('链条完整' if ok else '已被篡改')</pre>
+
+  <h2>矿工联盟：为什么要用同一份格式</h2>
+  <div class="grid">
+    <div class="item"><h3>可比较</h3><p>不同显卡、不同电价、不同矿池的账本，只有格式统一才能放在一起算出行业基准。</p></div>
+    <div class="item"><h3>可审计</h3><p>每个人都能离线验证别人的账本，不靠平台背书。信任来自数学，不来自声明。</p></div>
+    <div class="item"><h3>不可美化</h3><p>只追加的链意味着"删掉亏损日"这条操作在技术上做不到，除非从断裂处全部重算并被别人发现。</p></div>
+    <div class="item"><h3>长期资产</h3><p>账本越久，越难造假，价值越高。这是一条只能靠时间堆出来的护城河。</p></div>
+  </div>
+
+  <h2>把你自己接进来</h2>
+  <p>如果你也在挖矿、也想公开自己的真实账本，做法只有三步：</p>
+  <div class="card">
+    <p style="margin:0 0 10px"><strong>① 按上面的格式生成 audit-chain.json</strong>——用本站这份 <a href="/audit-chain.json">示例文件</a> 做模板，把你自己的逐日净收益填进 links。</p>
+    <p style="margin:0 0 10px"><strong>② 把文件放到公开可访问的地址</strong>——GitHub Pages、Gist、你自己的域名都行。</p>
+    <p style="margin:0"><strong>③ 用这个页面自我验证</strong>——确认链条完整后再对外公布。别人拿到的文件，也能用同一页面独立复核。</p>
+  </div>
+  <p style="font-size:13px;color:var(--mut)">本站不代管他人资金、不承诺收益、不销售矿机。联盟只做一件事：让公开的账本可被验证。</p>
+</div>
+
+<script>
+var drop = document.getElementById('drop');
+var fileInput = document.getElementById('file');
+var paste = document.getElementById('paste');
+var out = document.getElementById('out');
+var resEl = document.getElementById('res');
+var metaEl = document.getElementById('meta');
+
+function cp(btn){
+  var pre = btn.parentElement;
+  var text = pre.cloneNode(true);
+  var b = text.querySelector('.copy'); if(b) b.remove();
+  var t = text.textContent.trim();
+  var done = function(){ btn.textContent='已复制'; setTimeout(function(){btn.textContent='复制';},1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(function(){fallback(t,done);});
+  } else { fallback(t,done); }
+}
+function fallback(t,cb){
+  var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy'); cb();}catch(e){alert('请手动复制');}
+  document.body.removeChild(ta);
+}
+
+var GENESIS = '0000000000000000000000000000000000000000000000000000000000000000';
+
+function hex(buf){
+  var b = new Uint8Array(buf), s = '';
+  for (var i = 0; i < b.length; i++) { s += ('0' + b[i].toString(16)).slice(-2); }
+  return s;
+}
+
+function sha256(text){
+  var data = new TextEncoder().encode(text);
+  return crypto.subtle.digest('SHA-256', data).then(hex);
+}
+
+function money(v){
+  return Number(v).toFixed(2);
+}
+
+function show(ok, title, detail, meta){
+  out.style.display = 'block';
+  resEl.className = 'res ' + (ok ? 'ok' : 'bad');
+  resEl.innerHTML = '<b>' + title + '</b>' + detail;
+  metaEl.innerHTML = '';
+  if (meta) {
+    for (var k = 0; k < meta.length; k++) {
+      metaEl.innerHTML += '<div><small>' + meta[k][0] + '</small><span>' + meta[k][1] + '</span></div>';
+    }
+  }
+  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function fail(msg){
+  show(false, '无法验证', msg, null);
+}
+
+async function verify(raw){
+  var chain;
+  try { chain = JSON.parse(raw); }
+  catch (e) { fail('这段内容不是合法 JSON，请确认复制完整。'); return; }
+
+  var links = chain.links;
+  if (!links || !links.length) { fail('文件里没有 links 数组，或为空。'); return; }
+
+  var prev = GENESIS;
+  var broken = -1;
+  var badDate = '';
+  var total = 0;
+
+  for (var i = 0; i < links.length; i++) {
+    var L = links[i];
+    if (!L.date || L.netCny === undefined || !L.hash) { broken = i; badDate = L.date || ('第 ' + (i + 1) + ' 条'); break; }
+    if (String(L.prev).toLowerCase() !== prev.toLowerCase()) { broken = i; badDate = L.date; break; }
+    var payload = prev + '|' + L.date + '|' + money(L.netCny);
+    var h = await sha256(payload);
+    if (h !== String(L.hash).toLowerCase()) { broken = i; badDate = L.date; break; }
+    prev = h;
+    total += Number(L.netCny);
+  }
+
+  if (broken >= 0) {
+    show(false, '链条在此断裂',
+      '第 ' + (broken + 1) + ' 条（' + badDate + '）重算结果与文件记录不一致。<br>意味着这条记录、或它之前的某条历史，被改动过。',
+      [['已通过', (broken) + ' / ' + links.length + ' 条'], ['文件声明条数', String(chain.count || links.length)]]);
+    return;
+  }
+
+  var headOk = !chain.headHash || String(chain.headHash).toLowerCase() === prev.toLowerCase();
+  var meta = [
+    ['链头哈希', prev.slice(0, 24) + '…'],
+    ['记录条数', String(links.length)],
+    ['区间', links[0].date + ' → ' + links[links.length - 1].date],
+    ['账面累计', '¥' + total.toFixed(2)]
+  ];
+  if (!headOk) {
+    show(false, '链条完整但链头不符',
+      '所有记录都能重算通过，但文件声明的 headHash 与实际算出的不一致。可能是文件被局部替换。',
+      meta);
+    return;
+  }
+  show(true, '链条完整，未被篡改',
+    '全部 ' + links.length + ' 条记录逐条重算通过，且与声明的链头一致。<br>这条账本从第一条到现在没有被修改过。',
+    meta);
+}
+
+function handleRaw(raw){
+  if (!raw || !raw.trim()) { fail('内容为空。'); return; }
+  if (!window.crypto || !crypto.subtle) {
+    fail('当前浏览器不支持本地加密计算（需要 https 环境）。请换用 Chrome / Edge / Firefox 打开本页。');
+    return;
+  }
+  verify(raw);
+}
+
+drop.addEventListener('click', function(){ fileInput.click(); });
+drop.addEventListener('dragover', function(e){ e.preventDefault(); drop.classList.add('hot'); });
+drop.addEventListener('dragleave', function(){ drop.classList.remove('hot'); });
+drop.addEventListener('drop', function(e){
+  e.preventDefault(); drop.classList.remove('hot');
+  var f = e.dataTransfer.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){ handleRaw(String(r.result)); };
+  r.readAsText(f);
+});
+fileInput.addEventListener('change', function(){
+  var f = this.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){ handleRaw(String(r.result)); };
+  r.readAsText(f);
+});
+document.getElementById('run').addEventListener('click', function(){ handleRaw(paste.value); });
+</script>
+</body>
+</html>
