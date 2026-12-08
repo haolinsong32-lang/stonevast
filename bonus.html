@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>石广矿工返现 · 绑定即登记，不依赖第三方矿池</title>
+<meta name="description" content="石广 StoneVast 矿工返现：填自己的 PRL 钱包地址并通过本站链接注册矿池即可登记，矿池收益直进钱包、不收软件费；节点服务费仅按净收益 1% 计。返现来自矿池返佣与石广自营资金。">
+<link rel="canonical" href="https://www.stonevast.com/bonus.html">
+<meta property="og:title" content="石广矿工返现 · 绑定即登记">
+<meta property="og:description" content="填钱包地址即可登记返现，收益直进自己钱包，不收软件费；节点服务费按净收益 1% 计。返现由石广自营，不依赖第三方矿池。">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64;--ok:#8fe0b8;--bad:#e06c5e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:38px 20px 76px}
+  h1{font-size:30px;margin:0 0 10px;line-height:1.3}
+  h2{font-size:18px;margin:32px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+  p,li{color:#c7d2de}
+  .sub{color:var(--mut);margin:0 0 20px;font-size:14px}
+  .nav{font-size:13px;color:var(--mut);margin-bottom:18px}
+  .nav a{color:#7fb8ff;text-decoration:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}
+  .hero-card{background:linear-gradient(135deg,#241d12,#15120c);border-color:#4d3a1d}
+  .big{font-size:38px;font-weight:800;color:var(--acc);line-height:1.05}
+  .big span{font-size:15px;font-weight:600;color:var(--mut)}
+  input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #3a4147;background:#0d1114;color:var(--fg);font-size:15px;font-family:ui-monospace,Consolas,monospace}
+  input:focus{outline:none;border-color:var(--acc)}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;border:0;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+  .p1{background:var(--acc);color:#04110c}
+  .p1:disabled{opacity:.55;cursor:not-allowed}
+  .p2{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .row .btn{flex:1;min-width:160px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+  th{background:#0f1620;color:#9fb0c0;font-weight:600}
+  .out{display:none;margin-top:16px;padding:16px;border-radius:12px;font-size:14px;line-height:1.8}
+  .out.ok{display:block;background:#0f2118;border:1px solid #1d4d38;color:var(--ok)}
+  .out.bad{display:block;background:#2a1414;border:1px solid #5c2020;color:#f0a08a}
+  .out code{background:#0d1319;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-family:ui-monospace,Consolas,monospace;color:#7fd6ff}
+  .warn{background:#2a1d10;border:1px solid #5c3a14;border-radius:10px;padding:14px 16px;color:#f0c48a;font-size:13.5px;margin-top:16px}
+  .muted{color:var(--mut);font-size:12.5px}
+  ul{padding-left:20px}
+  li{margin:6px 0}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./index.html">石广 StoneVast</a> / 矿工返现</p>
+  <h1>矿工返现 · 绑定即登记</h1>
+  <p class="sub">返现来自矿池返佣与石广自营资金。填你自己的 PRL 钱包地址，并通过本站链接注册矿池，即可登记。收益始终 100% 直进这个钱包，我们不从你的币里扣。</p>
+
+  <div class="card hero-card">
+    <div class="big">0.5<span> U 等值 PRL / 月</span></div>
+    <p style="margin:8px 0 0;font-size:14px">首批 20 个绑定节点 · 满 5 U 起发 · 不收软件费</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">第一步：填你的 PRL 钱包地址</h2>
+    <p style="font-size:14px;margin:0 0 10px">只填收款地址，<b>不要填私钥或助记词</b>。地址只用于返现发放和节点归属，不会发起任何转账。</p>
+    <input id="wallet" type="text" placeholder="prl1..." autocomplete="off" spellcheck="false" aria-label="PRL 钱包地址">
+    <div class="row">
+      <button class="btn p1" id="btnBind">登记返现</button>
+      <a class="btn p2" href="./mining-guide.html?node=N-B67R3E7J">先看挖矿教程</a>
+    </div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <p class="muted" style="margin:12px 0 0">登记后不需要安装任何程序、不需要注册账号、不需要卡密。想接入节点工具的，可以下载<a href="./stonevast-node-tool.zip?node=N-B67R3E7J" download style="color:#7fb8ff">节点工具</a>，双击自动绑定。注意：矿池必须通过 <a href="https://pool.kryptex.com/prl?ref=716720B8" target="_blank" rel="noopener" style="color:#7fb8ff">本站链接注册</a>，否则我们核对不到返佣，返现资格会失效。</p>
+  </div>
+
+  <h2>返现怎么算</h2>
+  <table>
+    <tr><th>项目</th><th>规则</th></tr>
+    <tr><td>登记条件</td><td>填有效 PRL 钱包地址 + 通过本站链接注册矿池（Kryptex），免费</td></tr>
+    <tr><td>返现标准</td><td>每个绑定节点每月 0.5 U 等值 PRL，首批限 20 个节点</td></tr>
+    <tr><td>发放门槛</td><td>累计满 5 U 起发，直接打到登记的 PRL 地址</td></tr>
+    <tr><td>资金来源</td><td>矿池返佣 + 石广自营资金，不从矿工收益里扣</td></tr>
+    <tr><td>矿工收益</td><td>100% 进你自己的矿池地址；节点服务费按净收益 1% 另计，亏损日不收</td></tr>
+  </table>
+  <p class="muted">说明：返现是石广自掏的推广补贴，不是挖矿收益，也不构成任何投资回报承诺。币价与产出波动不影响返现标准，但石广保留在补贴池用完后调整或暂停的权利，调整前会在本站公告。</p>
+
+  <h2>我们的钱从哪来</h2>
+  <p style="font-size:14px">你通过本站链接注册矿池后，矿池会把手续费的一部分返给石广；这部分收入用来维持免费工具、教程和返现。我们不额外抽你的矿币，也不碰你的私钥。矿工、石广、矿池三方各有各的份额，账目简单清楚。</p>
+
+  <h2>把币换成钱：注册 OKX</h2>
+  <p style="font-size:14px">PRL 先在矿池换成 USDT，再提到交易所卖出或理财。通过下面链接注册 OKX，石广拿到的返佣里会拿出一部分返还给你，长期有效。</p>
+  <p style="margin:14px 0 0"><a class="btn p1" href="https://www.okx.com/join/64738590" target="_blank" rel="noopener noreferrer" style="text-decoration:none">注册 OKX（邀请码 64738590）→</a></p>
+  <ul style="font-size:14px">
+    <li>不碰矿工本金、不碰私钥、不代管任何资金。</li>
+    <li>不要求把收益转到石广地址，也不要求「激活费」。</li>
+    <li>任何人以石广名义索要私钥、助记词或要求转账，都是诈骗。</li>
+  </ul>
+
+  <h2>常见问题</h2>
+  <p style="font-size:14px"><b>登记了就必须用石广的矿池吗？</b><br>不用。矿池随便选，Kryptex、f2pool、自建池都行，返现与矿池无关。</p>
+  <p style="font-size:14px"><b>返还的 PRL 从哪来？</b><br>石广自营资金，按登记时的 PRL 价格折算等值发放，发放记录公开可查。</p>
+  <p style="font-size:14px"><b>地址填错了怎么办？</b><br>重新提交一次正确地址即可，以最新登记为准。</p>
+
+  <div class="warn">
+    <b>安全提示</b>：本页只收集收款地址，不收集私钥、不收集身份证、不收集银行卡。不要在任何网页输入助记词。发现问题请到 <a href="https://t.me/+ES7qp-bOLURjM2I1" target="_blank" rel="noopener" style="color:#f0ad64">Telegram 官方群</a> 核实。
+  </div>
+
+  <p class="muted" style="margin-top:28px">最后更新：2026-12-04 · 返现规则以本页最新版本为准</p>
+</div>
+<script>
+(function(){
+  var walletEl = document.getElementById('wallet');
+  var btn = document.getElementById('btnBind');
+  var out = document.getElementById('out');
+  var INVITE = 'N-B67R3E7J';
+
+  function show(kind, html){
+    out.className = 'out ' + kind;
+    out.innerHTML = html;
+  }
+
+  btn.addEventListener('click', function(){
+    var wallet = (walletEl.value || '').trim();
+    if (wallet.length < 20) {
+      show('bad', '钱包地址太短，请检查后重新填写。PRL 地址通常以 prl1 开头，长度在 40 位以上。');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '登记中…';
+    fetch('/api/v1/auto-bind', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({wallet: wallet, invite_code: INVITE})
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) {
+        show('bad', '登记失败：' + ((d && d.err) || '接口无响应') + '。请稍后重试，或到 Telegram 群反馈。');
+        return;
+      }
+      var u = d.user || {};
+      var extra = '';
+      if (u.invite_code) {
+        extra = '<br>你的专属推荐码：<code>' + u.invite_code + '</code>（邀请别人绑定，双方都计入返现名单）';
+      }
+      show('ok', '<b>登记成功。</b>节点编号 <code>' + (u.uid || '—') + '</code>' + extra +
+        '<br>返现按每月 0.5 U 等值 PRL 累计，满 5 U 发到 <code>' + wallet.slice(0,6) + '…' + wallet.slice(-4) + '</code>。');
+    }).catch(function(){
+      show('bad', '网络异常，登记未完成。请检查网络后重试。');
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = '登记返现';
+    });
+  });
+})();
+</script>
+</body>
+</html>
