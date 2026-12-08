@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEARL（珍珠币 PRL）是什么？怎么用显卡挖？一篇讲清</title>
+<meta name="description" content="PEARL 珍珠币是什么、和比特币的区别、用什么显卡和软件挖、启动参数、单卡收益参考与三个主要风险。">
+<link rel="canonical" href="https://www.stonevast.com/pearl-what-is.html">
+<meta property="og:title" content="PEARL（珍珠币 PRL）是什么？怎么用显卡挖？一篇讲清">
+<meta property="og:description" content="PEARL 珍珠币是什么、和比特币的区别、用什么显卡和软件挖、启动参数、单卡收益参考与三个主要风险。">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"PEARL 是什么币？","acceptedAnswer":{"@type":"Answer","text":"PEARL（珍珠币，代币符号 PRL）是一条把 AI 矩阵计算作为共识工作的公链。简单说，它把比特币的哈希计算换成了 AI 推理本来就要做的矩阵乘法，矿工用显卡完成计算并获得 PEARL 奖励。"}},{"@type":"Question","name":"PEARL 用什么显卡挖？","acceptedAnswer":{"@type":"Answer","text":"NVIDIA RTX 30/40/50 系列都可以，用 SRBMiner-MULTI 的 pearlhash 算法。算力按 TH/s 计，RTX 4070 约 125 TH/s。AMD 显卡支持情况需查矿池和软件的最新说明。"}},{"@type":"Question","name":"PEARL 挖矿有什么风险？","acceptedAnswer":{"@type":"Answer","text":"主要有三个：币价波动大，新币一天跌 20% 很常见；协议会调整（例如 FP8 分叉会改变算力表现）；全网算力上涨会稀释单卡收益。不要按最高币价计算长期收益。"}}]}</script>
+<style>
+  :root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:38px 20px 80px}
+  h1{font-size:28px;margin:0 0 10px;line-height:1.35}
+  h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+  h3{font-size:15.5px;margin:20px 0 8px;color:#d8d2c6}
+  p{color:#c7c2b8}
+  .sub{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+  .big{background:linear-gradient(135deg,#241d12,#1a150f);border:1px solid #4d3a1d}
+  .big .num{font-size:34px;font-weight:800;color:var(--acc);line-height:1.1}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin:6px 10px 6px 0}
+  .p1{background:var(--acc);color:#17110c}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#121719;color:#a8a39a;font-weight:600}
+  code{background:#12171a;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-family:Consolas,monospace;font-size:13px;color:#e0b27a}
+  pre{background:#0d1214;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.6;color:#c8d6e5}
+  .tips{background:#241d12;border:1px solid #4d3a1d;border-radius:10px;padding:14px 16px;color:#e8c08a;font-size:14px}
+  .nav{font-size:12.5px;color:var(--mut);margin-bottom:18px}
+  .nav a{color:#d8a86a;text-decoration:none}
+  .faq{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq b{display:block;margin-bottom:6px;color:var(--fg)}
+  .faq p{margin:0;font-size:14px;color:#b9b4aa}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .links a{font-size:12.5px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;color:#a8a39a;text-decoration:none}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="https://www.stonevast.com/">石广 StoneVast</a> / <a href="https://www.stonevast.com/earnings/">显卡收益速查</a> / 正文</p>
+  <h1>PEARL（珍珠币）是什么？</h1>
+  <p class="sub">一句话：把 AI 推理的计算变成挖矿，用显卡跑矩阵乘法来赚币</p>
+
+  <h2>一、它解决什么问题</h2>
+  <p>比特币的挖矿是反复算哈希，算出来的结果除了证明工作量，没有别的用途。PEARL 的思路是：把题目换成 AI 推理本来就要做的矩阵乘法——矿工的计算不只是"白算"，理论上可以同时服务于 AI 计算需求。</p>
+  <p>需要说明的是，这个叙事目前更多是设计目标，实际的 AI 需求规模还在早期。对挖矿的人来说，重要的是它现在确实可以用显卡挖、有真实市场价格。</p>
+
+  <h2>二、和比特币、以太坊的区别</h2>
+  <table>
+    <tr><th>对比</th><th>比特币</th><th>以太坊</th><th>PEARL</th></tr>
+    <tr><td>挖矿方式</td><td>ASIC 专用矿机</td><td>已转 PoS，不能挖</td><td>显卡（GPU）</td></tr>
+    <tr><td>计算内容</td><td>哈希</td><td>—</td><td>矩阵乘法</td></tr>
+    <tr><td>算力单位</td><td>TH/s</td><td>—</td><td>TH/s</td></tr>
+    <tr><td>普通显卡能否参与</td><td>不能</td><td>不能</td><td>能</td></tr>
+  </table>
+
+  <h2>三、怎么挖</h2>
+  <p>用 SRBMiner-MULTI，算法 <code>pearlhash</code>，常用矿池 <code>prl.kryptex.network:7048</code> 或 <code>us.pearl.herominers.com:1200</code>。</p>
+  <pre>SRBMiner-MULTI.exe --algorithm pearlhash ^
+  --pool prl.kryptex.network:7048 ^
+  --wallet 你的PRL钱包.电脑名 ^
+  --disable-cpu --gpu-off-temperature 75
+pause</pre>
+  <p>钱包地址必须是你自己的。收益直接进你的地址，不经过任何平台。</p>
+
+  <h2>四、各卡算力与收益参考</h2>
+  <table>
+    <tr><th>显卡</th><th>算力</th><th>功耗</th><th>日净收益（0.55元/度）</th></tr>
+    <tr><td>RTX 4060</td><td>66.8 TH/s</td><td>106 W</td><td>约 ¥5.6</td></tr>
+    <tr><td>RTX 4070</td><td>125.1 TH/s</td><td>180 W</td><td>约 ¥10.6</td></tr>
+    <tr><td>RTX 4070 Ti</td><td>175.2 TH/s</td><td>263 W</td><td>约 ¥16</td></tr>
+    <tr><td>RTX 4090</td><td>348.5 TH/s</td><td>415 W</td><td>约 ¥39</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--mut)">算力为公开估算值，实际因显卡体质、驱动、设置而异。</p>
+
+  <h2>五、三个必须知道的风险</h2>
+  <h3>1. 币价波动大</h3>
+  <p>PEARL 作为较新的币种，一天跌 20% 以上并不罕见。收益按当前币价估算，不构成任何承诺。</p>
+  <h3>2. 协议会调整</h3>
+  <p>例如 FP8 相关的分叉会改变不同显卡的算力表现，老卡可能受影响更大。升级前关注官方公告。</p>
+  <h3>3. 全网算力上涨</h3>
+  <p>挖的人越多，你的份额越小。今天算出来 10 元，一个月后可能只有 6 元。</p>
+
+  <h2>常见问题</h2>
+  <div class="faq"><b>PEARL 是什么币？</b><p>PEARL（珍珠币，代币符号 PRL）是一条把 AI 矩阵计算作为共识工作的公链。简单说，它把比特币的哈希计算换成了 AI 推理本来就要做的矩阵乘法，矿工用显卡完成计算并获得 PEARL 奖励。</p></div><div class="faq"><b>PEARL 用什么显卡挖？</b><p>NVIDIA RTX 30/40/50 系列都可以，用 SRBMiner-MULTI 的 pearlhash 算法。算力按 TH/s 计，RTX 4070 约 125 TH/s。AMD 显卡支持情况需查矿池和软件的最新说明。</p></div><div class="faq"><b>PEARL 挖矿有什么风险？</b><p>主要有三个：币价波动大，新币一天跌 20% 很常见；协议会调整（例如 FP8 分叉会改变算力表现）；全网算力上涨会稀释单卡收益。不要按最高币价计算长期收益。</p></div>
+
+  <div class="card big">
+    <div style="font-weight:700;font-size:16px;margin-bottom:8px">下一步</div>
+    <p style="margin:0 0 10px;font-size:14px;color:#d8d2c6">程序用官方开源原版，钱包填你自己的，收益直接进你的地址，我们不抽成、也不收软件费。</p>
+    <a class="btn p1" href="https://www.stonevast.com/mining-guide.html?node=N-B67R3E7J">下载与参数教程 →</a>
+    <a class="btn" style="border:1px solid var(--line);color:#f2efe8" href="https://www.stonevast.com/earnings/">查我的显卡每天赚多少 →</a>
+  </div>
+  <h2>相关页面</h2>
+  <div class="links">
+    <a href="https://www.stonevast.com/earnings/">25 张显卡收益速查</a>
+    <a href="https://www.stonevast.com/mining-electricity.html">电费怎么算</a>
+    <a href="https://www.stonevast.com/mining-2026.html">2026 年还能挖矿吗</a>
+    <a href="https://www.stonevast.com/mining-guide.html?node=N-B67R3E7J">挖矿参数教程</a>
+  </div>
+  <p style="margin-top:28px;font-size:12.5px;color:var(--mut)">最后更新：2026-12-04 · 数据为公开估算，实际收益以矿池显示为准</p>
+</div>
+</body>
+</html>
