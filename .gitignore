@@ -10,3 +10,6 @@ download/*.zip
 download/*.tar.gz
 gpu-coins.zip
 gpu-coins.tar.gz
+# Python 编译缓存，不进仓库
+__pycache__/
+*.pyc
