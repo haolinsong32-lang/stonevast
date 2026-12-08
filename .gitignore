@@ -5,3 +5,8 @@ assets/*
 !assets/nft-001.svg
 !assets/nft/
 !assets/monsters/
+# 大体积下载包只放服务器，不进仓库（曾导致 push 被重置）
+download/*.zip
+download/*.tar.gz
+gpu-coins.zip
+gpu-coins.tar.gz
