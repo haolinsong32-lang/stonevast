@@ -4,24 +4,24 @@
     "nameZh":  "石广挖矿收益指数",
     "definition":  "每 TH/s 显卡算力在一个自然日内的净收益（元），已扣电费",
     "source":  "stonevast.com",
-    "updated":  "2026-12-08 12:00:05 (UTC+8)",
+    "updated":  "2026-12-08 18:00:03 (UTC+8)",
     "since":  "2026-10-17",
     "days":  41,
     "gpu":  "RTX 4070 Laptop 8GB",
-    "hashrateTHs":  58.44,
+    "hashrateTHs":  58.59,
     "powerW":  85,
     "elecCnyPerKwh":  0.55,
     "metrics":  {
-                    "netDayCny":  4.53,
+                    "netDayCny":  4.54,
                     "perTHDayCny":  0.0775,
-                    "perTHDayCny7dAvg":  0.0601,
-                    "cumulativeNetCny":  39.02,
+                    "perTHDayCny7dAvg":  0.06,
+                    "cumulativeNetCny":  39.03,
                     "profitableDays":  21,
                     "lossDays":  20,
                     "winRatePct":  51.2,
-                    "breakEvenPriceUsd":  0.2779,
+                    "breakEvenPriceUsd":  0.2774,
                     "priceUsd":  1.4,
-                    "safetyMarginPct":  403.8,
+                    "safetyMarginPct":  404.7,
                     "bestDay":  {
                                     "date":  "2026-11-26",
                                     "netCny":  6.85
@@ -115,7 +115,7 @@
                    {
                        "date":  "2026-11-02",
                        "net":  -0.43,
-                       "perTH":  -0.0074
+                       "perTH":  -0.0073
                    },
                    {
                        "date":  "2026-11-03",
@@ -135,7 +135,7 @@
                    {
                        "date":  "2026-11-11",
                        "net":  -0.43,
-                       "perTH":  -0.0074
+                       "perTH":  -0.0073
                    },
                    {
                        "date":  "2026-11-12",
@@ -175,66 +175,66 @@
                    {
                        "date":  "2026-11-26",
                        "net":  6.85,
-                       "perTH":  0.1172
+                       "perTH":  0.1169
                    },
                    {
                        "date":  "2026-11-27",
                        "net":  6.04,
-                       "perTH":  0.1034
+                       "perTH":  0.1031
                    },
                    {
                        "date":  "2026-11-28",
                        "net":  5.79,
-                       "perTH":  0.0991
+                       "perTH":  0.0988
                    },
                    {
                        "date":  "2026-11-29",
                        "net":  -1.12,
-                       "perTH":  -0.0192
+                       "perTH":  -0.0191
                    },
                    {
                        "date":  "2026-11-30",
                        "net":  -1.12,
-                       "perTH":  -0.0192
+                       "perTH":  -0.0191
                    },
                    {
                        "date":  "2026-12-01",
                        "net":  -1.12,
-                       "perTH":  -0.0192
+                       "perTH":  -0.0191
                    },
                    {
                        "date":  "2026-12-02",
                        "net":  -1.12,
-                       "perTH":  -0.0192
+                       "perTH":  -0.0191
                    },
                    {
                        "date":  "2026-12-03",
                        "net":  4.35,
-                       "perTH":  0.0744
+                       "perTH":  0.0742
                    },
                    {
                        "date":  "2026-12-04",
                        "net":  5.07,
-                       "perTH":  0.0868
+                       "perTH":  0.0865
                    },
                    {
                        "date":  "2026-12-05",
                        "net":  4.51,
-                       "perTH":  0.0772
+                       "perTH":  0.077
                    },
                    {
                        "date":  "2026-12-06",
                        "net":  2.63,
-                       "perTH":  0.045
+                       "perTH":  0.0449
                    },
                    {
                        "date":  "2026-12-07",
                        "net":  4.62,
-                       "perTH":  0.0791
+                       "perTH":  0.0789
                    },
                    {
                        "date":  "2026-12-08",
-                       "net":  4.53,
+                       "net":  4.54,
                        "perTH":  0.0775
                    }
                ],
