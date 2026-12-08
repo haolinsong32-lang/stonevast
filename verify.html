@@ -375,7 +375,17 @@ fetch('/ots-anchors.json', { cache: 'no-store' }).then(function(r){ return r.jso
   var html = '<p style="margin:0 0 12px;font-size:13.5px">已锚定 <b>' + es.length + '</b> 天，最近一次：<b>' + es[es.length - 1].date + '</b></p>';
   html += '<div class="meta" style="margin:0">';
   for (var i = es.length - 1; i >= 0 && i >= es.length - 6; i--) {
-    html += '<div><small>' + es[i].date + ' · ' + es[i].count + ' 条</small><span>' + String(es[i].sha256).slice(0, 16) + '…</span></div>';
+    var hs = es[i].btcBlockHeights;
+    var tag = '';
+    if (es[i].status === 'confirmed' && hs && hs.length) {
+      var uniq = [];
+      for (var j = 0; j < hs.length; j++) { if (uniq.indexOf(hs[j]) < 0) { uniq.push(hs[j]); } }
+      var links = uniq.map(function(h){ return '<a href="https://mempool.space/block-height/' + h + '" target="_blank" rel="noopener">' + h + '</a>'; });
+      tag = ' · <b style="color:var(--ok)">已上比特币区块 ' + links.join(' / ') + '</b>';
+    } else {
+      tag = ' · 等待区块确认';
+    }
+    html += '<div><small>' + es[i].date + ' · ' + es[i].count + ' 条' + tag + '</small><span>' + String(es[i].sha256).slice(0, 16) + '…</span></div>';
   }
   html += '</div>';
   box.innerHTML = html;
