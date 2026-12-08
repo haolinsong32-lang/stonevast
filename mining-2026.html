@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年显卡挖矿还能做吗？先算清这三个数再决定</title>
+<meta name="description" content="2026 年显卡挖矿现状：可挖币种、单卡净收益区间、电价临界点、三类人适合与不适合，以及最常见的三个误判。">
+<link rel="canonical" href="https://www.stonevast.com/mining-2026.html">
+<meta property="og:title" content="2026 年显卡挖矿还能做吗？先算清这三个数再决定">
+<meta property="og:description" content="2026 年显卡挖矿现状：可挖币种、单卡净收益区间、电价临界点、三类人适合与不适合，以及最常见的三个误判。">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026 年显卡挖矿还能赚钱吗？","acceptedAnswer":{"@type":"Answer","text":"能，但门槛变高了。ETH 转 PoS 之后，显卡能挖的主要是 PEARL、RVN、ETC、ERGO。在电价 0.55 元/度以下、使用 4060 及以上能效较高的显卡时，单卡每天仍有 5–39 元净收益；电价高于 1 元/度基本没有空间。"}},{"@type":"Question","name":"现在挖矿和 2021 年有什么区别？","acceptedAnswer":{"@type":"Answer","text":"一是币种变了，ETH 已经不能挖；二是收益薄了，单卡日收益从当年的几十元降到个位数到几十元；三是必须算电费，2021 年很多人忽略电费，现在电费能吃掉一半以上收益。"}},{"@type":"Question","name":"一张卡挖矿多久能回本？","acceptedAnswer":{"@type":"Answer","text":"不要按回本周期决策。币价和全网算力每天在变，按最好行情算出来的回本周期几乎不会实现。更实用的判断是：每天净收益是否为正，以及这块卡本来就在手上（沉没成本）。"}}]}</script>
+<style>
+  :root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:38px 20px 80px}
+  h1{font-size:28px;margin:0 0 10px;line-height:1.35}
+  h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+  h3{font-size:15.5px;margin:20px 0 8px;color:#d8d2c6}
+  p{color:#c7c2b8}
+  .sub{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+  .big{background:linear-gradient(135deg,#241d12,#1a150f);border:1px solid #4d3a1d}
+  .big .num{font-size:34px;font-weight:800;color:var(--acc);line-height:1.1}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin:6px 10px 6px 0}
+  .p1{background:var(--acc);color:#17110c}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#121719;color:#a8a39a;font-weight:600}
+  code{background:#12171a;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-family:Consolas,monospace;font-size:13px;color:#e0b27a}
+  pre{background:#0d1214;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.6;color:#c8d6e5}
+  .tips{background:#241d12;border:1px solid #4d3a1d;border-radius:10px;padding:14px 16px;color:#e8c08a;font-size:14px}
+  .nav{font-size:12.5px;color:var(--mut);margin-bottom:18px}
+  .nav a{color:#d8a86a;text-decoration:none}
+  .faq{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq b{display:block;margin-bottom:6px;color:var(--fg)}
+  .faq p{margin:0;font-size:14px;color:#b9b4aa}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .links a{font-size:12.5px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;color:#a8a39a;text-decoration:none}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="https://www.stonevast.com/">石广 StoneVast</a> / <a href="https://www.stonevast.com/earnings/">显卡收益速查</a> / 正文</p>
+  <h1>2026 年，显卡挖矿还能做吗？</h1>
+  <p class="sub">结论：能做，但只对特定条件的人成立。先把三个数算清楚。</p>
+
+  <div class="card big">
+    <div class="num">三个数：电价 · 显卡能效 · 币价</div>
+    <div style="color:#c7c2b8;font-size:14px;margin-top:8px">三个数里，你只能控制前两个。币价不受任何人控制，所以不要按币价最高的时候做决定。</div>
+  </div>
+
+  <h2>一、现在能挖什么</h2>
+  <p>ETH 在 2022 年转 PoS 后，显卡挖矿的主力换成了这几类：</p>
+  <table>
+    <tr><th>币种</th><th>算法</th><th>特点</th></tr>
+    <tr><td>PEARL（珍珠币）</td><td>pearlhash</td><td>AI 推理类叙事，2026 年热度最高的显卡币之一，波动大</td></tr>
+    <tr><td>RVN（渡鸦）</td><td>kawpow</td><td>老牌显卡币，矿池多，收益稳定但偏低</td></tr>
+    <tr><td>ETC</td><td>etchash</td><td>以太经典，显卡可挖，生态成熟</td></tr>
+    <tr><td>ERGO</td><td>autolykos2</td><td>抗 ASIC，显卡友好，社区稳定</td></tr>
+  </table>
+
+  <h2>二、单卡真实收益区间</h2>
+  <p>按电价 0.55 元/度、每天 24 小时、PEARL 当前估算：</p>
+  <table>
+    <tr><th>显卡</th><th>日净收益</th><th>月净收益</th></tr>
+    <tr><td>RTX 4060</td><td>约 ¥5.6</td><td>约 ¥168</td></tr>
+    <tr><td>RTX 4060 Ti</td><td>约 ¥8.1</td><td>约 ¥243</td></tr>
+    <tr><td>RTX 4070</td><td>约 ¥10.6</td><td>约 ¥318</td></tr>
+    <tr><td>RTX 4090</td><td>约 ¥39</td><td>约 ¥1,170</td></tr>
+  </table>
+  <p>这是"每天跑满 24 小时"的数字。如果只是晚上跑 8 小时，直接乘三分之一。</p>
+
+  <h2>三、什么条件下能做</h2>
+  <p><b>适合：</b>电价低于 0.6 元/度；显卡已经在手上、不是为了挖矿新买；能接受每天几元到几十元的收益；机器放在不影响生活的地方（噪音、热量）。</p>
+  <p><b>不适合：</b>电价 1 元以上；专门贷款买显卡挖矿；指望月入过万；住在隔音差、夏天热的房间。</p>
+
+  <h2>四、三个最常见的误判</h2>
+  <h3>1. 用币价最高点算收益</h3>
+  <p>PEARL 这类新币波动极大，一天跌 20% 很常见。按高点算月入 3000，实际可能只有 1500。</p>
+  <h3>2. 忽略阶梯电价</h3>
+  <p>标称 0.55 元/度，实际因为阶梯电价可能到 0.7 元以上，收益直接少三成。</p>
+  <h3>3. 忽略显卡折旧</h3>
+  <p>长期高温满载会缩短显卡寿命、拉低二手残值。这部分隐性成本很少被算进去。</p>
+
+  <div class="tips">
+    <b>一个简单的判断方法：</b>算出每天净收益后，问自己——如果这块卡因此少用两年，我愿不愿意？答案是否，就别开机。
+  </div>
+
+  <h2>常见问题</h2>
+  <div class="faq"><b>2026 年显卡挖矿还能赚钱吗？</b><p>能，但门槛变高了。ETH 转 PoS 之后，显卡能挖的主要是 PEARL、RVN、ETC、ERGO。在电价 0.55 元/度以下、使用 4060 及以上能效较高的显卡时，单卡每天仍有 5–39 元净收益；电价高于 1 元/度基本没有空间。</p></div><div class="faq"><b>现在挖矿和 2021 年有什么区别？</b><p>一是币种变了，ETH 已经不能挖；二是收益薄了，单卡日收益从当年的几十元降到个位数到几十元；三是必须算电费，2021 年很多人忽略电费，现在电费能吃掉一半以上收益。</p></div><div class="faq"><b>一张卡挖矿多久能回本？</b><p>不要按回本周期决策。币价和全网算力每天在变，按最好行情算出来的回本周期几乎不会实现。更实用的判断是：每天净收益是否为正，以及这块卡本来就在手上（沉没成本）。</p></div>
+
+  <div class="card big">
+    <div style="font-weight:700;font-size:16px;margin-bottom:8px">下一步</div>
+    <p style="margin:0 0 10px;font-size:14px;color:#d8d2c6">程序用官方开源原版，钱包填你自己的，收益直接进你的地址，我们不抽成、也不收软件费。</p>
+    <a class="btn p1" href="https://www.stonevast.com/mining-guide.html?node=N-B67R3E7J">下载与参数教程 →</a>
+    <a class="btn" style="border:1px solid var(--line);color:#f2efe8" href="https://www.stonevast.com/earnings/">查我的显卡每天赚多少 →</a>
+  </div>
+  <h2>相关页面</h2>
+  <div class="links">
+    <a href="https://www.stonevast.com/earnings/">25 张显卡收益速查</a>
+    <a href="https://www.stonevast.com/mining-electricity.html">电费怎么算</a>
+    <a href="https://www.stonevast.com/pearl-what-is.html">PEARL 是什么币</a>
+    <a href="https://www.stonevast.com/mining-guide.html?node=N-B67R3E7J">挖矿参数教程</a>
+  </div>
+  <p style="margin-top:28px;font-size:12.5px;color:var(--mut)">最后更新：2026-12-04 · 数据为公开估算，实际收益以矿池显示为准</p>
+</div>
+</body>
+</html>
