@@ -1,0 +1,13 @@
+[Unit]
+Description=StoneVast PRL Explorer API
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /www/wwwroot/stonevast/explorer-server/explorer_api.py
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target
