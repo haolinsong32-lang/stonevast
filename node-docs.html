@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -6,7 +6,7 @@
 <meta name="description" content="StoneVast 节点工程文档：无限邀请关系、无限级减半分成资格、单次节点令牌、心跳状态、公开钱包与查询接口。分账权益不等于实际到账。">
 <title>节点接口与状态说明 · StoneVast 石广</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d1016'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="styles.css">
 <script src="./site.js" defer></script>
 <style>
   body.site-page .skip-link{position:fixed;top:8px;left:8px;z-index:20;padding:8px 12px;background:var(--acc);color:#17110c;transform:translateY(-160%)}
@@ -55,6 +55,9 @@
   </nav>
 
   <main id="main">
+    <div style="margin:0 0 18px;padding:14px 16px;border:1px solid #4d3a1d;background:#241d12;color:#f0d6b4;font-size:13px;line-height:1.9">
+      <b>2026-12 更新：卡密机制已停用。</b>现在不需要卡密、不需要手动注册。下载节点工具并运行，程序会用内置邀请码自动建立返利关系。下面保留的技术文档仅用于说明历史契约，实际以自动绑定接口为准：<code>POST /api/v1/auto-bind</code>。
+    </div>
     <header class="page-hero site-reveal">
       <div class="eyebrow">NODE ENGINEERING / 接口与状态</div>
       <h1>关系无限延伸，<span>结算只认证据</span></h1>
