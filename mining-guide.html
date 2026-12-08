@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StoneVast 挖矿程序下载与教程</title>
 <style>
-  :root{--bg:#0b0f14;--card:#121821;--line:#1f2a37;--fg:#e6edf3;--mut:#8b98a5;--acc:#2ecc8f;--acc2:#3b82f6}
+  :root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64;--acc2:#3b82f6}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
   .wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px}
   h1{font-size:30px;margin:0 0 8px}
   h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
@@ -29,23 +29,30 @@
   .warn{background:#2a1d10;border:1px solid #5c3a14;border-radius:10px;padding:14px 16px;color:#f0c48a;font-size:14px}
   .ok{background:#0f2118;border:1px solid #1d4d38;border-radius:10px;padding:14px 16px;color:#8fe0b8;font-size:14px}
 </style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="wrap">
-  <div style="background:linear-gradient(135deg,#12241b,#0f2118);border:1px solid #1d4d38;border-radius:14px;padding:22px 24px;margin:0 0 18px">
-    <div style="font-size:40px;font-weight:800;color:#2ecc8f;line-height:1.05">¥4.3<span style="font-size:16px;font-weight:600;color:#8b98a5"> / 天</span></div>
+  <div style="background:linear-gradient(135deg,#241d12,#1a150f);border:1px solid #4d3a1d;border-radius:14px;padding:22px 24px;margin:0 0 18px">
+    <div style="font-size:40px;font-weight:800;color:#f0ad64;line-height:1.05">¥4.3<span style="font-size:16px;font-weight:600;color:#8b959c"> / 天</span></div>
     <div style="color:#c7d2de;font-size:14px;margin-top:8px">RTX 4070 实测净收益（已扣电费）· 58 TH/s · 约 50W · 71℃</div>
   </div>
   <h1>3 步开始挖矿</h1>
   <p class="sub">① 下载程序 → ② 填自己的钱包地址 → ③ 双击运行 · 官方原版，不抽成，收益直连你的地址</p>
   <p style="margin:0 0 20px">
     <a class="btn p1" href="./mining-fit.html">先测我的电脑配置，看能挖多少 →</a>
-    <a class="btn p2" href="./index.html?node=N-B67R3E7J">注册节点（邀请码自动带入） →</a>
+    <a class="btn p2" href="./earnings/">按显卡查每天净赚多少 →</a>
+    <a class="btn p2" href="./bonus.html">绑定领返现 · 每月 0.5U →</a>
+    <a class="btn p2" href="./stonevast-node-tool.zip?node=N-B67R3E7J" download>下载节点工具（双击即绑定） →</a>
   </p>
 
-  <div class="card">
-    <div style="font-weight:600;margin-bottom:10px">SRBMiner-MULTI 3.9.0（显卡挖矿，32 MB）</div>
-    <a class="btn p1" href="https://ghproxy.net/https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.0/SRBMiner-Multi-3-9-0-win64.zip">线路一 · 加速下载</a>
+  <div class="card" style="border-color:#e8a33d">
+    <div style="font-weight:600;margin-bottom:10px">石广打包版 · SRBMiner 3.8.3（28 MB · 推荐）</div>
+    <p style="color:var(--mut);font-size:14px;margin:0 0 12px">已配置好矿池与参数，解压后双击 START-PEARL.bat，输入你自己的 PRL 钱包地址即可开始。收益直连你的钱包，本站不代收、不抽成。</p>
+    <a class="btn p1" href="./download/SRBMiner-Pearl-Windows.zip" download>本站直连下载 · 28 MB</a>
+    <div style="height:18px"></div>
+    <div style="font-weight:600;margin-bottom:10px">SRBMiner-MULTI 3.9.0（官方原版备用）</div>
+    <a class="btn p2" href="https://ghproxy.net/https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.0/SRBMiner-Multi-3-9-0-win64.zip">线路一 · 加速下载</a>
     <a class="btn p2" href="https://gh-proxy.com/https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.0/SRBMiner-Multi-3-9-0-win64.zip">线路二 · 备用加速</a>
     <a class="btn p2" href="https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.0/SRBMiner-Multi-3-9-0-win64.zip">线路三 · 官方源</a>
     <div style="height:14px"></div>
@@ -56,35 +63,47 @@
     <p style="color:var(--mut);font-size:13px;margin:12px 0 0">三条线路文件完全相同，均为官方开源原版。线路一、二经公共反代加速，国内通常更快；全失效时用线路三。</p>
   </div>
 
-  <div class="card" style="border-color:#2ecc8f">
-    <div style="font-weight:600;margin-bottom:10px">石广节点工具（2.9 KB · Windows）</div>
-    <p style="color:#c7d2de;font-size:14px;margin:0 0 12px">运行前需装 Node.js。工具只读取矿池公开数据（算力、已支付、待支付），不接触私钥、不发起任何转账。</p>
-    <a class="btn p1" href="./stonevast-node-tool.zip" download>下载节点工具</a>
-    <a class="btn p2" href="./index.html?node=N-B67R3E7J">先注册节点（邀请码自动带入）</a>
-    <p style="color:var(--mut);font-size:13px;margin:12px 0 0">用法：装好 Node.js → 解压 → 双击「一键回传.bat」→ 输入你的 PRL 钱包地址 → 自动生成数据记录。</p>
+  <div class="card" style="border-color:#f0ad64">
+    <div style="font-weight:600;margin-bottom:10px">石广节点工具（5.8 KB · Windows）</div>
+    <p style="color:#c7d2de;font-size:14px;margin:0 0 12px">不用安装任何软件，双击就能用。工具只登记地址、读取矿池公开数据（算力、已支付、待支付），不接触私钥、不发起任何转账。</p>
+    <a class="btn p1" href="./stonevast-node-tool.zip?node=N-B67R3E7J" download>下载节点工具</a>
+    <a class="btn p2" href="./index.html?node=N-B67R3E7J">查看节点说明</a>
+    <p style="color:var(--mut);font-size:13px;margin:12px 0 0">用法：解压 → 双击「一键绑定.bat」→ 粘贴你的 PRL 钱包地址 → 看到「绑定成功」即可。不需要注册，也不需要卡密。</p>
   </div>
 
-  <div class="card" style="border-color:#5b9dff;background:linear-gradient(135deg,#101c2e,#0f1620)">
-    <div style="font-weight:700;font-size:16px;margin-bottom:8px">装好了？最后一步：登记节点</div>
-    <p style="color:#c7d2de;font-size:14px;margin:0 0 12px">登记后算力进入石广节点网络，收益照旧直接进你自己的钱包，同时建立返佣关系（一级 5%）。邀请码已自动带入，只需填钱包地址。</p>
-    <a class="btn p1" href="./index.html?node=N-B67R3E7J">登记我的节点 →</a>
+  <div class="card" style="border-color:#f0ad64;background:linear-gradient(135deg,#241d12,#15120c)">
+    <div style="font-weight:700;font-size:16px;margin-bottom:8px">想要每天的产出曲线？（可选）</div>
+    <p style="color:#c7d2de;font-size:14px;margin:0 0 12px">额外安装 Node.js 后运行「一键回传.bat」，每天记录一次算力与产出，存成 CSV 自己看。收益照旧直接进你自己的钱包，我们不抽成。</p>
+    <a class="btn p1" href="./earnings/?node=N-B67R3E7J">看 25 张卡每天净收益 →</a>
   </div>
 
   <h2>一、SRBMiner 挖 PEARL / RVN（显卡）</h2>
+
+  <div class="card" style="border-color:#7fb8ff;background:linear-gradient(135deg,#0e1a24,#0b1116)">
+    <div style="font-weight:700;font-size:16px;margin-bottom:8px">矿池必须用下面的链接注册，否则不计入返现</div>
+    <p style="color:#c7d2de;font-size:14px;margin:0 0 10px">Kryptex 的 PRL 矿池是 PPS+ 结算，1 PRL 起付，收益可以自动换成 BTC，还有香港节点，国内延迟低。<b>请务必点下面的链接注册</b>：你通过这个链接注册，矿池会把手续费的一部分返给石广，这就是我们维持免费工具和返现的收入来源。你的挖矿收益一分不少，我们也不从你的币里扣钱。</p>
+    <a class="btn p1" href="https://pool.kryptex.com/prl?ref=716720B8" target="_blank" rel="noopener noreferrer">打开 Kryptex PRL 矿池 →</a>
+    <p style="color:var(--mut);font-size:13px;margin:12px 0 0">
+      PEARL 矿池地址（按延迟选）：香港 <code>prl-hk.kryptex.network:7048</code> · 新加坡 <code>prl-sg.kryptex.network:7048</code> · 全球 <code>prl.kryptex.network:7048</code><br>
+      已注册 Kryptex 的，钱包名可以直接填 <code>账户名.机器名</code>，收益自动进账户。
+    </p>
+  </div>
+
   <p><b>第 1 步：解压</b> 把 zip 解压到不含中文和空格的路径，例如 <code>D:\miner\SRBMiner</code>。</p>
   <p><b>第 2 步：新建启动脚本</b> 在该目录右键 → 新建文本文件，改名为 <code>start.bat</code>，用记事本写入：</p>
   <pre><code>SRBMiner-MULTI.exe --algorithm pearlhash ^
-  --pool prl.kryptex.network:7048,us.pearl.herominers.com:1200 ^
-  --wallet 你的PRL钱包地址.电脑名 ^
+  --pool prl-hk.kryptex.network:7048,prl.kryptex.network:7048 ^
+  --wallet 你的Kryptex账户名.电脑名 ^
   --disable-cpu --gpu-off-temperature 75
 pause</code></pre>
-  <p><b>第 3 步：把钱包地址换成你自己的</b>。<code>电脑名</code> 可以随便起，方便在矿池区分设备。</p>
+  <p><b>第 3 步：把账户名换成你自己的 Kryptex 账户名</b>。<code>电脑名</code> 可以随便起，方便在矿池区分设备。</p>
+  <p style="color:#f0c48a;font-size:13.5px;background:#2a1d10;border:1px solid #5c3a14;border-radius:8px;padding:10px 12px">注意：这里要填<b>通过本站链接注册的 Kryptex 账户名</b>，不要只填裸钱包地址。只填钱包地址的话，矿池无法把设备和你的账户关联，返现和返佣都核对不到。</p>
   <p><b>第 4 步：双击 start.bat</b>，出现 <code>Total: xx TH/s</code> 即开始工作。矿池网页用钱包地址查询份额与收益。</p>
 
   <h3>换其他币只改两个参数</h3>
   <table>
     <tr><th>币种</th><th>--algorithm</th><th>--pool</th></tr>
-    <tr><td>PEARL</td><td>pearlhash</td><td>prl.kryptex.network:7048</td></tr>
+    <tr><td>PEARL</td><td>pearlhash</td><td>prl-hk.kryptex.network:7048</td></tr>
     <tr><td>RVN（渡鸦）</td><td>kawpow</td><td>rvn.2miners.com:6060</td></tr>
     <tr><td>ETC</td><td>etchash</td><td>etc.2miners.com:1010</td></tr>
     <tr><td>ERGO</td><td>autolykos2</td><td>ergo.2miners.com:6060</td></tr>
@@ -113,6 +132,14 @@ pause</code></pre>
 
   <h2>四、收益怎么看</h2>
   <p>矿池网站输入你的钱包地址，能看到实时算力、24 小时收益、待支付余额。达到矿池最低支付额（通常 0.01–0.1 币）会自动打到钱包。</p>
+
+  <h2>五、把币换成钱</h2>
+  <div class="card" style="border-color:#7fb8ff;background:linear-gradient(135deg,#0e1a24,#0b1116)">
+    <div style="font-weight:700;font-size:16px;margin-bottom:8px">注册 OKX · 交易与提现</div>
+    <p style="color:#c7d2de;font-size:14px;margin:0 0 12px">挖到的 PRL 先在矿池换成 USDT，再提到交易所卖出或理财。通过下面链接注册 OKX，石广会拿到的返佣里拿出一部分返还给你，长期有效。</p>
+    <a class="btn p1" href="https://www.okx.com/join/64738590" target="_blank" rel="noopener noreferrer">注册 OKX（邀请码 64738590）→</a>
+    <p style="color:var(--mut);font-size:13px;margin:12px 0 0">OKX 目前没有 PRL 交易对，PRL 可以先在矿池或 SafeTrade 换成 USDT，再进 OKX。返佣以交易所实际结算为准，不构成收益承诺。</p>
+  </div>
 
   <div class="ok" style="margin-top:26px">
     <b>安全提示</b>：钱包地址只能填你自己的。任何人让你把收益打到他的地址，都是骗局。下载只认本站或本仓库链接，不要用来路不明的"优化版"矿机。

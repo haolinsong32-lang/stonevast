@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算力中心 · 挖矿 / 出租算力 / 购买算力 | 石广 StoneVast</title>
+<meta name="description" content="石广算力中心：显卡挖矿教程与收益表、闲置显卡出租算力、按秒购买 AI 推理算力。预授权结算，多退少补，不碰私钥。">
+<link rel="canonical" href="https://www.stonevast.com/compute.html">
+<meta property="og:title" content="石广算力中心 · 挖矿 / 出租 / 购买算力">
+<meta property="og:description" content="闲置显卡可以出租，短任务可以按秒买算力。只接合法 AI 负载。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0d'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0a0b0d;--bg2:#101318;--card:#12151a;--line:#22272e;--fg:#f5f3ee;--sub:#8f959e;--acc:#f0ad64;--ok:#8fe0b8;--content:1000px;--font:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--content);margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(10,11,13,.86);backdrop-filter:blur(14px)}
+  .navin{display:flex;align-items:center;gap:24px;height:62px}
+  .logo{font-weight:800;font-size:16px;letter-spacing:-.02em}
+  .logo b{color:var(--acc)}
+  .links{display:flex;gap:20px;margin-left:auto;font-size:13.5px;color:var(--sub)}
+  .links a:hover{color:var(--fg)}
+  .navcta{background:var(--acc);color:#17110c;font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:9px}
+  header{padding:56px 0 40px}
+  .eyebrow{font:600 11px/1 var(--font);letter-spacing:.24em;color:var(--acc);text-transform:uppercase}
+  h1{margin:16px 0 0;font-size:clamp(32px,5.2vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1.08}
+  .sub{margin:16px 0 0;color:var(--sub);font-size:15px;max-width:640px}
+  main{padding:0 0 80px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin:18px 0;display:grid;grid-template-columns:64px 1fr auto;gap:22px;align-items:center}
+  .card .icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;background:#1a1f26;color:var(--acc);border:1px solid #2b333d}
+  .card h2{margin:0 0 6px;font-size:20px}
+  .card p{margin:0;color:var(--sub);font-size:14px;line-height:1.75}
+  .card .tagline{display:inline-block;margin-top:8px;font-size:12px;color:var(--ok);background:#13231a;border:1px solid #234a35;border-radius:6px;padding:2px 8px}
+  .card .btn{white-space:nowrap;padding:13px 22px;border-radius:11px;font-weight:700;font-size:14.5px;background:var(--acc);color:#17110c}
+  .card .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  .sec{margin-top:38px}
+  .sec h3{font-size:20px;margin:0 0 14px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .step b{display:block;color:var(--acc);font-size:12px;letter-spacing:.18em;margin-bottom:8px}
+  .step span{font-size:14px;color:var(--sub);line-height:1.7}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th{text-align:left;color:var(--sub);font-weight:500;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}
+  td{padding:14px 16px;border-bottom:1px solid #1a1f26}
+  tr:last-child td{border-bottom:none}
+  .note{margin-top:26px;padding:18px 20px;border:1px solid #3a2f1d;background:#171308;border-radius:12px;color:#c9b48a;font-size:13px;line-height:1.9}
+  .foot-links{margin-top:34px;display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--sub)}
+  .foot-links a:hover{color:var(--fg)}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--sub);font-size:12.5px}
+  @media(max-width:860px){
+    .links{display:none}
+    .card{grid-template-columns:1fr;gap:14px}
+    .card .btn{width:100%;text-align:center}
+    .grid4{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){.grid4{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav>
+  <div class="wrap navin">
+    <a class="logo" href="/">STONEVAST <b>石广</b></a>
+    <div class="links">
+      <a href="/explorer/">区块浏览器</a>
+      <a href="/earnings/">收益表</a>
+      <a href="/mining-guide.html">教程</a>
+      <a href="/pools.html">矿池</a>
+      <a href="/compute.html" style="color:var(--fg)">算力中心</a>
+      <a href="/official.html">官方入口</a>
+      <a href="/bonus.html">返现</a>
+    </div>
+    <a class="navcta" href="/compute-demand.html">买算力</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Compute Hub · 算力中心</div>
+    <h1>显卡不该闲着，<br>算力应该流动起来。</h1>
+    <p class="sub">从一张 RTX 3060 到整间机房：继续挖矿、把空闲算力租出去、短任务按秒买算力。3060–5090 与 AMD 都能接入，先跑分、再定价、按秒结算。</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <figure class="unit-band">
+      <img src="assets/mech-bust.jpg" alt="石广算力单元 SV-01：白瓷护甲、钛金关节与琥珀金走线的工业设计胸像" width="2560" height="1440" loading="eager" decoding="async">
+      <figcaption><span>[ SV-UNIT 01 ] 算力单元 · 工业设计参考</span><span>白瓷护甲 / 钛金关节 / 37 处可维护节点</span></figcaption>
+    </figure>
+
+    <div class="card">
+      <div class="icon">01</div>
+      <div>
+        <h2>挖矿 · 继续用显卡赚钱</h2>
+        <p>Pearl（PRL）等币种的教程、矿池比价、25 张显卡的每日净收益，都在这里。按你家的电价算清楚再决定。</p>
+        <span class="tagline">教程 · 矿池费率 · 收益表</span>
+      </div>
+      <a class="btn ghost" href="/mining-guide.html">看挖矿教程 →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">02</div>
+      <div>
+        <h2>出租算力 · 把空闲时间变成收入</h2>
+        <p>RTX 3060 到 5090、NVIDIA 和 AMD 都收。单卡、整机、机房都能接，空闲时接 AI 推理任务，按小时或按秒计费。可中断档价格更低，适合批处理。</p>
+        <span class="tagline">3060–5090 全收 · 按秒计费 · 可中断档</span>
+      </div>
+      <a class="btn" href="/compute-supply.html">登记我的显卡 →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">03</div>
+      <div>
+        <h2>购买算力 · 短任务不用买整月</h2>
+        <p>出图、语音转写、7B–14B 推理、轻量微调，按秒计费。先预授权、结束按实际用量结算，多退少补；任务失败不收费。</p>
+        <span class="tagline">预授权结算 · 失败退款 · 标准镜像</span>
+      </div>
+      <a class="btn" href="/compute-demand.html">提交算力需求 →</a>
+    </div>
+
+    <div class="sec">
+      <h3>怎么运转</h3>
+      <div class="grid4">
+        <div class="step"><b>STEP 1</b><span>登记节点（3060 到 5090 都收）或提交任务，写明显卡、显存、时长和预算。</span></div>
+        <div class="step"><b>STEP 2</b><span>节点跑分与验收，确认可用率和计费口径。</span></div>
+        <div class="step"><b>STEP 3</b><span>调度器按价格、显存、信誉分匹配，高优先级任务可抢占可中断任务。</span></div>
+        <div class="step"><b>STEP 4</b><span>按秒结算，预授权多退少补，失败全额退款。</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>支持哪些显卡</h3>
+      <table>
+        <thead><tr><th>档位</th><th>常见型号</th><th>适合</th></tr></thead>
+        <tbody>
+          <tr><td>入门</td><td>RTX 3060 / 4060 / 5060 / 5070</td><td>出图、转写、小模型推理</td></tr>
+          <tr><td>主流</td><td>RTX 3080 / 4070 / 4080 / 5070 Ti / 5080</td><td>7B–14B 推理、批量处理</td></tr>
+          <tr><td>高端</td><td>RTX 3090 / 4090 / 5090</td><td>大模型推理、微调、长任务</td></tr>
+          <tr><td>专业 / 其他</td><td>A4000 / A5000 / L40S、RX 7900 XTX 等</td><td>跑分验收后定价</td></tr>
+        </tbody>
+      </table>
+      <p class="sub" style="margin-top:10px;font-size:13px">8G 显存以上优先；所有卡先跑分再定价，跑分与可用率公开可查。单卡、整机、机房都可以接入。</p>
+    </div>
+
+    <div class="sec">
+      <h3>价格与档位</h3>
+      <table>
+        <thead><tr><th>档位</th><th>适合</th><th>计费</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>可中断档</td><td>批处理、出图、离线任务</td><td>最低价</td><td>可能被更高优先级任务抢占，被抢占不收费</td></tr>
+          <tr><td>标准档</td><td>常规推理、转写</td><td>按秒</td><td>任务开始计费，结束按实际用量结算</td></tr>
+          <tr><td>独占档</td><td>需要稳定算力的任务</td><td>按小时</td><td>整卡独占，适合长任务与微调</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h3>常见问题</h3>
+      <div class="grid4">
+        <div class="step"><b>只有一张 3060 能接吗？</b><span>能。8G 显存以上优先，单卡也可以登记，跑分后给档位和价格。</span></div>
+        <div class="step"><b>会被拿去挖矿吗？</b><span>不会。只接合法 AI 推理，节点签用途承诺，异常负载即时下线。</span></div>
+        <div class="step"><b>怎么结算？</b><span>先预授权冻结，按秒计费，结束多退少补；平台原因失败全额退款。</span></div>
+        <div class="step"><b>没有显卡能买吗？</b><span>可以。提交任务需求，按显存、时长和时段报价，附测试额度。</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>推荐有奖</h3>
+      <p class="desc">推荐客户成交，返服务费 10%；推荐节点上架，返首月租金 10%。按月人工核对发放，不承诺收益。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <input id="refLink" readonly value="https://www.stonevast.com/compute.html?ref=你的名字" style="flex:1;min-width:260px;background:#0e1116;border:1px solid var(--line);border-radius:9px;color:var(--fg);padding:11px 12px;font-size:13px" />
+        <button type="button" onclick="copyRef()" style="background:var(--acc);color:#17110c;border:none;border-radius:9px;padding:11px 16px;font-weight:700;font-size:13px;cursor:pointer">复制链接</button>
+      </div>
+      <p class="desc" style="margin-top:10px;font-size:12.5px">把链接里的「你的名字」换成你的昵称或编号；客户通过链接提交需求时，系统会记录推荐人。</p>
+    </div>
+
+    <div class="sec">
+      <h3>付款与结算</h3>
+      <div class="grid4">
+        <div class="step"><b>STEP 1</b><span>提交需求，我们按显存、时长和时段报价，并给测试额度。</span></div>
+        <div class="step"><b>STEP 2</b><span>确认报价后预充值：企业走对公转账，个人用商家收款码。</span></div>
+        <div class="step"><b>STEP 3</b><span>任务按秒扣费，预授权多退少补；平台原因失败全额退款。</span></div>
+        <div class="step"><b>STEP 4</b><span>月结开票：企业专票或普票，个人提供电子收据。</span></div>
+      </div>
+      <p class="sub" style="margin-top:10px;font-size:13px">平台只收技术服务费，不代收代付供给端资金，避免二清风险；也不做任何币相关结算。 <a href="/compute-payment.html" style="color:var(--acc)">查看付款方式 →</a></p>
+    </div>
+
+    <div class="note">
+      <strong>合规说明：</strong>算力池只承接合法的 AI 推理与计算任务，不承载虚拟货币挖矿、代理、跨境数据外传等负载。出租节点需提供硬件来源说明并签署用途承诺；我们保留对异常负载即时下线的权利。
+    </div>
+
+    <div class="foot-links">
+      <a href="/compute-supply.html">出租算力登记</a>
+      <a href="/compute-demand.html">购买算力需求</a>
+      <a href="/pools.html">矿池比价</a>
+      <a href="/earnings/">25 卡收益表</a>
+      <a href="/join.html">返佣入口</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">石广 StoneVast · 挖矿与算力入口整理 · 收益不经过我们，不碰私钥</div>
+</footer>
+<script>
+const urlRef = new URLSearchParams(location.search).get('ref');
+if (urlRef) localStorage.setItem('sv_ref', urlRef);
+const REF = urlRef || localStorage.getItem('sv_ref') || '';
+if (REF) {
+  document.querySelectorAll('a[href="/compute-supply.html"],a[href="/compute-demand.html"]').forEach(a => {
+    a.href += (a.href.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(REF);
+  });
+  const el = document.getElementById('refLink');
+  if (el) el.value = 'https://www.stonevast.com/compute.html?ref=' + encodeURIComponent(REF);
+}
+function copyRef() {
+  const el = document.getElementById('refLink');
+  if (!el) return;
+  el.select();
+  el.setSelectionRange(0, 99999);
+  try { navigator.clipboard.writeText(el.value); alert('推荐链接已复制'); }
+  catch (e) { document.execCommand('copy'); alert('推荐链接已复制'); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>显卡挖矿电费怎么算？一张表看懂 25 张卡每天电费与净收益（2026）</title>
+<meta name="description" content="电费公式、25 张 RTX 显卡的日耗电与日电费对照表、盈亏平衡电价、阶梯电价影响。按 0.55 元/度计算，附每张卡的净收益。">
+<link rel="canonical" href="https://www.stonevast.com/mining-electricity.html">
+<meta property="og:title" content="显卡挖矿电费怎么算？一张表看懂 25 张卡每天电费与净收益（2026）">
+<meta property="og:description" content="电费公式、25 张 RTX 显卡的日耗电与日电费对照表、盈亏平衡电价、阶梯电价影响。按 0.55 元/度计算，附每张卡的净收益。">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"挖矿电费怎么算？","acceptedAnswer":{"@type":"Answer","text":"电费 = 显卡功耗(W) ÷ 1000 × 24 小时 × 电价(元/度)。例如 RTX 4070 功耗 180W，24 小时耗电 4.32 度，按 0.55 元/度计算，每天电费约 2.38 元。"}},{"@type":"Question","name":"阶梯电价会怎么影响挖矿？","acceptedAnswer":{"@type":"Answer","text":"居民阶梯电价通常分三档，月用电量超一档后单价上涨。一张 180W 的卡全天运行每月约 130 度，加上家里正常用电，很容易进入第二档甚至第三档，实际单价会比标称更高。"}},{"@type":"Question","name":"电价多少以下挖矿才划算？","acceptedAnswer":{"@type":"Answer","text":"取决于显卡能效和币价。以 RTX 4070 挖 PEARL 为例，盈亏平衡电价约 5.4 元/度；但更实用的标准是净收益能覆盖设备折旧，一般建议电价低于 0.6 元/度再考虑。"}}]}</script>
+<style>
+  :root{--bg:#080a0c;--card:#0f1418;--line:#242a2f;--fg:#f2efe8;--mut:#8b959c;--acc:#f0ad64}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:38px 20px 80px}
+  h1{font-size:28px;margin:0 0 10px;line-height:1.35}
+  h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--acc)}
+  h3{font-size:15.5px;margin:20px 0 8px;color:#d8d2c6}
+  p{color:#c7c2b8}
+  .sub{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+  .big{background:linear-gradient(135deg,#241d12,#1a150f);border:1px solid #4d3a1d}
+  .big .num{font-size:34px;font-weight:800;color:var(--acc);line-height:1.1}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin:6px 10px 6px 0}
+  .p1{background:var(--acc);color:#17110c}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#121719;color:#a8a39a;font-weight:600}
+  code{background:#12171a;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-family:Consolas,monospace;font-size:13px;color:#e0b27a}
+  pre{background:#0d1214;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.6;color:#c8d6e5}
+  .tips{background:#241d12;border:1px solid #4d3a1d;border-radius:10px;padding:14px 16px;color:#e8c08a;font-size:14px}
+  .nav{font-size:12.5px;color:var(--mut);margin-bottom:18px}
+  .nav a{color:#d8a86a;text-decoration:none}
+  .faq{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq b{display:block;margin-bottom:6px;color:var(--fg)}
+  .faq p{margin:0;font-size:14px;color:#b9b4aa}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .links a{font-size:12.5px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;color:#a8a39a;text-decoration:none}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="https://www.stonevast.com/">石广 StoneVast</a> / <a href="https://www.stonevast.com/earnings/">显卡收益速查</a> / 正文</p>
+  <h1>显卡挖矿电费怎么算？</h1>
+  <p class="sub">一个公式 + 一张表，先把电费算清楚，再谈赚不赚钱</p>
+
+  <div class="card big">
+    <div class="num">电费 = 功耗 ÷ 1000 × 24 × 电价</div>
+    <div style="color:#c7c2b8;font-size:14px;margin-top:8px">功耗填显卡的整卡功耗（W），电价填你家电费单上的单价（元/度）。</div>
+  </div>
+
+  <h2>第一步：算出每天的耗电量</h2>
+  <p>显卡标称的 180W、250W 指的是满载功耗。挖矿时显卡基本满载，所以直接按标称值算最接近实际。</p>
+  <p>RTX 4070 功耗 180W，一天 24 小时：<code>180 ÷ 1000 × 24 = 4.32 度</code></p>
+  <p>注意整机功耗还要加上 CPU、主板、风扇，通常再多 50–80W。上面 4.32 度只算显卡本身。</p>
+
+  <h2>第二步：乘电价</h2>
+  <p>按 0.55 元/度：<code>4.32 × 0.55 ≈ 2.38 元/天</code></p>
+  <p>按 0.85 元/度（部分公寓、商铺）：<code>4.32 × 0.85 ≈ 3.67 元/天</code></p>
+
+  <h2>25 张显卡：日耗电、日电费、净收益、盈亏平衡电价</h2>
+  <p style="font-size:13.5px;color:var(--mut)">净收益按 PEARL 当前估算、电价 0.55 元/度、每天 24 小时计算。盈亏平衡电价 = 每天挖出金额 ÷ 每天耗电度数，高于这个电价就是亏。</p>
+  <table>
+    <tr><th>显卡</th><th>功耗</th><th>日耗电</th><th>日电费</th><th>日净收益</th><th>盈亏平衡电价</th></tr>
+    <tr><td><a href="../earnings/rtx-3050.html" style="color:#d8a86a;text-decoration:none">RTX 3050</a></td><td>119 W</td><td>2.86</td><td>¥1.57</td><td>¥2.0</td><td>¥1.26</td></tr><tr><td><a href="../earnings/rtx-3060.html" style="color:#d8a86a;text-decoration:none">RTX 3060</a></td><td>155 W</td><td>3.72</td><td>¥2.05</td><td>¥3.7</td><td>¥1.55</td></tr><tr><td><a href="../earnings/rtx-3060-ti.html" style="color:#d8a86a;text-decoration:none">RTX 3060 Ti</a></td><td>160 W</td><td>3.84</td><td>¥2.11</td><td>¥5.8</td><td>¥2.06</td></tr><tr><td><a href="../earnings/rtx-3070.html" style="color:#d8a86a;text-decoration:none">RTX 3070</a></td><td>201 W</td><td>4.82</td><td>¥2.65</td><td>¥6.2</td><td>¥1.84</td></tr><tr><td><a href="../earnings/rtx-3070-ti.html" style="color:#d8a86a;text-decoration:none">RTX 3070 Ti</a></td><td>265 W</td><td>6.36</td><td>¥3.50</td><td>¥6.8</td><td>¥1.62</td></tr><tr><td><a href="../earnings/rtx-3080.html" style="color:#d8a86a;text-decoration:none">RTX 3080</a></td><td>293 W</td><td>7.03</td><td>¥3.87</td><td>¥8.9</td><td>¥1.81</td></tr><tr><td><a href="../earnings/rtx-3080-ti.html" style="color:#d8a86a;text-decoration:none">RTX 3080 Ti</a></td><td>320 W</td><td>7.68</td><td>¥4.22</td><td>¥8.3</td><td>¥1.63</td></tr><tr><td><a href="../earnings/rtx-3090.html" style="color:#d8a86a;text-decoration:none">RTX 3090</a></td><td>320 W</td><td>7.68</td><td>¥4.22</td><td>¥10.9</td><td>¥1.97</td></tr><tr><td><a href="../earnings/rtx-3090-ti.html" style="color:#d8a86a;text-decoration:none">RTX 3090 Ti</a></td><td>412 W</td><td>9.89</td><td>¥5.44</td><td>¥12.1</td><td>¥1.77</td></tr><tr><td><a href="../earnings/rtx-4060.html" style="color:#d8a86a;text-decoration:none">RTX 4060</a></td><td>106 W</td><td>2.54</td><td>¥1.40</td><td>¥5.6</td><td>¥2.74</td></tr><tr><td><a href="../earnings/rtx-4060-ti.html" style="color:#d8a86a;text-decoration:none">RTX 4060 Ti</a></td><td>148 W</td><td>3.55</td><td>¥1.95</td><td>¥8.1</td><td>¥2.84</td></tr><tr><td><a href="../earnings/rtx-4070.html" style="color:#d8a86a;text-decoration:none">RTX 4070</a></td><td>180 W</td><td>4.32</td><td>¥2.38</td><td>¥10.6</td><td>¥3.00</td></tr><tr><td><a href="../earnings/rtx-4070-super.html" style="color:#d8a86a;text-decoration:none">RTX 4070 Super</a></td><td>203 W</td><td>4.87</td><td>¥2.68</td><td>¥12.9</td><td>¥3.20</td></tr><tr><td><a href="../earnings/rtx-4070-ti.html" style="color:#d8a86a;text-decoration:none">RTX 4070 Ti</a></td><td>263 W</td><td>6.31</td><td>¥3.47</td><td>¥14.8</td><td>¥2.89</td></tr><tr><td><a href="../earnings/rtx-4070-ti-super.html" style="color:#d8a86a;text-decoration:none">RTX 4070 Ti Super</a></td><td>263 W</td><td>6.31</td><td>¥3.47</td><td>¥16.0</td><td>¥3.08</td></tr><tr><td><a href="../earnings/rtx-4080.html" style="color:#d8a86a;text-decoration:none">RTX 4080</a></td><td>295 W</td><td>7.08</td><td>¥3.89</td><td>¥18.7</td><td>¥3.19</td></tr><tr><td><a href="../earnings/rtx-4080-super.html" style="color:#d8a86a;text-decoration:none">RTX 4080 Super</a></td><td>295 W</td><td>7.08</td><td>¥3.89</td><td>¥19.6</td><td>¥3.32</td></tr><tr><td><a href="../earnings/rtx-4090.html" style="color:#d8a86a;text-decoration:none">RTX 4090</a></td><td>415 W</td><td>9.96</td><td>¥5.48</td><td>¥30.8</td><td>¥3.64</td></tr><tr><td><a href="../earnings/rtx-5050.html" style="color:#d8a86a;text-decoration:none">RTX 5050</a></td><td>119 W</td><td>2.86</td><td>¥1.57</td><td>¥4.4</td><td>¥2.10</td></tr><tr><td><a href="../earnings/rtx-5060.html" style="color:#d8a86a;text-decoration:none">RTX 5060</a></td><td>133 W</td><td>3.19</td><td>¥1.76</td><td>¥7.4</td><td>¥2.86</td></tr><tr><td><a href="../earnings/rtx-5060-ti.html" style="color:#d8a86a;text-decoration:none">RTX 5060 Ti</a></td><td>147 W</td><td>3.53</td><td>¥1.94</td><td>¥9.6</td><td>¥3.27</td></tr><tr><td><a href="../earnings/rtx-5070.html" style="color:#d8a86a;text-decoration:none">RTX 5070</a></td><td>230 W</td><td>5.52</td><td>¥3.04</td><td>¥13.0</td><td>¥2.91</td></tr><tr><td><a href="../earnings/rtx-5070-ti.html" style="color:#d8a86a;text-decoration:none">RTX 5070 Ti</a></td><td>276 W</td><td>6.62</td><td>¥3.64</td><td>¥19.4</td><td>¥3.48</td></tr><tr><td><a href="../earnings/rtx-5080.html" style="color:#d8a86a;text-decoration:none">RTX 5080</a></td><td>331 W</td><td>7.94</td><td>¥4.37</td><td>¥22.8</td><td>¥3.41</td></tr><tr><td><a href="../earnings/rtx-5090.html" style="color:#d8a86a;text-decoration:none">RTX 5090</a></td><td>528 W</td><td>12.67</td><td>¥6.97</td><td>¥44.4</td><td>¥4.05</td></tr>
+  </table>
+
+  <h2>第三步：别忽略阶梯电价</h2>
+  <div class="tips">
+    <b>这是最容易算错的地方。</b>一张 180W 的卡全天运行，一个月约 130 度。加上家里正常用电 200–300 度，很容易进入第二档甚至第三档，实际单价会比你以为的高 0.05–0.3 元/度。按整月用电量重新算一遍，再决定要不要开机。
+  </div>
+
+  <h2>怎么查自己的真实电价</h2>
+  <p>三个地方：电费账单上的"单价"或"电度电价"；国家电网 App 的用电明细；或者用上月总电费 ÷ 总用电量算出平均数。不要用网上默认的 0.1 美元，那是海外电价。</p>
+
+  <h2>常见问题</h2>
+  <div class="faq"><b>挖矿电费怎么算？</b><p>电费 = 显卡功耗(W) ÷ 1000 × 24 小时 × 电价(元/度)。例如 RTX 4070 功耗 180W，24 小时耗电 4.32 度，按 0.55 元/度计算，每天电费约 2.38 元。</p></div><div class="faq"><b>阶梯电价会怎么影响挖矿？</b><p>居民阶梯电价通常分三档，月用电量超一档后单价上涨。一张 180W 的卡全天运行每月约 130 度，加上家里正常用电，很容易进入第二档甚至第三档，实际单价会比标称更高。</p></div><div class="faq"><b>电价多少以下挖矿才划算？</b><p>取决于显卡能效和币价。以 RTX 4070 挖 PEARL 为例，盈亏平衡电价约 5.4 元/度；但更实用的标准是净收益能覆盖设备折旧，一般建议电价低于 0.6 元/度再考虑。</p></div>
+
+  <div class="card big">
+    <div style="font-weight:700;font-size:16px;margin-bottom:8px">下一步</div>
+    <p style="margin:0 0 10px;font-size:14px;color:#d8d2c6">程序用官方开源原版，钱包填你自己的，收益直接进你的地址，我们不抽成、也不收软件费。</p>
+    <a class="btn p1" href="https://www.stonevast.com/mining-guide.html?node=N-B67R3E7J">下载与参数教程 →</a>
+    <a class="btn" style="border:1px solid var(--line);color:#f2efe8" href="https://www.stonevast.com/earnings/">查我的显卡每天赚多少 →</a>
+  </div>
+  <h2>相关页面</h2>
+  <div class="links">
+    <a href="https://www.stonevast.com/earnings/">25 张显卡收益速查</a>
+    <a href="https://www.stonevast.com/mining-2026.html">2026 年还能挖矿吗</a>
+    <a href="https://www.stonevast.com/pearl-what-is.html">PEARL 是什么币</a>
+    <a href="https://www.stonevast.com/mining-guide.html?node=N-B67R3E7J">挖矿参数教程</a>
+  </div>
+  <p style="margin-top:28px;font-size:12.5px;color:var(--mut)">最后更新：2026-12-04 · 数据为公开估算，实际收益以矿池显示为准</p>
+</div>
+</body>
+</html>
