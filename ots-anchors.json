@@ -1,0 +1,28 @@
+{
+  "note": "逐日把账本 SHA256 锚定进比特币区块链的公开记录（OpenTimestamps）。任何人可用 ots verify 独立验证某日账本在当日之前已存在。",
+  "calendars": [
+    "https://a.pool.opentimestamps.org",
+    "https://b.pool.opentimestamps.org",
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://finney.calendar.eternitywall.com"
+  ],
+  "entries": [
+    {
+      "date": "2026-12-08",
+      "sha256": "752f7084355447e2a8ac5d973bb8bf2e5c68b4b97f5676f21b7d8808fcef6e5a",
+      "chainHead": "9e9cc7fd41725428147150929ec598f4",
+      "count": 41,
+      "calendars": [
+        "https://a.pool.opentimestamps.org",
+        "https://b.pool.opentimestamps.org",
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://finney.calendar.eternitywall.com"
+      ],
+      "proofBytes": 843,
+      "proofBase64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIdS9whDVUR+KorF2XO7i/LlxotLl/VnbyG32ICPzvblr/8BAJxeTGkYYDhqeCKuKSjU8SCPAgpwk/bTSOVHPtfhXL/sGOVkaX65EMzGx3SLvAKI+cO2UI8SAe9TVmZEzQNH/eFKFrcGGY+IdB7CPzFMc6K7tIKAwGugjxICdGAy3qbboFWYtAnzM1ntcc3hl45DUS+ZpE3X7QHwT2CPAg7vLonCv4MpbQ/yzFAbLBWkSUIC2m19j6jezVFXKjzEQI8QRrF7eb8AgB+E9tClpHaQCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbf/wCGjKXyqOFzNFCPAQq7Q9/l5DZzB6S0XiiCCsbwjwIJ0/ebg0+4G1sS+nLvobNd9L2RnjFNGvKNRPTMfDsDGDCPEgxnKXds2Nbtkrooj/rhKSjbz/vUXhEff2MR83FgK2RV8I8QRrF7eX8AgVCG6lOhzMJACD3+MNLvkMji4taHR0cHM6Ly9hbGljZS5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn//AIrwYzGAmiTfkI8BBZtzz0h+h/RDc01RzWZV/aCPEgHtSY0sHVzL+G0QsW+XO+18Wc/+Y3cqyUrzfWwW/kbXMI8SD7C4xcs7QLbJ4ciqf7t79/79cVsXDPHSB80/mlXeZ1owjxBGsXt5rwCCMrbIdCzctFAIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmfwCLkSDQicYGtzCPAQkgFyAHaHqP84LpU1/xEr2gjxIKCe0aUCl/sEfWWZpRkeUD/XazHM9LcqHSTarYl6ncsJCPEgmDg8fURXHmT2ZtU6O86jy7Ek8XzeupAqYVt6rw44XZwI8CDyXwc51UOJ7PoH1yY15Kk3GVKId3Uu0seO77j06JMn/wjxBGsXt5jwCEyjYmtRYdopAIPf4w0u+QyOLCtodHRwczovL2JvYi5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn",
+      "status": "submitted",
+      "note": "已获日历回执，等待比特币区块确认（通常数小时）。确认后可 ots verify 校验。"
+    }
+  ],
+  "updated": "2026-12-08 15:54:04"
+}
