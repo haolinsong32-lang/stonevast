@@ -32,6 +32,7 @@
   全网难度与单位收益历史：https://www.stonevast.com/pearl-network-history.json（逐日累积，长期序列）
 - 审计链验证器：https://www.stonevast.com/verify.html
   纯浏览器本地重算 SHA256 账本哈希链，不上传数据。任何人可用它独立核验本站逐日净收益未被修改。
+  核验通过后可在本机一键生成带链头哈希的核验证书（SVG），可下载、可贴到社交平台；证书必须指回一份可验证的账本，因此不能凭空伪造。
   开放格式说明也在该页，其他矿工可用同一份格式公开自己的账本（Open Miner Ledger）。
 
 ## 页面地图
@@ -39,7 +40,7 @@
 - [首页](https://www.stonevast.com/)：项目说明与最新实时数据
 - [收益指数 SPI](https://www.stonevast.com/spi.html)：每 TH/s 日净收益、7 日均线、关机价与安全边际，含 41 天曲线
 - [PearlMeter 可行性仪表](https://www.stonevast.com/pearl-meter.html)：选显卡填电价，现算今天盈亏与关机电价
-- [审计链验证器](https://www.stonevast.com/verify.html)：本地重算哈希链，核验账本未被篡改；附开放格式规范
+- [审计链验证器](https://www.stonevast.com/verify.html)：本地重算哈希链，核验账本未被篡改；核验通过可生成本机核验证书；附开放格式规范
 - [PEARL 是什么](https://www.stonevast.com/pearl-what-is.html)：币种原理、与比特币的区别、显卡与软件选择、风险说明
 - [挖矿收益计算器](https://www.stonevast.com/calculator.html)：按显卡型号、电价、币价估算净收益
 - [Pearl 计算器](https://www.stonevast.com/pearl-calculator.html)：PEARL 专用收益测算
