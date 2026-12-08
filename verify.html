@@ -77,6 +77,16 @@
   <div id="out">
     <div id="res"></div>
     <div class="meta" id="meta"></div>
+    <div id="certBox" style="display:none">
+      <h3 style="margin-top:22px">核验通过 → 生成证书</h3>
+      <p style="font-size:13.5px;color:var(--mut);margin:0 0 12px">证书在你本机生成，内容就是刚才算出的链头哈希。别人拿到证书后，用同一页面复核原始账本就能对上——证书本身不能凭空伪造，因为它必须指回一份可验证的账本。</p>
+      <div id="certPreview" style="background:#0b1013;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;overflow:auto"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="dlCert">下载证书（SVG）</button>
+        <button class="btn" id="cpProof" style="background:#242a2f;color:#e0b27a">复制核验凭证</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--mut);margin-top:10px" id="certTip"></p>
+    </div>
   </div>
 
   <h2>格式说明（开源）</h2>
@@ -186,6 +196,7 @@ function show(ok, title, detail, meta){
   resEl.className = 'res ' + (ok ? 'ok' : 'bad');
   resEl.innerHTML = '<b>' + title + '</b>' + detail;
   metaEl.innerHTML = '';
+  document.getElementById('certBox').style.display = 'none';
   if (meta) {
     for (var k = 0; k < meta.length; k++) {
       metaEl.innerHTML += '<div><small>' + meta[k][0] + '</small><span>' + meta[k][1] + '</span></div>';
@@ -245,6 +256,69 @@ async function verify(raw){
   show(true, '链条完整，未被篡改',
     '全部 ' + links.length + ' 条记录逐条重算通过，且与声明的链头一致。<br>这条账本从第一条到现在没有被修改过。',
     meta);
+  buildCert({
+    count: links.length,
+    first: links[0].date,
+    last: links[links.length - 1].date,
+    head: prev,
+    total: total
+  });
+}
+
+var lastCert = null;
+
+function buildCert(info){
+  lastCert = info;
+  var headShort = info.head.slice(0, 32);
+  var totalTxt = (info.total >= 0 ? '+' : '−') + '¥' + Math.abs(info.total).toFixed(2);
+  var svg =
+'<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">' +
+'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0" stop-color="#141a1f"/><stop offset="1" stop-color="#0a0e11"/></linearGradient></defs>' +
+'<rect width="760" height="300" fill="url(#g)"/>' +
+'<rect x="1" y="1" width="758" height="298" fill="none" stroke="#e8a33d" stroke-width="2" opacity=".55"/>' +
+'<rect x="14" y="14" width="732" height="272" fill="none" stroke="#242a2f" stroke-width="1"/>' +
+'<text x="40" y="60" font-family="Inter,Segoe UI,sans-serif" font-size="13" letter-spacing="4" fill="#e8a33d">OPEN MINER LEDGER</text>' +
+'<text x="40" y="100" font-family="Inter,Segoe UI,PingFang SC,sans-serif" font-size="27" font-weight="700" fill="#f2efe8">账本核验通过</text>' +
+'<text x="40" y="128" font-family="Inter,Segoe UI,PingFang SC,sans-serif" font-size="13" fill="#8b959c">SHA256 逐条重算一致 · 链头未被篡改</text>' +
+'<line x1="40" y1="146" x2="720" y2="146" stroke="#242a2f"/>' +
+'<text x="40" y="176" font-family="Inter,sans-serif" font-size="11" letter-spacing="2" fill="#6f7a82">RECORDS</text>' +
+'<text x="40" y="203" font-family="Consolas,monospace" font-size="19" fill="#f2efe8">' + info.count + ' 条</text>' +
+'<text x="220" y="176" font-family="Inter,sans-serif" font-size="11" letter-spacing="2" fill="#6f7a82">PERIOD</text>' +
+'<text x="220" y="203" font-family="Consolas,monospace" font-size="15" fill="#f2efe8">' + info.first + ' → ' + info.last + '</text>' +
+'<text x="500" y="176" font-family="Inter,sans-serif" font-size="11" letter-spacing="2" fill="#6f7a82">NET TOTAL</text>' +
+'<text x="500" y="203" font-family="Consolas,monospace" font-size="19" fill="' + (info.total >= 0 ? '#4ec98a' : '#e8615a') + '">' + totalTxt + '</text>' +
+'<text x="40" y="238" font-family="Inter,sans-serif" font-size="11" letter-spacing="2" fill="#6f7a82">HEAD HASH</text>' +
+'<text x="40" y="260" font-family="Consolas,monospace" font-size="14" fill="#e0b27a">' + headShort + '…</text>' +
+'<text x="720" y="260" font-family="Inter,Segoe UI,PingFang SC,sans-serif" font-size="12" fill="#6f7a82" text-anchor="end">stonevast.com/verify.html</text>' +
+'</svg>';
+
+  document.getElementById('certPreview').innerHTML = svg;
+  document.getElementById('certBox').style.display = 'block';
+  document.getElementById('certTip').textContent = '凭证哈希：' + info.head;
+}
+
+function exportCert(){
+  if (!lastCert) return;
+  var svg = document.getElementById('certPreview').querySelector('svg');
+  if (!svg) return;
+  var blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'stonevast-ledger-cert-' + lastCert.last + '.svg';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+  document.getElementById('certTip').textContent = '已下载。凭证哈希：' + lastCert.head;
+}
+
+function copyProof(){
+  if (!lastCert) return;
+  var txt = '我的挖矿账本已通过 SHA256 链式核验：' + lastCert.count + ' 条（' + lastCert.first + ' → ' + lastCert.last + '），链头 ' + lastCert.head + '。任何人可用 https://www.stonevast.com/verify.html 独立复核。';
+  var btn = document.getElementById('cpProof');
+  var done = function(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制核验凭证'; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(txt, done); });
+  } else { fallback(txt, done); }
 }
 
 function handleRaw(raw){
@@ -275,6 +349,8 @@ fileInput.addEventListener('change', function(){
   r.readAsText(f);
 });
 document.getElementById('run').addEventListener('click', function(){ handleRaw(paste.value); });
+document.getElementById('dlCert').addEventListener('click', exportCert);
+document.getElementById('cpProof').addEventListener('click', copyProof);
 </script>
 </body>
 </html>
