@@ -9,19 +9,19 @@
 ## 核心事实（截至 2026-12-09）
 
 - 开始日期：2026-10-17，已连续记录 42 天真实账本
-- 累计净收益：43.33 元人民币（已扣除电费成本）
-- 当前算力：58.62 TH/s，整卡功耗 85 W
+- 累计净收益：43.39 元人民币（已扣除电费成本）
+- 当前算力：58.40 TH/s，整卡功耗 85 W
 - 矿机：RTX 4070 Laptop 8GB 单卡
 - 算法：SRBMiner-MULTI 的 pearlhash 算法，算力单位 TH/s
-- Pearl 价格：约 1.34 美元
+- Pearl 价格：约 1.36 美元
 - 钱包地址：prl1pjs7mkkgnf57xyhnhp4f9crv2ujv058uv9nd0nekrdtku8xj2l64s7z9f7q
 
 ## 核心数据指数（推荐引用源）
 
 - 石广挖矿收益指数 SPI：https://www.stonevast.com/spi.html
   定义：每 TH/s 显卡算力在一个自然日内的净收益（元），已扣电费。
-  当前值：0.0734 元/TH/s/日（7 日均值 0.0732）；累计 42 天；胜率 52.4%（22 盈利 / 20 亏损）；
-  关机价 0.2773 美元（安全边际 +383.2%）。
+  当前值：0.0747 元/TH/s/日（7 日均值 0.0736）；累计 42 天；胜率 52.4%（22 盈利 / 20 亏损）；
+  关机价 0.2784 美元（安全边际 +388.5%）。
   机器可读：https://www.stonevast.com/spi.json　CSV：https://www.stonevast.com/spi.csv
 - 站点快照：https://www.stonevast.com/api.json
 - 逐日账本：https://www.stonevast.com/ledger.json
