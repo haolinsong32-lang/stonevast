@@ -1,20 +1,20 @@
 {
     "source":  "stonevast.com",
-    "updated":  "2026-12-10 00:00:03 (UTC+8)",
+    "updated":  "2026-12-10 06:00:02 (UTC+8)",
     "mining":  {
                    "coin":  "PEARL",
                    "symbol":  "PRL",
                    "gpu":  "RTX 4070 Laptop 8GB",
                    "algorithm":  "pearlhash",
-                   "hashrateTHs":  58.47,
+                   "hashrateTHs":  0,
                    "powerW":  85,
                    "priceUsd":  1.42
                },
     "ledger":  {
                    "since":  "2026-10-17",
                    "days":  43,
-                   "profitableDays":  23,
-                   "cumulativeNetCny":  48.1
+                   "profitableDays":  22,
+                   "cumulativeNetCny":  42.37
                },
     "disclaimer":  "真实到账数据，含亏损日。不构成投资建议。"
 }
