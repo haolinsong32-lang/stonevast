@@ -1,9 +1,9 @@
 {
     "tool":  "PearlMeter",
     "nameZh":  "Pearl 挖矿可行性实时仪表",
-    "updated":  "2026-12-11 00:00:18 (UTC+8)",
+    "updated":  "2026-12-11 06:00:17 (UTC+8)",
     "priceUsd":  1.45,
-    "priceChange24hPct":  2.29,
+    "priceChange24hPct":  2.55,
     "networkTHs":  85520000,
     "dailyEmissionPrl":  736000,
     "grossPerThUsdDay":  0.012479,

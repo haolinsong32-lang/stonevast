@@ -4,7 +4,7 @@
     "nameZh":  "石广挖矿收益指数",
     "definition":  "每 TH/s 显卡算力在一个自然日内的净收益（元），已扣电费",
     "source":  "stonevast.com",
-    "updated":  "2026-12-11 00:00:03 (UTC+8)",
+    "updated":  "2026-12-11 06:00:03 (UTC+8)",
     "since":  "2026-10-17",
     "days":  44,
     "gpu":  "RTX 4070 Laptop 8GB",
