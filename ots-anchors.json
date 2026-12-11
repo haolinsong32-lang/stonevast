@@ -103,7 +103,23 @@
         979583,
         979601
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "sha256": "077750ec0f2c77aafc397ab01fe1278ab2c90de852b8dd25cadf79c03e60807f",
+      "chainHead": "f5f55d540dbea691d2a049a58170467d",
+      "count": 45,
+      "calendars": [
+        "https://a.pool.opentimestamps.org",
+        "https://b.pool.opentimestamps.org",
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://finney.calendar.eternitywall.com"
+      ],
+      "proofBytes": 1088,
+      "proofBase64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIB3dQ7A8sd6r8OXqwH+EnirLJDehSuN0lyt95wD5ggH//8AiEd608S8ak3AjxIOccsrnR/etxJyXOS1A+jgxcQxMT+v48KIqkpw0WUeGaCPAgRsJVjBoGfv9B9diEOEl5L3aIPvANk4mL7MNR4xRBNQMI8BBZ4TAoYaR/gZM0dyS9bzK8CPAghW5yG+mtmZn5Y2F+KdzSFnegwTxFD2ml1URJKKojQ3gI8SCEIsmh/3FG1gJJSjryOTafG0Fv8zD+KRiEeSJPDaaKgwjwIKYeVCMjKOtVhHO1U+iMIt8N0LcK+63Dpceq/TG2Rt6XCPEEaxweNvAIZ9UF7UEgW90Ag9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wCJmmPXM6sH6uCPEgGqZo6cd1AODzguLdjiIP3DNHrVM4cUL6fz85FKzfV/8I8BDMerE0sYWC68TbrKmALEC7CPEgFcJM9LtGcOr0rM6156TKRZRuF2vzN5Z5k7WfRi87H1oI8CBDatcJ0bgsywg0uFEJcgiv03zzninbDcXbSpH0dvbGwwjxIM5D53aMhkZoDN04sDT0SANq/AJ/nJLbr/i5xwpMwSutCPEEaxweNPAIghntxaGDz0sAg9/jDS75DI4sK2h0dHBzOi8vYm9iLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmf/8BC8W6FAOwLoXzCR0IsANtX7CPEg32+54MItOOqjx+x1l01urcx4CE87a0CtC1O9kn+xKAEI8CCRMHtsyuQWK1pVEeJ0Nqj0bFZ0dmfuWVM31YOBzSMkIgjwIOrLulCnnamTV8Q9LMSEQRZoar0hy7zCuu9wChm90lWOCPAg8tbvph2qUp5BfXVaWJVHVY2rKelrpIP0b+Y6+lw/QtoI8QRrHB458AjmZ5EbbOwzxgCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbfAI8EgIkI26V/4I8SAPsj224AsEdtW73f+jcAyIFnZrkOPXwcUfX5O7M9JfSgjwEJYo8FKW5YwuBAquH0WH7gkI8CB1xX7TfI/D9ncJWgj6X4W+PKUkU1R44zrbLvpDV1pYVAjwIP9GOKbT1TloZ2y5d1C9kbGdpnpVJZEWoYEMocvNKGZQCPEgKBXyRFw3ISDSvSl0SRr8zthkx77XOO1KYOHz1W9UkNQI8CDVIuUxj7AL+Fk0OuRUheiLBc4sfPYv/GDuZErpO8F+lgjxBGscHjLwCHI+x5GqgE+rAIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmc=",
+      "status": "submitted",
+      "note": "已获日历回执，等待比特币区块确认（通常数小时）。确认后可 ots verify 校验。"
     }
   ],
-  "updated": "2026-12-11 18:00:17"
+  "updated": "2026-12-12 00:00:56"
 }
