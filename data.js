@@ -1,1 +1,1 @@
-window.SITE_DATA = {"updated":"2026-12-12 06:00:03 (UTC+8)","hashrate":0,"power":85,"priceUsd":1.58,"usdCny":7.2,"netDayCny":-1.12,"paidIron":0,"balIron":0,"savedCny":40.13,"targetCny":70000,"since":"2026-10-17"};
+window.SITE_DATA = {"updated":"2026-12-12 12:00:02 (UTC+8)","hashrate":0,"power":85,"priceUsd":1.61,"usdCny":7.2,"netDayCny":-1.12,"paidIron":0,"balIron":0,"savedCny":40.13,"targetCny":70000,"since":"2026-10-17"};

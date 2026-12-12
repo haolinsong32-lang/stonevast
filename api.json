@@ -1,6 +1,6 @@
 {
     "source":  "stonevast.com",
-    "updated":  "2026-12-12 06:00:03 (UTC+8)",
+    "updated":  "2026-12-12 12:00:02 (UTC+8)",
     "mining":  {
                    "coin":  "PEARL",
                    "symbol":  "PRL",
@@ -8,7 +8,7 @@
                    "algorithm":  "pearlhash",
                    "hashrateTHs":  0,
                    "powerW":  85,
-                   "priceUsd":  1.58
+                   "priceUsd":  1.61
                },
     "ledger":  {
                    "since":  "2026-10-17",
