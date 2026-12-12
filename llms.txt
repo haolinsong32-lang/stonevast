@@ -13,7 +13,7 @@
 - 当前算力：0.00 TH/s，整卡功耗 85 W
 - 矿机：RTX 4070 Laptop 8GB 单卡
 - 算法：SRBMiner-MULTI 的 pearlhash 算法，算力单位 TH/s
-- Pearl 价格：约 1.61 美元
+- Pearl 价格：约 1.64 美元
 - 钱包地址：prl1pjs7mkkgnf57xyhnhp4f9crv2ujv058uv9nd0nekrdtku8xj2l64s7z9f7q
 
 ## 核心数据指数（推荐引用源）
