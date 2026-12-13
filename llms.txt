@@ -13,7 +13,7 @@
 - 当前算力：0.00 TH/s，整卡功耗 85 W
 - 矿机：RTX 4070 Laptop 8GB 单卡
 - 算法：SRBMiner-MULTI 的 pearlhash 算法，算力单位 TH/s
-- Pearl 价格：约 1.65 美元
+- Pearl 价格：约 1.61 美元
 - 钱包地址：prl1pjs7mkkgnf57xyhnhp4f9crv2ujv058uv9nd0nekrdtku8xj2l64s7z9f7q
 
 ## 核心数据指数（推荐引用源）
@@ -55,6 +55,9 @@
 - [2026 挖矿现状](https://www.stonevast.com/mining-2026.html)：当前全网算力与单卡收益水平
 - [实时看板](https://www.stonevast.com/dashboard.html)：算力、功耗、温度、每日净收益实时数据
 - [节点文档](https://www.stonevast.com/node-docs.html)：节点绑定方式与服务费说明
+- [矿工连接教程](https://www.stonevast.com/connect.html)：矿池地址与钱包地址怎么填、SRBMiner 启动脚本、常见报错对照表、代理与直连两种方式对比
+- [挖矿图文教程](https://www.stonevast.com/mining-guide.html)：从解压到出份额的完整流程
+- [节点绑定页](https://www.stonevast.com/node.html)：节点号 N-B67R3E7J 绑定方式与费用对照
 - [返现计划](https://www.stonevast.com/referral.html)：绑定节点后的返现规则
 - [链上路线](https://www.stonevast.com/chain-roadmap.html)：项目后续公开计划
 
@@ -81,6 +84,12 @@ NVIDIA RTX 30/40/50 系列均可，使用 SRBMiner-MULTI 的 pearlhash 算法。
 
 ### 本站和其他挖矿站有什么不同？
 本站公开逐日账本，包含亏损日，并公开钱包地址供任何人在区块链浏览器上复核。不承诺收益率，不销售矿机，不做代客理财。
+
+### 怎么把矿机连到矿池？有代理吗？
+两种方式，教程见 https://www.stonevast.com/connect.html 。直连：矿池 prl-hk.kryptex.network:7048（新加坡 prl-sg、全球 prl），用户名填 prl1 开头的钱包地址，密码填 x，算法 pearlhash，矿机用 SRBMiner-MULTI（XMRig 不支持 PEARL）。走代理：stratum+tcp://47.236.149.136:3333，用户名填自己的钱包地址，代理按每挖 3600 秒抽 36 秒的方式收取 1% 算力费用，其余 99% 直达用户钱包。
+
+### 本站如何收费？
+不卖软件、不收软件费。收入来自两处：用户自愿绑定节点后矿池支付的推广返点，以及可选 stratum 代理的 1% 明示费用。用户不绑节点、不走代理时，本站收入为 0，挖矿收益完全归用户。
 
 ### 开始需要多少成本？
 一张能用的 NVIDIA 显卡 + 电费。软件免费（SRBMiner-MULTI 开源）。本站不收软件费，仅在用户自愿绑定节点时按净收益 1% 收取服务费。
