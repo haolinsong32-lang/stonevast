@@ -205,7 +205,23 @@
         980298,
         980300
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "sha256": "b2d183ae64c12a897284d0466d481ea7142ecd0074544dc22fb4041d3c5465fc",
+      "chainHead": "c627a5f313ac8454426e6d59c865f370",
+      "count": 50,
+      "calendars": [
+        "https://a.pool.opentimestamps.org",
+        "https://b.pool.opentimestamps.org",
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://finney.calendar.eternitywall.com"
+      ],
+      "proofBytes": 948,
+      "proofBase64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIstGDrmTBKolyhNBGbUgepxQuzQB0VE3CL7QEHTxUZfz/8Ahj2Gw4V9lYzwjwIFE54IQ2DsWOARtqWwkspmSo4pFGfH32Q9/oIvEUBpNeCPEgKvzrv8/zxGVhpvJAJ7ED3bWpTSGhWznTbHOkTO3O49AI8BDWqjt9VzPFFAWTfeSZV71aCPEgnyC4BicBTgwuTKNh5agiIvpUnLzEH9dls+szVkUHNSoI8CD9PqtknDlUgmEyFl6sJn1AMA4EtbPm3di0ZBfnj2oJZwjxIHgumJKVVs5fRkHGNcOXpjN0wkLvcLMgKVX/5MAnOn9MCPEEayK1qfAIE9Yam/NZl6oAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wCKeFmC8XMBslCPAQzCnfJGBWCY8b5QubjC5R2AjxILwSxhra9ow/heQ0dkSLUlZ2fp8ItrV1zL6GlOEFPzxeCPAgHFTyRrE94/GPLGYW+LN30W0MoXxt06vRimmKlEbJ9OwI8CCe8trLzwGmibqu+lFMBPK7fNO6s2k3F1S+8E8N51jbHAjxBGsitaTwCJ3X71xoHka+AIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmf/8Aiu3J/wTwopggjwIACDb1KOVGKSYWDZF24i/QuprtOxvt6W/CB0DyEcCgWeCPAgqBCRF1DrOa1o3anWXkln0fE1IC14Prsy0l07YFkjOzQI8BBBR81aZ0lyrOFabHs1GdVYCPAgdzNA8+Yd7MDMhZ4k0G1tZYJlUm3BOfPVLr50U/rDNfII8SCR1owcCjaFZ/zc1RSrDUw2n5iOTrW5Vu0w6dlJjdzLAgjwIL8ywy2UhQSu7r4q4GIHr8K48hTWdbsxLwNPrSPR9zPuCPEEayK1pvAIzhx/PqjI14UAg9/jDS75DI4sK2h0dHBzOi8vYm9iLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmfwEPjhENNtTRXUQeZ/KLsmJbwI8SCqW9AN/HqFpt+jbSb8QimNyyhNxm/OIaMiIshsVmFUjwjxBGsitavwCMo0xLitgvOQAIPf4w0u+QyOKShodHRwczovL2Zpbm5leS5jYWxlbmRhci5ldGVybml0eXdhbGwuY29t",
+      "status": "submitted",
+      "note": "已获日历回执，等待比特币区块确认（通常数小时）。确认后可 ots verify 校验。"
     }
   ],
-  "updated": "2026-12-16 18:00:24"
+  "updated": "2026-12-17 00:00:43"
 }
