@@ -3,9 +3,9 @@
     "formula":  "hash = SHA256(prevHash + \"|\" + date + \"|\" + netCny)",
     "note":  "追加式审计链。任何人可用任意语言重算每条 hash，与本站记录逐一比对；若历史被篡改，链会在该日断裂。",
     "genesis":  "0000000000000000000000000000000000000000000000000000000000000000",
-    "count":  51,
-    "headDate":  "2026-12-18",
-    "headHash":  "378ae1d00a66b86e34f19b2705cc64f732906e4affb00e0b470cb13f922b8a4d",
+    "count":  52,
+    "headDate":  "2026-12-19",
+    "headHash":  "e4aba009e3aa11d4cf252a612884e9d069b6e369fcb785b1090e97a4899c43c2",
     "links":  [
                   {
                       "date":  "2026-10-17",
@@ -312,6 +312,12 @@
                       "netCny":  -1.12,
                       "prev":  "c627a5f313ac8454426e6d59c865f370791f59eadecf4430d2b3cb4035a7e0b0",
                       "hash":  "378ae1d00a66b86e34f19b2705cc64f732906e4affb00e0b470cb13f922b8a4d"
+                  },
+                  {
+                      "date":  "2026-12-19",
+                      "netCny":  -1.12,
+                      "prev":  "378ae1d00a66b86e34f19b2705cc64f732906e4affb00e0b470cb13f922b8a4d",
+                      "hash":  "e4aba009e3aa11d4cf252a612884e9d069b6e369fcb785b1090e97a4899c43c2"
                   }
               ]
 }
