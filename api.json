@@ -1,6 +1,6 @@
 {
     "source":  "stonevast.com",
-    "updated":  "2026-12-18 18:00:02 (UTC+8)",
+    "updated":  "2026-12-19 18:00:02 (UTC+8)",
     "mining":  {
                    "coin":  "PEARL",
                    "symbol":  "PRL",
@@ -8,13 +8,13 @@
                    "algorithm":  "pearlhash",
                    "hashrateTHs":  0,
                    "powerW":  85,
-                   "priceUsd":  1.62
+                   "priceUsd":  1.58
                },
     "ledger":  {
                    "since":  "2026-10-17",
-                   "days":  51,
+                   "days":  52,
                    "profitableDays":  22,
-                   "cumulativeNetCny":  33.41
+                   "cumulativeNetCny":  32.29
                },
     "disclaimer":  "真实到账数据，含亏损日。不构成投资建议。"
 }
