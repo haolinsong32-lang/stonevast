@@ -247,7 +247,23 @@
         980565,
         980586
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "sha256": "620a96fa1e0f39eca77faceac10094c9eceed6630880bf901614330c7a3e8557",
+      "chainHead": "e4aba009e3aa11d4cf252a612884e9d0",
+      "count": 52,
+      "calendars": [
+        "https://a.pool.opentimestamps.org",
+        "https://b.pool.opentimestamps.org",
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://finney.calendar.eternitywall.com"
+      ],
+      "proofBytes": 1053,
+      "proofBase64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIYgqW+h4POeynf6zqwQCUyezu1mMIgL+QFhQzDHo+hVf/8AhRf4C+jaSyUgjwIB3/CYJkkDHMXj+SCO+ju3hKebgAKHFNdYmAM5kWcy75CPEghiRsRn9SWnLXYej26qSzosWmN381a/JZEKckZxjN8QgI8BAKoJGNuy0f2l6v09asRxGQCPAgludy7g0g/tlX/pvieWibginN1mkLoYEb+o3GpjxEqYII8CAoAE0kK9ceSp+aeLE/B8w19e3k/lDjEI8xH9dWP3XOWAjwIL9M1FTF3TP6e4g1tGpqVKc3JHTnNvKrI3o9vqkrdfCoCPEEayZVvfAI8QK++sRMOdEAg9/jDS75DI4sK2h0dHBzOi8vYm9iLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmf/8AhYnUrkjcEATgjwIBuhAsjN7YSm6fdjx+keYMGVejfJxHIPqYZ8IHyIKHuOCPAQm6tut0cbLW2Wxc5zN+6bLQjxILSuVYN+YBlOZcrJQAdBrWh5EiWtDlzhxwONyhsz/xZQCPEgfdW/kyiIA+2+P1A5UxJ3qR7PqpPsF0aJr1Eskh4A0KUI8CCtzzFHuTjmy1wcPLyTWcObXoiZoNOZCRqZA8JOVtv/dwjxBGsmVcDwCCMTwG98xP74AIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmf/8BCOJey/3bOxqNR9n6/yRAP0CPAg2WBgHxTx1X4Od0F3Vt5zr8o78o+pfmIimpHPPEHXg8sI8SCdw+gmDRJNd9yEsqk6ZEEZXX3mCg8MdjRiz+mHLSBZgAjxIIMRsC0q9fNc3yJ1U2w50/rMwMcIkx8FVHGn54o42dlvCPAgDvQh34ShkDDlVh5dF3mThdrQxSMfjb66xIgE+Zrh6PcI8QRrJlXD8AjkwY91gUuQagCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbfAI6hQUdQbpT5UI8CAVzELMo9eG0hICuwpcf0gZM65TclqlqSyA8pdA5i0TUgjwIOMkikudcb9OoP77ZofxHajsvjaNt+BpKDA3kFDo5dxnCPAQzVdiZBVjcd/lphEy2wEMIQjxIJAyNQDDfN36sRnpfrc0SA43HO06saB8zEBxoJp/hvArCPEgYMOA55MoLjCJRdPFH9i8bU9uvAg0i9Cbek4iTujgJQgI8QRrJlW58AhNmnK/IWhOqgCD3+MNLvkMji4taHR0cHM6Ly9hbGljZS5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn",
+      "status": "submitted",
+      "note": "已获日历回执，等待比特币区块确认（通常数小时）。确认后可 ots verify 校验。"
     }
   ],
-  "updated": "2026-12-18 18:00:19"
+  "updated": "2026-12-19 18:00:35"
 }
