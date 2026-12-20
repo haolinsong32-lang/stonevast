@@ -283,7 +283,23 @@
         980815,
         980817
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "sha256": "eae9e6d708b64f3c212d15e37c30b102f77d341a0e16cc17c191d3d90dd12c44",
+      "chainHead": "467cf13983182b8a294d270824506087",
+      "count": 54,
+      "calendars": [
+        "https://a.pool.opentimestamps.org",
+        "https://b.pool.opentimestamps.org",
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://finney.calendar.eternitywall.com"
+      ],
+      "proofBytes": 1018,
+      "proofBase64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI6unm1wi2TzwhLRXjfDCxAvd9NBoOFswXwZHT2Q3RLET/8Ahrn6dOQOSnEAjxICtJItaacIVyvbnbBK9Pt81jQkp/jCuc2nCKJ+OSBjhqCPAQozesJqDMLnf3jMx51ZEilwjxINUjl+QQGEbvn36OW6Q0khfEKiSxGprSbPXhGQX4E+TRCPEgskPcoifAiv0Hsjsfv0eUpox/AHHHi7Remdxni5GvLO8I8CBUZn7PKngJliniHahKwA1rnFGfr5v6bpKiRg4CIB2bFAjxBGsn+6PwCFh6pEOpFomdAIPf4w0u+QyOLCtodHRwczovL2JvYi5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn//AIb+LmC5XZT+QI8CAy8DujOB6pefxnW5IaJtCkNA1Nv/chLW1FL+8Uoh3vWQjxIMq1xRLaNzCNVlgxg5SPJ/CDbMfO8M3JM4QcAtvtTyWmCPAQQKAcPciaFk13OK+DDF8q4gjwIMf65j5MlMOrLYQXxPpZnFba/fLowVOMcwDCCLaFFAxCCPEg5CBFnplqZezpO+Rakg6BQy7RuBky1QU/0UtIZsi5Y5EI8CBbnNwWisz+k/6JFoUE25GPTFR/Zj59RCRLurlOS/m++gjxBGsn+6XwCFRL5PzM2rnXAIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmf/8BC/8X75M0KKrgI/u1FNxvWSCPAgxCS4hXzF2SFp4Keat0VAsGWX2A1RTrge1rHYS9oTP8wI8CBEnQlt0tpebzCsMGIha1jvu2AbzEkzmVY6oLknoerADAjwIGYwF5KKLjE5iHUsIcfZeRH4Gt13lUModiClK8JCNeQiCPAgQi5n/uIl8BeO6Z2NuBJ8dKGJ+L2ZRfAePhTFimBM7YcI8QRrJ/uo8AjuQLNhNXpJfgCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbfAIv/gY93SsXVgI8BDHq+dY40BdkrBkVEzyKqDbCPEgBVEhjEbGKdekJJMJbnbm/XBBXUHAmoabs4rNvYqklFcI8CC4HwAOOaa4X0lwkOx8s2CPj/P3yypCkhBAruuYIRYcgAjxIDgRMHy87mTjv0d9ZfjRZvRs1lqU4aBUIg2auCLDu49hCPEEayf7ofAIPsd8LOpJVH0Ag9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw==",
+      "status": "submitted",
+      "note": "已获日历回执，等待比特币区块确认（通常数小时）。确认后可 ots verify 校验。"
     }
   ],
-  "updated": "2026-12-20 18:00:24"
+  "updated": "2026-12-21 00:00:38"
 }
