@@ -4,9 +4,9 @@
     "nameZh":  "石广挖矿收益指数",
     "definition":  "每 TH/s 显卡算力在一个自然日内的净收益（元），已扣电费",
     "source":  "stonevast.com",
-    "updated":  "2026-12-21 18:00:02 (UTC+8)",
+    "updated":  "2026-12-22 00:00:02 (UTC+8)",
     "since":  "2026-10-17",
-    "days":  54,
+    "days":  55,
     "gpu":  "RTX 4070 Laptop 8GB",
     "hashrateTHs":  0,
     "powerW":  85,
@@ -15,10 +15,10 @@
                     "netDayCny":  -1.12,
                     "perTHDayCny":  -Infinity,
                     "perTHDayCny7dAvg":  -Infinity,
-                    "cumulativeNetCny":  30.05,
+                    "cumulativeNetCny":  28.93,
                     "profitableDays":  22,
-                    "lossDays":  32,
-                    "winRatePct":  40.7,
+                    "lossDays":  33,
+                    "winRatePct":  40,
                     "breakEvenPriceUsd":  0,
                     "priceUsd":  0,
                     "safetyMarginPct":  0,
@@ -299,6 +299,11 @@
                    },
                    {
                        "date":  "2026-12-21",
+                       "net":  -1.12,
+                       "perTH":  -Infinity
+                   },
+                   {
+                       "date":  "2026-12-22",
                        "net":  -1.12,
                        "perTH":  -Infinity
                    }
